@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local runtime & private doctor feedback logs (NEVER commit)
+data/
+*.jsonl
+.env
+.env.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local-only marketing / launch drafts
+LOCAL_LAUNCH_KIT.md

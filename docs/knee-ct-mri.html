@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KneeRadDraft · 膝关节 CT/MRI 辅助报告与鉴别阴性工作台</title>
+  <style>
+:root {
+  --bg-canvas: #0b111b;
+  --bg-panel: #111a28;
+  --bg-elevated: #172335;
+  --bg-input: #0e1623;
+  --border-subtle: #23334b;
+  --border-strong: #32496b;
+  --text-primary: #e6edf7;
+  --text-secondary: #9bb0cb;
+  --text-muted: #6c829f;
+
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-strong: #0ea5e9;
+
+  --teal: #10b981;
+  --teal-soft: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --rose: #f43f5e;
+  --rose-soft: rgba(244, 63, 94, 0.15);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f1f5f9;
+  --bg-panel: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-input: #ffffff;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+  --accent-strong: #0369a1;
+
+  --teal: #059669;
+  --teal-soft: rgba(5, 150, 105, 0.1);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --rose: #e11d48;
+  --rose-soft: rgba(225, 29, 72, 0.1);
+
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent-strong), #2563eb);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.topbar-brand h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag-mvp {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+}
+
+.control-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.select-compact {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.select-compact option {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-chip input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+/* Main 3-Column Workbench */
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.05fr) minmax(340px, 1.05fr) minmax(380px, 1.25fr);
+  gap: 14px;
+  padding: 14px;
+  height: calc(100vh - 61px);
+  min-height: 620px;
+}
+
+@media (max-width: 1200px) {
+  .workbench {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+  }
+  .panel-preview {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.panel-body {
+  padding: 14px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.privacy-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* Sections & Inputs */
+.section-block {
+  margin-bottom: 16px;
+}
+
+.section-block:last-child {
+  margin-bottom: 0;
+}
+
+.block-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.block-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.count-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.slot-disease-group {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: rgba(56, 189, 248, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-disease-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.slot-disease-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.neg-disease-banner {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.neg-card.state-auto_conflict {
+  opacity: 0.65;
+  border-left: 3px solid var(--border-strong);
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.conflict-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+.dedupe-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.disease-pill {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.disease-pill:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.disease-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+textarea, input[type="text"], input[type="url"], input[type="password"] {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 8px 10px;
+  line-height: 1.5;
+  transition: border-color 0.15s ease;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.input-action-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.helper-text {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slot-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 9px 10px;
+}
+
+.slot-item.missing-required {
+  border-color: rgba(244, 63, 94, 0.55);
+}
+
+.slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.slot-head label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.req-badge {
+  font-size: 11px;
+  color: var(--rose);
+}
+
+.req-badge.ok {
+  color: var(--teal);
+}
+
+.quick-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.opt-chip {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.opt-chip:hover, .opt-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.incidental-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.incidental-chip {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.incidental-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Middle Column: Safety Banner & Negatives */
+.progress-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-badge.complete {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.safety-banner {
+  padding: 10px 14px;
+  background: var(--amber-soft);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+  font-size: 12.5px;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.safety-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.negatives-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.neg-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 4px 0 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.neg-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.neg-card.state-unverified_neg {
+  border-left: 3px solid var(--amber);
+}
+
+.neg-card.state-verified_neg {
+  border-left: 3px solid var(--teal);
+}
+
+.neg-card.state-flipped_pos {
+  border-left: 3px solid var(--rose);
+  background: rgba(244, 63, 94, 0.06);
+}
+
+.neg-card.state-skipped {
+  opacity: 0.52;
+  border-left: 3px solid var(--border-strong);
+}
+
+.neg-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.neg-intent {
+  font-size: 11.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 7px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.neg-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.neg-desc {
+  margin: 5px 0 9px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.tri-control {
+  display: inline-flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.tri-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 5px 9px;
+  cursor: pointer;
+  border-right: 1px solid var(--border-subtle);
+  transition: all 0.12s ease;
+}
+
+.tri-btn:last-child {
+  border-right: none;
+}
+
+.tri-btn:hover {
+  color: var(--text-primary);
+}
+
+.tri-btn.active-verified {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tri-btn.active-unverified {
+  background: var(--amber);
+  color: #111;
+  font-weight: 600;
+}
+
+.tri-btn.active-positive {
+  background: var(--rose);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tri-btn.active-skipped {
+  background: var(--border-strong);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.flip-editor {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.flip-editor label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--rose);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Right Column: Preview */
+.view-tabs {
+  display: inline-flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.validation-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12px;
+  background: var(--bg-panel);
+  flex-shrink: 0;
+}
+
+.val-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.val-pill.ok {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.val-pill.warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.val-pill.danger {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.report-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.report-section {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.report-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.report-section-head h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mini-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.mini-check input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.report-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+.guideline-note {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Semantic Highlight Spans */
+.hl-enabled .seg-pos {
+  background: var(--accent-soft);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.hl-enabled .seg-neg-verified {
+  background: var(--teal-soft);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.hl-enabled .seg-neg-unverified {
+  background: var(--amber-soft);
+  border-bottom: 1px dashed var(--amber);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.hl-enabled .seg-flip-pos {
+  background: var(--rose-soft);
+  border-bottom: 1px solid rgba(244, 63, 94, 0.5);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.seg-placeholder {
+  background: var(--rose);
+  color: #fff;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding: 2px 2px 6px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-pos { background: var(--accent); }
+.dot-neg { background: var(--teal); }
+.dot-unverified { background: var(--amber); }
+.dot-flip { background: var(--rose); }
+.dot-slot { background: var(--rose); border-radius: 2px; }
+
+.editable-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mono-edit {
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.edit-actions-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preview-footer {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+
+.btn-teal:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-icon {
+  padding: 6px 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-lg {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-xs {
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
+.btn-link {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.btn-link.muted {
+  color: var(--text-muted);
+}
+
+/* Modals */
+dialog.modal {
+  width: min(760px, 92vw);
+  max-height: 86vh;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+dialog.modal::backdrop {
+  background: rgba(5, 10, 18, 0.68);
+  backdrop-filter: blur(3px);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: calc(86vh - 60px);
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.code-viewer {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  max-height: 55vh;
+  color: var(--text-primary);
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--accent);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+</style>
+  <style>
+    .cat-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-family: inherit;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .cat-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .cat-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .disease-search {
+      margin-bottom: 8px;
+      font-size: 12.5px !important;
+      padding: 6px 9px !important;
+    }
+    .mod-tag {
+      font-size: 10px;
+      opacity: 0.78;
+      margin-left: 4px;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.16);
+    }
+    .disease-pill.active .mod-tag {
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .combo-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .combo-chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .combo-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand"><a href="./index.html" class="btn btn-xs btn-ghost" style="text-decoration:none;margin-right:4px;" title="返回 Demo 导航首页">← 首页</a>
+      <div class="brand-badge">KNEE</div>
+      <div>
+        <h1>KneeRadDraft <span class="tag-mvp">CT &amp; MRI · 15 病种</span></h1>
+        <p class="subtitle">膝关节初步诊断 → 结构化所见 + 鉴别阴性核查 + 纯阳性诊断印象</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="control-group" title="受检侧别">
+        <span class="control-label">侧别</span>
+        <select id="sideSelect" class="select-compact"></select>
+      </label>
+
+      <label class="control-group" title="检查模态与扫描协议（自动切换 CT / MRI 底板术语）">
+        <span class="control-label">检查</span>
+        <select id="protocolSelect" class="select-compact"></select>
+      </label>
+
+      <label class="control-group" title="报告详略风格">
+        <span class="control-label">风格</span>
+        <select id="styleSelect" class="select-compact"></select>
+      </label>
+
+      <label class="toggle-chip" title="在预览中高亮区分阳性描述、鉴别阴性与占位符">
+        <input type="checkbox" id="highlightToggle" checked />
+        <span>语义高亮</span>
+      </label>
+
+      <button type="button" id="schemaModalBtn" class="btn btn-ghost">查看 Schema</button>
+      <button type="button" id="settingsModalBtn" class="btn btn-ghost">风格 &amp; LLM</button>
+      <button type="button" id="themeToggleBtn" class="btn btn-icon" aria-label="切换暗色/亮色阅片模式" title="切换阅片室暗色/亮色模式">☀</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- 左栏：初步诊断输入 & 15 病种多选 & 阳性槽位 -->
+    <section class="panel panel-input" aria-label="初步诊断与阳性征象">
+      <div class="panel-header">
+        <h2><span class="step-num">1</span> 初步诊断与阳性征象</h2>
+        <span class="privacy-pill" title="严禁输入患者姓名、住院号等个人隐私信息">零隐私离线模式</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">膝关节常见病知识卡（15 病种 · 支持多选合并）<span id="selectedCountBadge" class="count-pill"></span></span>
+            <button type="button" id="loadDemoBtn" class="btn-link">填入已选病种示例</button>
+          </div>
+          <div id="categoryTabs" class="cat-filter-row" role="tablist" aria-label="按类别筛选病种"></div>
+          <input type="text" id="diseaseSearchInput" class="disease-search" placeholder="快速检索病种（如：半月板、ACL、平台骨折、腘窝囊肿、滑膜炎...）" />
+          <div id="diseasePills" class="pill-grid" role="group" aria-label="多选膝关节病种"></div>
+          <div class="combo-presets">
+            <button type="button" class="combo-chip" data-combo="triad">⚡ 一键试跑：不幸三联征（ACL+半月板+MCL）</button>
+            <button type="button" class="combo-chip" data-combo="oa_baker">⚡ 一键试跑：OA + 腘窝囊肿</button>
+            <button type="button" class="combo-chip" data-combo="ct_fx">⚡ 一键试跑：CT 胫骨平台骨折</button>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <label for="quickInput" class="block-label">一句话录入（自由短句 / 支持多病种分句解析）</label>
+            <div class="inline-actions">
+              <button type="button" id="voiceInputBtn" class="btn-link" title="使用浏览器语音输入">🎙 语音口述</button>
+              <button type="button" id="clearInputBtn" class="btn-link muted">清空</button>
+            </div>
+          </div>
+          <textarea
+            id="quickInput"
+            rows="3"
+            placeholder="例如：右膝内侧半月板后角水平撕裂；同时前交叉韧带中段完全撕裂伴外侧对吻骨挫伤"
+          ></textarea>
+          <div class="input-action-row">
+            <button type="button" id="parseInputBtn" class="btn btn-primary">智能匹配病种并填充槽位</button>
+            <button type="button" id="customAiBtn" class="btn btn-secondary" title="面向知识库以外病种，需配置本地Ollama或LLM API">自由病种 AI 生成</button>
+          </div>
+          <p id="parseHint" class="helper-text">自动识别左右膝、多病种组合及毫米数值；跨病种冲突阴性自动屏蔽防矛盾。</p>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">核心阳性特征槽位（必填项未填将生成 [__] 占位符）</span>
+          </div>
+          <div id="slotContainer" class="slot-list"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">常见合并/附带征象（一键追加，无冲突）</span>
+          </div>
+          <div id="incidentalChips" class="incidental-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中栏：鉴别阴性核查清单 -->
+    <section class="panel panel-negatives" aria-label="鉴别阴性核查清单">
+      <div class="panel-header">
+        <h2><span class="step-num">2</span> 鉴别阴性核查清单</h2>
+        <div id="verifyProgress" class="progress-badge">待核查</div>
+      </div>
+
+      <div class="safety-banner">
+        <strong>防漏诊核查机制：</strong>鉴别阴性详尽写入【影像所见】供排除鉴别，【诊断印象】严格不写阴性诊断。对照影像核实后可勾选确认，或一键<strong>「改为阳性」</strong>联动进入印象。
+        <div class="safety-actions">
+          <button type="button" id="confirmAllNegBtn" class="btn btn-sm btn-teal">✓ 我已核阅影像，全部确认阴性</button>
+          <button type="button" id="resetNegBtn" class="btn btn-sm btn-ghost">重置核查状态</button>
+        </div>
+      </div>
+
+      <div id="negativesContainer" class="panel-body negatives-list"></div>
+    </section>
+
+    <!-- 右栏：结构化报告实时预览与导出 -->
+    <section class="panel panel-preview" aria-label="结构化报告预览与复制">
+      <div class="panel-header">
+        <h2><span class="step-num">3</span> 结构化报告预览</h2>
+        <div class="view-tabs" role="tablist">
+          <button type="button" id="tabSemantic" class="tab-btn active" role="tab" aria-selected="true">语义高亮</button>
+          <button type="button" id="tabEditable" class="tab-btn" role="tab" aria-selected="false">纯文本微调</button>
+        </div>
+      </div>
+
+      <div id="validationBar" class="validation-bar"></div>
+
+      <div class="panel-body preview-body">
+        <!-- 语义高亮视图 -->
+        <div id="semanticView" class="report-sheet">
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【检查技术】</h3>
+            </div>
+            <div id="previewTechnique" class="report-text"></div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【影像所见】</h3>
+              <button type="button" id="copyFindingsBtn" class="btn btn-xs btn-ghost">复制所见</button>
+            </div>
+            <div id="previewFindings" class="report-text"></div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【诊断印象】</h3>
+              <button type="button" id="copyImpressionBtn" class="btn btn-xs btn-ghost">复制印象</button>
+            </div>
+            <div id="previewImpression" class="report-text"></div>
+            <div id="guidelineBadge" class="guideline-note"></div>
+          </div>
+
+          <div class="legend-bar" id="legendBar">
+            <span class="legend-item"><i class="dot dot-pos"></i>阳性核心描述</span>
+            <span class="legend-item"><i class="dot dot-neg"></i>已核查鉴别阴性</span>
+            <span class="legend-item"><i class="dot dot-unverified"></i>待核查阴性</span>
+            <span class="legend-item"><i class="dot dot-flip"></i>阴转阳改写</span>
+            <span class="legend-item"><i class="dot dot-slot"></i>未填占位符</span>
+          </div>
+        </div>
+
+        <!-- 纯文本可编辑视图 -->
+        <div id="editableView" class="editable-sheet hidden">
+          <p class="helper-text" id="editableHintText">可在此直接微调文字；点击底部按钮可记录修改意见，用于沉淀个人模板。</p>
+          <label class="edit-label" for="editFindings">【影像所见】（纯文本）</label>
+          <textarea id="editFindings" rows="9" class="mono-edit"></textarea>
+          <label class="edit-label" for="editImpression">【诊断印象】（纯文本）</label>
+          <textarea id="editImpression" rows="5" class="mono-edit"></textarea>
+          <label class="edit-label" for="doctorComment">【给开发者的修改建议 / 漏掉的鉴别阴性】（选填）</label>
+          <textarea id="doctorComment" rows="2" placeholder="例如：半月板撕裂这里习惯把外突毫米数单独写；CT 平台骨折想补充三柱分型..."></textarea>
+          <div class="edit-actions-row">
+            <button type="button" id="syncFromAutoBtn" class="btn btn-xs btn-ghost">↺ 从左侧重新同步生成内容</button>
+            <button type="button" id="saveFeedbackBtn" class="btn btn-xs btn-secondary">保存本次修改偏好</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-footer">
+        <button type="button" id="copyFullReportBtn" class="btn btn-primary btn-lg">一键复制完整报告（纯文本）</button>
+        <button type="button" id="llmPolishBtn" class="btn btn-secondary">AI 语境润色</button>
+        <button type="button" id="copyWechatFeedbackBtn" class="btn btn-secondary hidden">复制修改反馈（发微信）</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Schema 查看弹窗 -->
+  <dialog id="schemaDialog" class="modal">
+    <div class="modal-header">
+      <h3>膝关节 CT/MRI 知识库 Schema（L1 8 大模块 &amp; L2 15 个常见病）</h3>
+      <button type="button" class="btn btn-icon close-modal" data-close="schemaDialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button type="button" id="showL1Btn" class="btn btn-sm btn-primary">L1 正常底板 (knee_ct_mri_l1_base.json)</button>
+        <button type="button" id="showL2Btn" class="btn btn-sm btn-ghost">L2 15 病种 (knee_ct_mri_15_diseases.json)</button>
+      </div>
+      <pre id="schemaJsonView" class="code-viewer"></pre>
+    </div>
+  </dialog>
+
+  <!-- 个人风格与 LLM 设置弹窗 -->
+  <dialog id="settingsDialog" class="modal">
+    <div class="modal-header">
+      <h3>个人报告风格 &amp; 可选 LLM 增强配置</h3>
+      <button type="button" class="btn btn-icon close-modal" data-close="settingsDialog">✕</button>
+    </div>
+    <div class="modal-body form-stack">
+      <p class="helper-text">
+        <strong>说明：</strong>基础规则 + 15 病种知识库模式<strong>完全离线、无需任何 API Key</strong> 即可使用。如需 AI 语境润色可填写本地 Ollama 或兼容 OpenAI 接口。
+      </p>
+      <label class="field">
+        <span>API Base URL</span>
+        <input type="url" id="llmBaseUrl" placeholder="http://localhost:11434/v1" />
+      </label>
+      <label class="field">
+        <span>Model 名称</span>
+        <input type="text" id="llmModel" placeholder="qwen2.5:14b / deepseek-chat" />
+      </label>
+      <label class="field">
+        <span>API Key（本地 Ollama 可留空）</span>
+        <input type="password" id="llmApiKey" placeholder="sk-..." />
+      </label>
+      <label class="field">
+        <span>医生个人历史报告风格样本（脱敏）</span>
+        <textarea id="personalStyleSample" rows="4" placeholder="粘贴 1-2 份膝关节脱敏报告样本。"></textarea>
+      </label>
+      <div class="modal-footer">
+        <button type="button" id="saveSettingsBtn" class="btn btn-primary">保存设置</button>
+        <button type="button" class="btn btn-ghost close-modal" data-close="settingsDialog">取消</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+window.__STANDALONE_SCHEMAS__ = {"l1_base": {"schema_version": "1.0.0", "modality": "CT_MRI", "anatomy": "Knee", "display_name": "膝关节 CT / MRI 标准结构化底板 (L1)", "description": "按膝关节 8 大标准解剖模块拆分的正常底板，支持 MRI 与 CT 术语自动切换、左右侧别联动及多病种无冲突模块替换。", "sides": [{"key": "右膝", "label": "右膝"}, {"key": "左膝", "label": "左膝"}, {"key": "双膝", "label": "双膝"}], "scan_protocols": {"mri_plain": {"label": "膝关节 MRI 平扫", "modality_mode": "mri", "technique_text": "行{side}关节 MRI 矢状位、冠状位及轴位多序列平扫（含 T1WI、T2WI 及脂肪抑制 PDWI-FS 序列）。", "normal_impression": "{side}关节 MRI 平扫未见明显异常。"}, "mri_enhanced": {"label": "膝关节 MRI 平扫 + 增强", "modality_mode": "mri", "technique_text": "行{side}关节 MRI 多平面平扫（T1WI、T2WI、PDWI-FS）及静脉注射对比剂后脂肪抑制 T1WI 增强扫描。", "normal_impression": "{side}关节 MRI 平扫及增强扫描未见明显异常。"}, "ct_plain_3d": {"label": "膝关节 CT 平扫 + 三维重建", "modality_mode": "ct", "technique_text": "行{side}关节多层螺旋 CT 薄层容积平扫，并行骨窗/软组织窗多平面重组（MPR）及三维容积再现（VR）。", "normal_impression": "{side}关节 CT 平扫及三维重建未见明显异常。"}, "ct_mri_combined": {"label": "膝关节 CT + MRI 联合评估", "modality_mode": "mri", "technique_text": "结合{side}关节薄层 CT（含三维重建）及多序列 MRI 平扫（T1WI、T2WI、PDWI-FS）综合评估骨质及软组织结构。", "normal_impression": "{side}关节 CT 及 MRI 检查未见明显异常。"}}, "style_presets": {"standard": {"label": "标准规范版（推荐）", "description": "结构完整，鉴别阴性充分展开，适合三甲日常质控标准"}, "concise": {"label": "精炼高年资版", "description": "措辞紧凑精炼，突出核心阳性与关键鉴别排除项"}}, "modules": [{"id": "bones_marrow", "order": 1, "title": "骨质与骨髓", "default_normal_mri_standard": "{side}关节组成骨（股骨下段、胫骨上段、腓骨小头及髌骨）形态规则，骨皮质连续，骨髓内未见明显异常信号影。", "default_normal_mri_concise": "{side}关节组成骨形态、骨皮质连续性及骨髓信号未见明显异常。", "default_normal_ct_standard": "{side}关节组成骨（股骨下段、胫骨上段、腓骨小头及髌骨）形态规整，骨皮质完整连续，骨小梁结构清晰，未见明确骨折线、骨质破坏及异常密度影。", "default_normal_ct_concise": "{side}关节组成骨骨皮质完整，未见明确骨折及异常密度影。", "remaining_normal_mri": "其余组成骨形态及骨髓信号未见明显异常。", "remaining_normal_ct": "其余组成骨骨质连续性及密度未见明显异常。"}, {"id": "articular_cartilage_space", "order": 2, "title": "关节对位、间隙与软骨", "default_normal_mri_standard": "胫股关节及髌股关节对位关系良好，关节间隙对称、无明显变窄，各关节面软骨厚度均匀、连续完整，未见明显缺损及异常信号。", "default_normal_mri_concise": "关节对位及间隙正常，关节面软骨未见明显缺损及信号异常。", "default_normal_ct_standard": "胫股关节及髌股关节在位，对合关系良好，关节间隙未见明显变窄或增宽，关节面光整，未见明显骨质增生硬化及软骨下囊变。", "default_normal_ct_concise": "关节对位及间隙尚可，关节面光整。"}, {"id": "menisci", "order": 3, "title": "内外侧半月板", "default_normal_mri_standard": "内、外侧半月板前后角及体部形态规则，呈均匀低信号，未见明确异常高信号撕裂线及移位。", "default_normal_mri_concise": "内外侧半月板形态及信号未见明显异常。", "default_normal_ct_standard": "内外侧半月板区未见明显异常高密度钙化影（注：CT 对半月板软组织撕裂显示有限）。", "default_normal_ct_concise": "半月板区未见明显钙化（CT 软组织分辨有限）。"}, {"id": "cruciate_ligaments", "order": 4, "title": "前后交叉韧带", "default_normal_mri_standard": "前、后交叉韧带走行自然，连续性完整，粗细均匀，其内未见明显异常信号。", "default_normal_mri_concise": "前后交叉韧带走行、连续性及信号正常。", "default_normal_ct_standard": "髁间窝及胫骨髁间棘形态正常，未见明确交叉韧带止点撕脱骨片。", "default_normal_ct_concise": "髁间窝及髁间棘未见撕脱骨折征象。"}, {"id": "collateral_ligaments", "order": 5, "title": "副韧带与髌骨支持带", "default_normal_mri_standard": "内、外侧副韧带及内、外侧髌骨支持带连续性完整，信号均匀，周围未见明显水肿。", "default_normal_mri_concise": "内外侧副韧带及髌骨支持带连续性完整，未见异常信号。", "default_normal_ct_standard": "内外侧副韧带及支持带附着处骨皮质光整，未见撕脱骨片及异常钙化。", "default_normal_ct_concise": "侧副韧带止点未见撕脱骨片。"}, {"id": "extensor_tendons", "order": 6, "title": "伸膝装置与髌下脂肪垫", "default_normal_mri_standard": "股四头肌腱及髌韧带连续性完整，信号正常；髌下脂肪垫（Hoffa 脂肪垫）信号均匀，未见明显水肿影。", "default_normal_mri_concise": "股四头肌腱、髌韧带及髌下脂肪垫未见明显异常。", "default_normal_ct_standard": "股四头肌腱、髌韧带及髌下脂肪垫形态密度未见明显异常，未见异常钙化或软组织肿胀。", "default_normal_ct_concise": "伸膝肌腱及髌下脂肪垫密度形态未见明显异常。"}, {"id": "synovium_effusion", "order": 7, "title": "关节腔、滑膜与游离体", "default_normal_mri_standard": "髌上囊及关节腔内未见明显积液，滑膜无明显增厚，关节腔内未见明确游离体。", "default_normal_mri_concise": "关节腔未见明显积液、滑膜增厚及游离体。", "default_normal_ct_standard": "髌上囊及关节腔未见明显积液扩张，关节腔内未见明确高密度骨性/钙化游离体，未见脂液平面。", "default_normal_ct_concise": "关节腔未见明显积液及高密度游离体。"}, {"id": "popliteal_soft_tissue", "order": 8, "title": "腘窝及周围软组织", "default_normal_mri_standard": "腘窝结构清晰，未见明显囊性或实性占位影，关节周围肌肉及皮下软组织未见明显水肿及肿块。", "default_normal_mri_concise": "腘窝及周围软组织未见明显异常。", "default_normal_ct_standard": "腘窝及膝周软组织层次清晰，未见明显肿胀、积血、软组织肿块及异常钙化影。", "default_normal_ct_concise": "膝周软组织未见明显肿胀及占位。"}], "normal_impression_default": "{side}关节未见明显异常。"}, "l2_diseases": {"schema_version": "1.0.0", "modality": "CT_MRI", "anatomy": "Knee", "description": "膝关节 CT / MRI 15 个常见病、多发病结构化知识库：包含阳性槽位、鉴别阴性矩阵（仅写入【影像所见】）、阴转阳联动、纯阳性【诊断印象】规则及跨病种防冲突/去重配置。", "categories": ["全部", "运动损伤", "退变与软骨", "骨折创伤", "滑膜与囊肿", "骨缺血与肿瘤"], "incidental_library": [{"id": "mild_effusion", "label": "少量关节腔积液", "target_module": "synovium_effusion", "finding": "髌上囊及关节腔内见少量液性信号/低密度积液影。", "impression": "{side}关节腔少量积液。"}, {"id": "mild_osteophyte", "label": "轻度骨质增生", "target_module": "articular_cartilage_space", "finding": "关节组成骨边缘见轻度骨质增生变尖。", "impression": "{side}关节轻度退行性改变。"}, {"id": "synovial_plica", "label": "内侧滑膜皱襞", "target_module": "synovium_effusion", "finding": "髌股内侧间隙见带状低信号滑膜皱襞影，未见明显增厚水肿。", "impression": "{side}关节内侧滑膜皱襞（正常变异，结合临床）。"}, {"id": "bipartite_patella", "label": "二分髌骨（变异）", "target_module": "bones_marrow", "finding": "髌骨外上极见边缘光滑硬化之副骨影，符合先天性二分髌骨表现，相邻骨髓未见明显水肿。", "impression": "{side}二分髌骨（先天变异）。"}, {"id": "bone_island", "label": "良性骨岛", "target_module": "bones_marrow", "finding": "股骨远端干骺端髓腔内见一小类圆形致密影（MRI 各序列呈低信号），符合良性骨岛。", "impression": "股骨远端良性骨岛。"}], "conflict_rules": {"pn_men_acl": ["acl_tear"], "pn_men_cartilage": ["knee_osteoarthritis", "ocd_osteonecrosis"], "pn_men_loose": ["synovial_chondromatosis", "ocd_osteonecrosis"], "pn_acl_triad": ["meniscal_tear", "collateral_ligament_injury"], "pn_acl_pcl": ["pcl_tear", "collateral_ligament_injury"], "pn_acl_avulsion": ["tibial_plateau_fracture"], "pn_pcl_acl": ["acl_tear"], "pn_pcl_plc": ["collateral_ligament_injury"], "pn_pcl_avulsion": ["tibial_plateau_fracture"], "pn_pcl_meniscus": ["meniscal_tear"], "pn_col_cruciate": ["acl_tear", "pcl_tear"], "pn_col_meniscus": ["meniscal_tear"], "pn_oa_fracture": ["tibial_plateau_fracture", "patellar_fracture", "ocd_osteonecrosis"], "pn_oa_loose": ["synovial_chondromatosis"], "pn_oa_tumor": ["knee_bone_tumor_lesion"], "pn_oa_septic": ["synovitis_effusion"], "pn_cmp_dislocation": ["patellar_dislocation_mpfl"], "pn_cmp_fracture": ["patellar_fracture"], "pn_cmp_tendon": ["patellar_tendinopathy_hoffa"], "pn_pdis_acl": ["acl_tear", "collateral_ligament_injury"], "pn_pdis_loose": ["synovial_chondromatosis", "patellar_fracture"], "pn_pdis_tendon": ["patellar_tendinopathy_hoffa"], "pn_tpf_ligament": ["acl_tear", "pcl_tear", "meniscal_tear"], "pn_tpf_tumor": ["knee_bone_tumor_lesion"], "pn_pf_other_fx": ["tibial_plateau_fracture"], "pn_pf_loose": ["synovial_chondromatosis"], "pn_baker_meniscus": ["meniscal_tear"], "pn_baker_synovitis": ["synovitis_effusion", "synovial_chondromatosis"], "pn_syn_chondro": ["synovial_chondromatosis"], "pn_syn_trauma": ["tibial_plateau_fracture", "patellar_fracture", "acl_tear"], "pn_ocd_loose": ["synovial_chondromatosis"], "pn_ocd_oa": ["knee_osteoarthritis"], "pn_ocd_tumor": ["knee_bone_tumor_lesion"], "pn_ocd_meniscus": ["meniscal_tear"], "pn_sc_oa": ["knee_osteoarthritis"], "pn_sc_tumor": ["knee_bone_tumor_lesion"], "pn_hoffa_meniscus": ["meniscal_tear"], "pn_tumor_fx": ["tibial_plateau_fracture", "patellar_fracture"]}, "dedupe_topics": {"pn_men_loose": "loose_body", "pn_oa_loose": "loose_body", "pn_pdis_loose": "loose_body", "pn_pf_loose": "loose_body", "pn_ocd_loose": "loose_body", "pn_acl_hemarthrosis": "lipohaemarthrosis", "pn_col_hemarthrosis": "lipohaemarthrosis", "pn_pdis_lipo": "lipohaemarthrosis", "pn_syn_trauma": "lipohaemarthrosis", "pn_oa_septic": "septic_arthritis", "pn_syn_septic": "septic_arthritis", "pn_oa_tumor": "malignant_bone_destruction", "pn_tpf_tumor": "malignant_bone_destruction", "pn_ocd_tumor": "malignant_bone_destruction", "pn_sc_tumor": "malignant_bone_destruction", "pn_pcl_vessel": "popliteal_vessel", "pn_tpf_vessel": "popliteal_vessel", "pn_syn_pvns": "pvns_synovium", "pn_sc_pvns": "pvns_synovium", "pn_men_acl": "acl_intact", "pn_col_cruciate": "cruciate_intact", "pn_pdis_acl": "acl_intact", "pn_pcl_meniscus": "meniscus_intact", "pn_baker_meniscus": "meniscus_intact", "pn_hoffa_meniscus": "meniscus_intact"}, "diseases": [{"id": "meniscal_tear", "name": "半月板撕裂（III 级损伤）", "short_name": "半月板撕裂", "category": "运动损伤", "modality_hint": "MRI", "keywords": ["半月板", "撕裂", "后角", "前角", "体部", "桶柄", "水平撕裂", "纵裂", "放射状撕裂", "iii级", "3级"], "demo_input": "右膝内侧半月板后角见线状高信号影达下关节面，形态呈水平撕裂，初步考虑内侧半月板后角 III 级损伤（撕裂）", "primary_module": "menisci", "positive_slots": [{"key": "location", "label": "受累半月板及部位", "placeholder": "如：内侧半月板后角及体部", "options": ["内侧半月板后角", "外侧半月板前角", "外侧半月板体部及后角", "内侧半月板体部"], "required": true, "default_empty": "[__侧半月板__角]"}, {"key": "tear_pattern", "label": "撕裂形态与分级", "placeholder": "如：线状高信号达下关节面（水平撕裂，Stoller III 级）", "options": ["线状高信号达关节面（水平撕裂）", "斜行高信号达关节面（斜行撕裂）", "垂直高信号达关节面（纵行撕裂）", "复合撕裂伴形态不规整"], "required": true, "default_empty": "异常线状高信号影延伸至关节面（III 级）"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：内侧半月板后角撕裂（III 级损伤）", "required": true, "default_empty": "半月板撕裂（III 级损伤）"}], "findings_template": "{side}{location}内见{tear_pattern}，余半月板形态及信号未见明显异常。", "pertinent_negatives": [{"id": "pn_men_bucket", "group": "differential", "group_label": "鉴别诊断与分型排除", "target_module": "menisci", "clinical_intent": "排除桶柄状撕裂移位（影响手术急诊评估）", "label": "无桶柄状撕裂翻转碎片及“双后交叉韧带征”", "negative_text_standard": "髁间窝内未见明确翻转移位之半月板碎片，未见典型“双后交叉韧带征”及“领结征”消失。", "negative_text_concise": "未见桶柄状移位碎片及双后交叉韧带征。", "positive_override_template": "髁间窝内可见低信号翻转半月板碎片，呈“双后交叉韧带征”，提示桶柄状撕裂伴碎片移位。", "positive_impression_addition": "伴桶柄状撕裂碎片移位入髁间窝"}, {"id": "pn_men_cyst", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "menisci", "clinical_intent": "排除合并半月板旁囊肿（Parameniscal Cyst）", "label": "半月板周缘未见明确半月板旁囊肿", "negative_text_standard": "半月板关节囊缘未见明确液性高信号半月板旁囊肿形成，未见明显半月板外突（< 3mm）。", "negative_text_concise": "未见明确半月板旁囊肿及明显外突。", "positive_override_template": "紧邻撕裂缘之关节囊旁可见分叶状液性高信号影（大小约 [__]mm），提示合并半月板旁囊肿。", "positive_impression_addition": "合并半月板旁囊肿"}, {"id": "pn_men_acl", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "cruciate_ligaments", "clinical_intent": "运动伤必排：合并前/后交叉韧带撕裂", "label": "前后交叉韧带连续性完整、无撕裂", "negative_text_standard": "前、后交叉韧带走行自然、连续性完整，信号均匀，未见明确撕裂征象。", "negative_text_concise": "前后交叉韧带连续性完整。", "positive_override_template": "前交叉韧带走行区信号增高、连续性中断，提示合并前交叉韧带撕裂。", "positive_impression_addition": "合并前交叉韧带撕裂"}, {"id": "pn_men_cartilage", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "articular_cartilage_space", "clinical_intent": "评估对应负重区软骨损伤与软骨下骨髓水肿", "label": "对应胫股关节面软骨无全层缺损及软骨下骨水肿", "negative_text_standard": "相应间室股骨髁及胫骨平台关节面软骨连续尚完整，未见全层剥脱及显著软骨下骨髓水肿。", "negative_text_concise": "对应负重区软骨未见全层缺损及明显软骨下骨水肿。", "positive_override_template": "相应间室负重区关节软骨变薄、局灶性全层缺损，伴软骨下骨髓水肿。", "positive_impression_addition": "伴对应负重区关节软骨损伤"}, {"id": "pn_men_loose", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "synovium_effusion", "clinical_intent": "排除游离软骨/半月板碎块致关节交锁", "label": "关节腔内未见明确游离体", "negative_text_standard": "关节腔及髌上囊内未见明确游离体影，未见明显滑膜异常增生。", "negative_text_concise": "关节腔内未见明确游离体。", "positive_override_template": "关节腔内可见 [__]mm 游离碎块影，提示关节内游离体。", "positive_impression_addition": "伴关节内游离体"}], "impression_rules": {"guideline_ref": "Stoller 半月板 MRI 分级标准 / ISAKOS 半月板撕裂分类共识", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议骨科/运动医学科就诊，结合关节交锁、麦氏征等体格检查评估保守治疗或关节镜下修整/缝合指征。"}}, {"id": "acl_tear", "name": "前交叉韧带（ACL）撕裂", "short_name": "ACL 撕裂", "category": "运动损伤", "modality_hint": "MRI", "keywords": ["前交叉韧带", "前叉", "acl", "韧带断裂", "韧带撕裂", "轴移", "骨挫伤", "segond"], "demo_input": "右膝前交叉韧带中段连续性中断、局部纤维松弛增粗伴高信号，外侧胫骨平台后缘及股骨外髁见对吻骨挫伤，考虑前交叉韧带完全撕裂", "primary_module": "cruciate_ligaments", "positive_slots": [{"key": "tear_grade", "label": "撕裂程度", "placeholder": "完全撕裂 / 部分撕裂", "options": ["完全撕裂", "部分撕裂", "急性完全断裂"], "required": true, "default_empty": "[__撕裂程度]"}, {"key": "site_signs", "label": "部位与直接征象", "placeholder": "如：股骨止点/中段连续性中断、纤维松弛扭曲、T2WI/PDWI 高信号", "required": true, "default_empty": "连续性中断、走行松弛伴弥漫高信号"}, {"key": "bone_bruise", "label": "伴随骨挫伤/胫骨前移", "placeholder": "如：股骨外侧髁及胫骨平台外侧后缘见典型对吻骨髓水肿（骨挫伤）", "required": false, "default_empty": ""}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：前交叉韧带完全撕裂", "required": true, "default_empty": "前交叉韧带撕裂"}], "findings_template": "{side}前交叉韧带{site_signs}{bone_bruise_clause}。", "pertinent_negatives": [{"id": "pn_acl_avulsion", "group": "differential", "group_label": "鉴别诊断与骨折排除", "target_module": "bones_marrow", "clinical_intent": "排除胫骨髁间棘撕脱骨折及 Segond 骨折", "label": "未见胫骨髁间棘撕脱骨折及外侧平台 Segond 骨折", "negative_text_standard": "胫骨髁间棘未见明确撕脱骨片，胫骨平台外侧缘皮质连续（未见典型 Segond 撕脱骨折）。", "negative_text_concise": "未见髁间棘撕脱骨折及 Segond 骨折。", "positive_override_template": "胫骨平台外侧缘/髁间棘可见小撕脱骨片（大小约 [__]mm），提示合并 Segond 骨折/髁间棘撕脱骨折。", "positive_impression_addition": "合并 Segond 骨折/胫骨髁间棘撕脱骨折"}, {"id": "pn_acl_triad", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "menisci", "clinical_intent": "必排 O'Donoghue 不幸三联征（内侧半月板 + MCL）", "label": "内侧半月板及内侧副韧带未见明确撕裂（无不幸三联征）", "negative_text_standard": "内、外侧半月板前后角及体部形态信号正常，未见明确撕裂；内侧副韧带连续性完整（未见典型“不幸三联征”合并伤）。", "negative_text_concise": "半月板及内侧副韧带未见明确撕裂。", "positive_override_template": "伴内侧半月板后角 III 级撕裂及内侧副韧带损伤（提示膝关节“不幸三联征”）。", "positive_impression_addition": "合并内侧半月板及内侧副韧带损伤"}, {"id": "pn_acl_pcl", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "collateral_ligaments", "clinical_intent": "排除后交叉韧带及后外侧角（PLC）多韧带损伤", "label": "后交叉韧带及外侧副韧带/后外侧角结构完整", "negative_text_standard": "后交叉韧带连续性完整（可因胫骨轻度前移略显迂曲，未见撕裂信号）；外侧副韧带、腘肌腱及后外侧角结构完整。", "negative_text_concise": "后交叉韧带及后外侧角结构连续完整。", "positive_override_template": "伴后外侧角（外侧副韧带/腘肌腱）信号增高、连续性欠佳，提示多韧带损伤。", "positive_impression_addition": "合并后外侧角（PLC）损伤"}, {"id": "pn_acl_cartilage", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "articular_cartilage_space", "clinical_intent": "排除急性撞击所致骨软骨塌陷骨折", "label": "股骨外侧髁无明显软骨下皮质塌陷（深沟征）", "negative_text_standard": "股骨外侧髁负重区及外侧沟未见明显骨皮质塌陷骨折（深沟征 < 1.5mm）及大块软骨剥脱。", "negative_text_concise": "股骨外侧髁未见明显皮质塌陷及大块软骨剥脱。", "positive_override_template": "股骨外侧髁外侧沟明显凹陷（深 > 2mm）伴表面软骨塌陷骨折。", "positive_impression_addition": "伴股骨外侧髁骨软骨塌陷骨折"}, {"id": "pn_acl_hemarthrosis", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "synovium_effusion", "clinical_intent": "排除关节内隐匿骨折所致脂液平面", "label": "关节腔积液内未见明确“脂液平面”", "negative_text_standard": "关节腔积液信号均匀，未见明确“脂液平面”（Lipohaemarthrosis，不支持隐匿性关节内皮质骨折）。", "negative_text_concise": "关节腔未见脂液平面。", "positive_override_template": "髌上囊积液内见明确分层状“脂液平面”，高度提示合并关节内隐匿性骨折。", "positive_impression_addition": "关节腔见脂液平面，提示合并隐匿性关节内骨折"}], "impression_rules": {"guideline_ref": "AAOS 前交叉韧带损伤临床实践指南 / 骨肌 MRI 诊断规范", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议运动医学科就诊，结合 Lachman 试验及膝关节稳定性评估个体化康复或关节镜下 ACL 重建方案。"}}, {"id": "pcl_tear", "name": "后交叉韧带（PCL）撕裂", "short_name": "PCL 撕裂", "category": "运动损伤", "modality_hint": "MRI / CT", "keywords": ["后交叉韧带", "后叉", "pcl", "仪表盘", "胫骨后缘撕脱"], "demo_input": "左膝后交叉韧带体部明显增粗、纤维连续性中断伴 PDWI 高信号，考虑后交叉韧带完全撕裂", "primary_module": "cruciate_ligaments", "positive_slots": [{"key": "tear_grade", "label": "撕裂程度", "placeholder": "完全撕裂 / 部分撕裂 / 止点撕脱", "options": ["完全撕裂", "部分撕裂", "胫骨止点撕脱损伤"], "required": true, "default_empty": "[__撕裂程度]"}, {"key": "site_signs", "label": "部位与直接征象", "placeholder": "如：体部增粗、信号弥漫增高、连续性中断", "required": true, "default_empty": "增粗伴信号增高、连续性中断"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：后交叉韧带完全撕裂", "required": true, "default_empty": "后交叉韧带撕裂"}], "findings_template": "{side}后交叉韧带{site_signs}。", "pertinent_negatives": [{"id": "pn_pcl_avulsion", "group": "differential", "group_label": "鉴别诊断与骨折排除", "target_module": "bones_marrow", "clinical_intent": "CT/MRI 必排：胫骨平台后缘撕脱骨折（决定内固定术式）", "label": "胫骨后缘 PCL 止点未见撕脱骨折块", "negative_text_standard": "胫骨后缘后交叉韧带止点骨皮质完整，未见明确撕脱骨折块及移位。", "negative_text_concise": "胫骨后缘未见 PCL 止点撕脱骨折。", "positive_override_template": "胫骨后缘 PCL 止点见撕脱骨折块（大小约 [__]mm），向上移位约 [__]mm。", "positive_impression_addition": "伴胫骨后缘 PCL 止点撕脱骨折"}, {"id": "pn_pcl_plc", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "collateral_ligaments", "clinical_intent": "PCL 损伤高发合并伤：排除后外侧角（PLC）损伤", "label": "后外侧角（外侧副韧带、腘肌腱、腓骨小头）完整", "negative_text_standard": "外侧副韧带、腘肌腱及腓骨小头止点连续完整，未见明显后外侧角（PLC）损伤征象。", "negative_text_concise": "外侧副韧带及后外侧角结构完整。", "positive_override_template": "外侧副韧带及腘肌腱连续性中断/信号增高，提示合并后外侧角（PLC）损伤。", "positive_impression_addition": "合并后外侧角（PLC）损伤"}, {"id": "pn_pcl_acl", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "cruciate_ligaments", "clinical_intent": "排除双交叉韧带断裂（膝关节脱位高危征象）", "label": "前交叉韧带连续性完整（排除多韧带膝关节脱位）", "negative_text_standard": "前交叉韧带走行自然、连续性完整，信号未见明显异常。", "negative_text_concise": "前交叉韧带连续完整。", "positive_override_template": "同时见前交叉韧带连续性中断，提示双交叉韧带断裂（高度警惕膝关节脱位后复位）。", "positive_impression_addition": "合并前交叉韧带断裂（多韧带损伤，警惕膝关节脱位）"}, {"id": "pn_pcl_vessel", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "高能量后撞击必排：腘窝血管周围血肿", "label": "腘窝血管神经束清晰，未见明显血肿及假性动脉瘤", "negative_text_standard": "腘窝结构清晰，腘动静脉流空信号/走行正常，周围未见明显大血肿压迫。", "negative_text_concise": "腘窝神经血管束未见明显受压及血肿。", "positive_override_template": "腘窝深部见片状出血血肿影紧邻腘动静脉，建议急诊行下肢血管 CTA 排除腘动脉损伤。", "positive_impression_addition": "腘窝深部血肿，警惕腘血管损伤，建议急查 CTA"}, {"id": "pn_pcl_meniscus", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "menisci", "clinical_intent": "排除合并内外侧半月板撕裂", "label": "内外侧半月板未见明确 III 级撕裂", "negative_text_standard": "内、外侧半月板前后角形态规整，未见明确达关节面之撕裂信号。", "negative_text_concise": "内外侧半月板未见明确撕裂。", "positive_override_template": "伴 [__] 侧半月板 [__] 角 III 级撕裂。", "positive_impression_addition": "合并半月板撕裂"}], "impression_rules": {"guideline_ref": "中华医学会运动医疗分会后交叉韧带损伤诊疗共识", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议运动医学科结合后抽屉试验评估稳定度；若拟手术评估骨性止点，可结合薄层 CT 三维重建。"}}, {"id": "collateral_ligament_injury", "name": "内/外侧副韧带损伤（MCL / LCL）", "short_name": "内外侧副韧带损伤", "category": "运动损伤", "modality_hint": "MRI", "keywords": ["内侧副韧带", "外侧副韧带", "侧副韧带", "mcl", "lcl", "韧带拉伤", "韧带水肿"], "demo_input": "右膝内侧副韧带股骨止点区明显增粗、部分纤维连续性中断，周围软组织显著水肿，考虑内侧副韧带 II 级损伤（部分撕裂）", "primary_module": "collateral_ligaments", "positive_slots": [{"key": "ligament_side", "label": "受累韧带", "placeholder": "内侧副韧带（MCL） / 外侧副韧带（LCL）", "options": ["内侧副韧带（MCL）", "外侧副韧带（LCL）"], "required": true, "default_empty": "[__侧副韧带]"}, {"key": "injury_grade", "label": "损伤分级与征象", "placeholder": "如：II 级损伤（部分纤维中断、增粗伴周围水肿）", "options": ["I 级损伤（韧带连续完整，周围水肿）", "II 级损伤（部分纤维中断、增粗伴高信号）", "III 级损伤（完全断裂、回缩）"], "required": true, "default_empty": "信号增高、增粗伴周围软组织水肿（[__]级损伤）"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：内侧副韧带 II 级损伤（部分撕裂）", "required": true, "default_empty": "侧副韧带损伤"}], "findings_template": "{side}{ligament_side}呈{injury_grade}，对侧副韧带连续性完整。", "pertinent_negatives": [{"id": "pn_col_avulsion", "group": "differential", "group_label": "鉴别诊断与止点排除", "target_module": "bones_marrow", "clinical_intent": "排除止点撕脱骨折或陈旧 Pellegrini-Stieda 钙化", "label": "韧带骨止点无撕脱骨折及陈旧钙化（Pellegrini-Stieda 病）", "negative_text_standard": "股骨内外上髁、胫骨内侧干骺端及腓骨小头止点骨皮质连续，未见撕脱骨片及陈旧钙化灶。", "negative_text_concise": "侧副韧带止点未见撕脱骨折及陈旧钙化。", "positive_override_template": "止点骨皮质见小撕脱骨片（如腓骨小头弓状征撕脱）/陈旧新月形钙化影（Pellegrini-Stieda 征）。", "positive_impression_addition": "伴止点撕脱骨折/陈旧钙化"}, {"id": "pn_col_cruciate", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "cruciate_ligaments", "clinical_intent": "必排合并前/后交叉韧带损伤（决定支具保守或手术）", "label": "前后交叉韧带连续性完整", "negative_text_standard": "前、后交叉韧带走行及连续性完整，未见明确撕裂信号。", "negative_text_concise": "前后交叉韧带完整。", "positive_override_template": "合并前/后交叉韧带信号增高、连续性中断。", "positive_impression_addition": "合并交叉韧带撕裂"}, {"id": "pn_col_meniscus", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "menisci", "clinical_intent": "MCL 深层与内侧半月板紧密相连：必排半月板-关节囊分离", "label": "未见半月板撕裂及半月板-关节囊分离", "negative_text_standard": "内外侧半月板形态及信号正常，内侧半月板与关节囊连接紧密，未见半月板囊分离征象。", "negative_text_concise": "未见半月板撕裂及半月板囊分离。", "positive_override_template": "内侧半月板后角见撕裂信号，或半月板与关节囊间见液性裂隙（半月板囊分离）。", "positive_impression_addition": "伴半月板撕裂/半月板囊分离"}, {"id": "pn_col_stener", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "collateral_ligaments", "clinical_intent": "III 级 MCL 损伤必排：鹅足肌腱下方卡压（Stener-like 病变）", "label": "无远端韧带断端翻转卡压（Stener-like 征象）", "negative_text_standard": "未见韧带远端断端向上翻转嵌顿于鹅足肌腱浅面（排除 Stener-like 病变），相邻鹅足滑囊无明显脓肿。", "negative_text_concise": "未见韧带断端翻转嵌顿。", "positive_override_template": "MCL 远端断端向上翻转位于鹅足肌腱浅面，符合 Stener-like 病变（提示需手术修复）。", "positive_impression_addition": "提示 MCL Stener-like 断端卡压"}, {"id": "pn_col_hemarthrosis", "group": "staging", "group_label": "合并伤与并发症排除", "target_module": "synovium_effusion", "clinical_intent": "排除大量积血及关节内隐匿骨折", "label": "无大量关节腔积血及脂液平面", "negative_text_standard": "关节腔未见大量积血扩张及脂液平面。", "negative_text_concise": "关节腔无大量积血及脂液平面。", "positive_override_template": "关节腔见明显积血及脂液平面，警惕关节内隐匿骨折。", "positive_impression_addition": "伴关节腔积血/脂液平面"}], "impression_rules": {"guideline_ref": "骨肌影像侧副韧带 I–III 级 MRI 分级标准", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议骨科结合内外翻应力试验评估侧方稳定性，指导铰链支具制动康复或手术治疗。"}}, {"id": "knee_osteoarthritis", "name": "膝关节骨关节炎（OA / 退行性骨关节病）", "short_name": "骨关节炎 (OA)", "category": "退变与软骨", "modality_hint": "CT & MRI", "keywords": ["骨关节炎", "oa", "退行性", "退变", "骨质增生", "骨赘", "关节间隙变窄", "软骨下硬化", "囊变"], "demo_input": "右膝内侧胫股关节间隙明显变窄，关节缘多发骨赘形成，软骨下骨质硬化伴小囊变及局灶软骨磨损，考虑中重度膝关节骨关节炎", "primary_module": "articular_cartilage_space", "positive_slots": [{"key": "compartment", "label": "主要受累间室", "placeholder": "如：内侧胫股间室及髌股间室", "options": ["内侧胫股间室为主", "外侧胫股间室为主", "全膝三间室（以内侧为著）", "髌股间室为主"], "required": true, "default_empty": "[__间室]"}, {"key": "oa_signs", "label": "核心退变征象", "placeholder": "如：关节间隙变窄、关节缘骨赘形成、软骨下骨质硬化伴小囊变及软骨变薄缺损", "required": true, "default_empty": "关节间隙变窄，关节缘骨质增生骨赘形成，软骨下骨硬化及小囊变"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：膝关节退行性骨关节炎（中重度）", "required": true, "default_empty": "膝关节退行性骨关节炎（OA）"}], "findings_template": "{side}关节呈退行性改变，以{compartment}明显，表现为{oa_signs}。", "pertinent_negatives": [{"id": "pn_oa_fracture", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "老年疼痛加重必排：软骨下不全骨折（SIFK）/ 急性骨折", "label": "无软骨下不全骨折线及急性塌陷骨折", "negative_text_standard": "负重区软骨下未见明确与关节面平行的低信号不全骨折线，未见急性关节面塌陷及大片骨坏死征象。", "negative_text_concise": "未见明确软骨下不全骨折及急性塌陷。", "positive_override_template": "股骨内侧髁/胫骨平台负重区软骨下见低信号不全骨折线伴大片骨髓水肿，提示合并软骨下不全骨折（SIFK）。", "positive_impression_addition": "合并软骨下不全骨折（SIFK）"}, {"id": "pn_oa_cppd", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "menisci", "clinical_intent": "鉴别焦磷酸钙沉积病（CPPD / 假性痛风）及痛风", "label": "半月板及关节软骨无典型钙化（CPPD）及痛风石侵蚀", "negative_text_standard": "半月板及透明软骨内未见典型线状焦磷酸钙沉积钙化影（不支持 CPPD），关节旁未见穿凿样骨侵蚀及高密度痛风石。", "negative_text_concise": "未见软骨钙化（CPPD）及痛风石骨侵蚀。", "positive_override_template": "半月板及关节软骨见线状钙化影（提示合并 CPPD 软骨钙质沉着症）/关节旁见痛风石伴穿凿样骨侵蚀。", "positive_impression_addition": "伴软骨钙质沉着（CPPD）/痛风性关节炎征象"}, {"id": "pn_oa_septic", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "synovium_effusion", "clinical_intent": "鉴别急性化脓性关节炎", "label": "无化脓性关节炎征象（无厚壁滑膜脓肿及广泛软组织蜂窝织炎）", "negative_text_standard": "滑膜未见显著不规则厚壁增生及脓肿形成，关节周围软组织未见广泛蜂窝织炎改变（不支持化脓性感染）。", "negative_text_concise": "未见化脓性关节炎及脓肿征象。", "positive_override_template": "滑膜显著厚壁增生伴周围软组织广泛水肿及脓肿形成，高度警惕合并化脓性关节炎。", "positive_impression_addition": "滑膜显著增厚伴周围渗出，警惕合并化脓性关节炎"}, {"id": "pn_oa_loose", "group": "staging", "group_label": "并发症与交锁排除", "target_module": "synovium_effusion", "clinical_intent": "排除骨赘脱落形成关节内游离体", "label": "关节腔内未见明确骨软骨游离体", "negative_text_standard": "关节腔、髌上囊及后关节囊内未见明确游离骨软骨体影。", "negative_text_concise": "关节腔内未见明确游离体。", "positive_override_template": "关节腔/髌上囊内可见游离骨性高密度/低信号影（较大者约 [__]mm），提示合并关节内游离体。", "positive_impression_addition": "合并关节内游离体"}, {"id": "pn_oa_tumor", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "排除老年溶骨性转移或恶性骨质破坏", "label": "扫描野骨质无侵袭性溶骨破坏及软组织肿块", "negative_text_standard": "膝关节组成骨未见侵袭性溶骨性骨质破坏、骨膜反应及周围软组织肿块影。", "negative_text_concise": "未见恶性骨质破坏及软组织肿块。", "positive_override_template": "局部骨质见虫蚀样溶骨破坏伴软组织肿块，恶性骨肿瘤或转移待排。", "positive_impression_addition": "局部见侵袭性骨质破坏，肿瘤性病变待排"}], "impression_rules": {"guideline_ref": "中国骨关节炎诊疗指南 / Kellgren-Lawrence 与 WORMS 评估标准", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议结合站立负重位 X 线及临床疼痛功能评分，由骨科制定阶梯化保守或关节置换评估方案。"}}, {"id": "chondromalacia_patellae", "name": "髌骨软化症 / 髌股关节软骨退变", "short_name": "髌骨软化症", "category": "退变与软骨", "modality_hint": "MRI", "keywords": ["髌骨软化", "髌股", "髌骨软骨", "outerbridge", "软骨变薄", "软骨裂隙", "软骨缺损"], "demo_input": "左膝髌骨内侧及外侧关节面软骨不均匀变薄、局部见深达软骨厚度 50% 以上之高信号裂隙，伴少许软骨下骨髓水肿，考虑髌骨软化症（Outerbridge III 级）", "primary_module": "articular_cartilage_space", "positive_slots": [{"key": "facet", "label": "受累髌骨关节面", "placeholder": "如：髌骨外侧关节面及中央嵴", "options": ["髌骨内侧关节面", "髌骨外侧关节面", "髌骨中央嵴及双侧关节面"], "required": true, "default_empty": "髌骨[__]关节面"}, {"key": "grade_signs", "label": "Outerbridge 分级与软骨征象", "placeholder": "如：软骨局部变薄、裂隙深达全层 50% 以上（Outerbridge III 级）", "options": ["软骨肿胀信号增高、表面尚完整（I级）", "软骨表浅毛糙缺损 < 50%（II级）", "软骨深裂隙/缺损 > 50%（III级）", "软骨全层缺损伴软骨下骨暴露囊变（IV级）"], "required": true, "default_empty": "软骨变薄、信号不均及局灶缺损"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：髌骨软化症（Outerbridge III 级）", "required": true, "default_empty": "髌骨软化症"}], "findings_template": "{side}{facet}关节软骨呈{grade_signs}；胫股关节软骨及间隙尚可。", "pertinent_negatives": [{"id": "pn_cmp_dislocation", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "collateral_ligaments", "clinical_intent": "鉴别急性/复发性髌骨外侧脱位", "label": "无急性髌骨脱位征象（MPFL 完整、无典型对吻骨挫伤）", "negative_text_standard": "内侧髌股韧带（MPFL）连续性完整，髌骨内侧缘及股骨外侧髁外缘未见急性外侧脱位典型对吻骨髓水肿。", "negative_text_concise": "MPFL 完整，未见髌骨脱位征象。", "positive_override_template": "内侧髌股韧带撕裂伴髌骨内侧缘及股骨外侧髁外缘对吻骨挫伤，提示急性髌骨外侧脱位。", "positive_impression_addition": "合并急性髌骨外侧脱位及 MPFL 损伤"}, {"id": "pn_cmp_dysplasia", "group": "staging", "group_label": "解剖危险因素评估", "target_module": "articular_cartilage_space", "clinical_intent": "评估是否存在明显滑车发育不良或高位髌骨", "label": "股骨滑车形态尚可，无显著滑车发育不良及高位髌骨", "negative_text_standard": "股骨滑车沟形态尚深，髌骨在位、未见明显外倾半脱位及显著高位髌骨。", "negative_text_concise": "髌股轨迹尚正，未见显著滑车发育不良。", "positive_override_template": "股骨滑车沟浅平（滑车发育不良）伴髌骨轻度外倾/高位髌骨（Insall-Salvati 指数增高）。", "positive_impression_addition": "伴股骨滑车发育不良/髌股轨迹异常"}, {"id": "pn_cmp_fracture", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "排除髌骨隐匿骨折或应力骨折", "label": "髌骨骨皮质连续，无骨折及骨坏死", "negative_text_standard": "髌骨骨皮质完整连续，未见明确骨折线、二分髌骨骨髓水肿及髌骨缺血性坏死。", "negative_text_concise": "髌骨未见骨折线及骨坏死。", "positive_override_template": "髌骨内见低信号骨折线伴广泛骨髓水肿，提示髌骨隐匿/应力性骨折。", "positive_impression_addition": "合并髌骨隐匿骨折"}, {"id": "pn_cmp_tendon", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "extensor_tendons", "clinical_intent": "鉴别前膝痛另一主因：髌腱炎 / Hoffa 脂肪垫撞击", "label": "股四头肌腱、髌韧带及髌下脂肪垫未见明显异常", "negative_text_standard": "股四头肌腱及髌韧带连续完整、未见增粗撕裂；髌下脂肪垫（Hoffa 脂肪垫）上外侧未见明显撞击水肿。", "negative_text_concise": "伸膝肌腱及 Hoffa 脂肪垫未见明显水肿撞击。", "positive_override_template": "伴髌下脂肪垫上外侧区高信号水肿/髌韧带近端增粗高信号，提示合并髌股外侧撞击或髌腱炎。", "positive_impression_addition": "伴 Hoffa 脂肪垫撞击/髌腱炎"}, {"id": "pn_cmp_bursa", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "排除髌前滑囊炎（女仆膝）", "label": "髌骨前方皮下无滑囊积液增厚", "negative_text_standard": "髌骨前方皮下软组织清晰，未见髌前滑囊积液及炎性肿胀。", "negative_text_concise": "未见髌前滑囊炎。", "positive_override_template": "髌骨前方皮下见新月形液性信号伴软组织水肿，提示合并髌前滑囊炎。", "positive_impression_addition": "合并髌前滑囊炎"}], "impression_rules": {"guideline_ref": "改良 Outerbridge 软骨损伤 MRI 分级标准", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议避免剧烈屈膝负重（如深蹲、频繁爬楼），加强股四头肌内侧头肌力锻炼并骨科随诊。"}}, {"id": "patellar_dislocation_mpfl", "name": "急性髌骨外侧脱位 / MPFL 损伤", "short_name": "髌骨脱位 / MPFL", "category": "运动损伤", "modality_hint": "MRI / CT", "keywords": ["髌骨脱位", "外侧脱位", "mpfl", "内侧髌股韧带", "内侧支持带", "滑车发育不良", "tt-tg"], "demo_input": "右膝内侧髌股韧带（MPFL）髌骨附着处连续性中断伴周围水肿，髌骨内侧缘及股骨外侧髁外侧份见典型对吻骨挫伤，考虑急性一过性髌骨外侧脱位伴 MPFL 撕裂", "primary_module": "collateral_ligaments", "positive_slots": [{"key": "mpfl_signs", "label": "MPFL / 内侧支持带表现", "placeholder": "如：内侧髌股韧带（MPFL）连续性中断、信号增高伴周围软组织水肿", "required": true, "default_empty": "内侧髌股韧带（MPFL）连续性中断伴周围显著水肿"}, {"key": "kissing_bruise", "label": "典型对吻骨挫伤/半脱位", "placeholder": "如：髌骨内侧缘及股骨外侧髁前外缘见典型对吻骨髓水肿，髌骨轻度外移外倾", "required": true, "default_empty": "髌骨内侧缘及股骨外侧髁前外侧见典型对吻骨挫伤"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：急性髌骨外侧脱位（复位后改变）伴 MPFL 撕裂", "required": true, "default_empty": "急性髌骨外侧脱位伴内侧髌股韧带（MPFL）撕裂"}], "findings_template": "{side}{mpfl_signs}；{kissing_bruise}。", "pertinent_negatives": [{"id": "pn_pdis_loose", "group": "staging", "group_label": "手术指征必排（急诊关键）", "target_module": "synovium_effusion", "clinical_intent": "绝对手术指征必排：髌骨内缘/外髁骨软骨骨折片脱落为游离体", "label": "关节腔内未见脱落之骨软骨游离体", "negative_text_standard": "髌骨内侧关节面及股骨外侧髁未见大块骨软骨剥脱，关节腔内未见明确游离骨软骨碎块。", "negative_text_concise": "未见骨软骨骨折片脱落入关节腔。", "positive_override_template": "髌骨内下极/股骨外侧髁见骨软骨缺损，并于关节腔内见游离骨软骨片（大小约 [__]mm）。", "positive_impression_addition": "伴骨软骨骨折及关节内游离体（请及时骨科评估复位固定）"}, {"id": "pn_pdis_dysplasia", "group": "staging", "group_label": "解剖危险因素评估", "target_module": "articular_cartilage_space", "clinical_intent": "评估复发风险：滑车发育不良、高位髌骨、TT-TG 增宽", "label": "无重度股骨滑车发育不良及显著 TT-TG 增宽", "negative_text_standard": "股骨滑车沟形态尚可（未见重度凸面滑车发育不良），髌骨高度大致正常，TT-TG 距离未见显著增宽（< 20mm）。", "negative_text_concise": "未见重度滑车发育不良及显著高位髌骨。", "positive_override_template": "伴股骨滑车发育不良（滑车浅平）、高位髌骨及/或 TT-TG 间距增宽（约 [__]mm），提示复发脱位解剖危险因素。", "positive_impression_addition": "伴滑车发育不良/解剖危险因素（易复发）"}, {"id": "pn_pdis_acl", "group": "staging", "group_label": "合并伤排除", "target_module": "cruciate_ligaments", "clinical_intent": "排除合并 ACL 或 MCL 损伤", "label": "前后交叉韧带及内外侧副韧带连续完整", "negative_text_standard": "前、后交叉韧带及内、外侧副韧带连续性完整，未见明确撕裂。", "negative_text_concise": "交叉韧带及侧副韧带完整。", "positive_override_template": "合并前交叉韧带/内侧副韧带损伤。", "positive_impression_addition": "合并交叉韧带/内侧副韧带损伤"}, {"id": "pn_pdis_tendon", "group": "staging", "group_label": "合并伤排除", "target_module": "extensor_tendons", "clinical_intent": "排除股四头肌腱或髌韧带断裂", "label": "股四头肌腱及髌韧带连续完整", "negative_text_standard": "股四头肌腱及髌韧带连续性完整，未见撕裂回缩。", "negative_text_concise": "股四头肌腱及髌韧带完整。", "positive_override_template": "伴股四头肌腱/髌韧带部分撕裂。", "positive_impression_addition": "合并伸膝肌腱损伤"}, {"id": "pn_pdis_lipo", "group": "staging", "group_label": "合并伤排除", "target_module": "synovium_effusion", "clinical_intent": "排除关节腔脂液平面（提示关节内皮质骨折）", "label": "关节腔积液内未见脂液平面", "negative_text_standard": "关节腔积液内未见明显脂液平面。", "negative_text_concise": "未见脂液平面。", "positive_override_template": "髌上囊积液内见明确脂液平面，提示合并关节内骨软骨骨折。", "positive_impression_addition": "伴关节腔脂液平面"}], "impression_rules": {"guideline_ref": "急性髌骨脱位 MRI / CT 解剖危险因素评估规范（Dejour / TT-TG）", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议运动医学科就诊评估初次保守制动或 MPFL 重建指征；如需精确术前测量 TT-TG 及滑车分型可加行膝关节伸直位 CT。"}}, {"id": "tibial_plateau_fracture", "name": "胫骨平台骨折（Schatzker 分型）", "short_name": "胫骨平台骨折", "category": "骨折创伤", "modality_hint": "CT & MRI", "keywords": ["胫骨平台", "平台骨折", "schatzker", "劈裂", "塌陷", "干骺端骨折", "胫骨上端骨折"], "demo_input": "右胫骨外侧平台见劈裂伴关节面塌陷骨折，最大塌陷深度约 6mm，骨折线累及外侧关节面，考虑右胫骨外侧平台骨折（Schatzker II 型）", "primary_module": "bones_marrow", "positive_slots": [{"key": "location", "label": "受累平台部位", "placeholder": "如：胫骨外侧平台 / 内侧平台 / 双侧平台", "options": ["胫骨外侧平台", "胫骨内侧平台", "胫骨双侧平台（干骺端分离）"], "required": true, "default_empty": "胫骨[__]侧平台"}, {"key": "fracture_pattern", "label": "骨折形态与 Schatzker 分型", "placeholder": "如：劈裂伴关节面塌陷骨折（Schatzker II 型）", "options": ["单纯劈裂骨折（Schatzker I 型）", "劈裂伴关节面塌陷（Schatzker II 型）", "单纯中央塌陷骨折（Schatzker III 型）", "内侧平台骨折（Schatzker IV 型）", "双髁骨折（Schatzker V/VI 型）"], "required": true, "default_empty": "骨皮质中断，见骨折线累及关节面"}, {"key": "displacement", "label": "塌陷深度与移位量化 (mm)", "placeholder": "如：关节面最大塌陷约 6mm，分离移位约 3mm", "required": true, "default_empty": "关节面塌陷约[__]mm、移位约[__]mm"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：胫骨外侧平台骨折（Schatzker II 型）", "required": true, "default_empty": "胫骨平台骨折"}], "findings_template": "{side}{location}骨皮质中断、骨小梁紊乱，呈{fracture_pattern}，{displacement}。", "pertinent_negatives": [{"id": "pn_tpf_intraarticular_frag", "group": "staging", "group_label": "手术复位关键排查", "target_module": "synovium_effusion", "clinical_intent": "排除游离碎骨块翻转嵌顿入关节间隙", "label": "关节间隙内未见翻转游离碎骨片嵌顿", "negative_text_standard": "胫股关节间隙内未见翻转脱出之游离碎骨片嵌顿，股骨远端关节面形态尚完整。", "negative_text_concise": "关节间隙内未见游离碎骨片嵌顿。", "positive_override_template": "关节间隙内见游离碎骨块嵌顿（大小约 [__]mm），影响关节面匹配。", "positive_impression_addition": "伴关节腔内游离碎骨片嵌顿"}, {"id": "pn_tpf_fibula_spine", "group": "staging", "group_label": "合并骨伤排除", "target_module": "bones_marrow", "clinical_intent": "排除合并腓骨小头骨折、股骨髁骨折及胫骨髁间棘撕脱", "label": "腓骨小头、股骨髁及胫骨髁间棘未见合并骨折", "negative_text_standard": "同侧腓骨小头、胫骨髁间棘、股骨内外侧髁及髌骨骨皮质连续，未见明确合并骨折。", "negative_text_concise": "腓骨小头、髁间棘及股骨髁未见合并骨折。", "positive_override_template": "合并同侧腓骨小头骨折/胫骨髁间棘撕脱骨折。", "positive_impression_addition": "合并腓骨小头/胫骨髁间棘骨折"}, {"id": "pn_tpf_vessel", "group": "staging", "group_label": "急诊血管与筋膜室风险排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "高能量骨折（尤其 IV/V/VI 型）必排腘窝血肿及血管受压", "label": "腘窝软组织未见巨大血肿及明显血管神经受压", "negative_text_standard": "关节周围软组织轻中度肿胀，腘窝内未见巨大血肿压迫血管神经束，皮下未见游离积气（不支持开放性骨折征象）。", "negative_text_concise": "腘窝未见巨大血肿，未见皮下积气。", "positive_override_template": "腘窝后方见大片高密度血肿影压迫血管区，或皮下见游离积气（提示开放性损伤），警惕血管损伤/骨筋膜室综合征。", "positive_impression_addition": "伴腘窝显著血肿/皮下积气，请急诊评估血管及筋膜室压力"}, {"id": "pn_tpf_ligament", "group": "staging", "group_label": "软组织合并伤说明", "target_module": "cruciate_ligaments", "clinical_intent": "提醒排查合并半月板嵌压及交叉韧带损伤", "label": "髁间窝未见撕脱骨片（若为 CT，提示必要时 MRI 评估韧带半月板）", "negative_text_standard": "髁间窝及韧带附着区未见明确撕脱骨片（注：若为 CT 评估，对半月板嵌压及韧带撕裂显示有限，必要时建议 MRI 进一步明确）。", "negative_text_concise": "韧带止点未见撕脱骨片（软组织损伤建议结合 MRI）。", "positive_override_template": "MRI 示合并外侧半月板撕裂/嵌压或前交叉韧带撕裂。", "positive_impression_addition": "合并半月板/交叉韧带损伤"}, {"id": "pn_tpf_tumor", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "排除骨肿瘤/骨囊肿基础上的病理性骨折", "label": "骨折区无溶骨性骨肿瘤背景（排除病理性骨折）", "negative_text_standard": "骨折端及周围骨髓腔未见明确溶骨性骨质破坏或膨胀性软组织肿块（不支持病理性骨折）。", "negative_text_concise": "未见病理性骨折基础病变。", "positive_override_template": "骨折区见边界不清之溶骨性破坏及软组织肿块，高度警惕病理性骨折。", "positive_impression_addition": "骨折区见溶骨破坏，警惕病理性骨折"}], "impression_rules": {"guideline_ref": "Schatzker 胫骨平台骨折分型及三柱分型 CT 评估规范", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}（{displacement}）。", "recommendation": "建议创伤骨科结合三维重建制定复位内固定方案；术前可酌情行 MRI 评估半月板及韧带合并伤。"}}, {"id": "patellar_fracture", "name": "髌骨骨折", "short_name": "髌骨骨折", "category": "骨折创伤", "modality_hint": "CT & MRI", "keywords": ["髌骨骨折", "横行骨折", "粉碎性骨折", "髌骨粉碎", "髌骨撕脱", "髌骨断端"], "demo_input": "左髌骨中份见横行骨折线，累及后方关节面，断端分离约 4mm，关节面台阶约 2.5mm，考虑左髌骨横行骨折", "primary_module": "bones_marrow", "positive_slots": [{"key": "pattern", "label": "骨折类型", "placeholder": "如：横行骨折 / 粉碎性骨折 / 下极撕脱骨折", "options": ["横行骨折", "粉碎性（星芒状）骨折", "纵行骨折", "下极撕脱性骨折"], "required": true, "default_empty": "[__类型]骨折"}, {"key": "displacement", "label": "断端分离与关节面台阶 (mm)", "placeholder": "如：断端分离约 4mm，关节面台阶约 2.5mm", "required": true, "default_empty": "断端分离约[__]mm，关节面台阶约[__]mm"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：左髌骨横行骨折", "required": true, "default_empty": "髌骨骨折"}], "findings_template": "{side}髌骨见{pattern}，骨折线锐利累及髌骨关节面，{displacement}。", "pertinent_negatives": [{"id": "pn_pf_bipartite", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "鉴别先天性二分髌骨（最常见误诊坑）", "label": "骨折线锐利无硬化边，不支持先天性二分髌骨", "negative_text_standard": "骨折端边缘锐利、无骨皮质包绕硬化缘，不符合外上极典型先天性二分髌骨变异表现。", "negative_text_concise": "骨折缘锐利无硬化，不支持二分髌骨。", "positive_override_template": "外上极骨块边缘光滑伴完整皮质硬化边，考虑先天性二分髌骨（非急性骨折），请结合压痛点。", "positive_impression_addition": "注意鉴别先天性二分髌骨"}, {"id": "pn_pf_stepoff", "group": "staging", "group_label": "手术指征关键评估", "target_module": "articular_cartilage_space", "clinical_intent": "非手术指征核查：无显著关节面台阶（>2mm）及断端分离（>3mm）", "label": "无重度关节面粉碎塌陷（适合保守评估时确认）", "negative_text_standard": "髌骨后方关节面尚平整，未见多发碎骨片严重塌陷错位。", "negative_text_concise": "髌骨关节面未见严重粉碎塌陷。", "positive_override_template": "髌骨关节面显著粉碎塌陷、台阶 > 2mm 且断端明显分离 > 3mm（提示伸膝支持带撕裂，具手术复位指征）。", "positive_impression_addition": "伴关节面明显台阶及断端分离"}, {"id": "pn_pf_other_fx", "group": "staging", "group_label": "合并骨伤排除", "target_module": "bones_marrow", "clinical_intent": "仪表盘撞击必排：合并股骨滑车/胫骨平台骨折", "label": "股骨滑车、股骨髁及胫骨平台未见合并骨折", "negative_text_standard": "股骨滑车、股骨内外侧髁及胫骨平台骨皮质完整，未见合并骨折。", "negative_text_concise": "股骨髁及胫骨平台未见合并骨折。", "positive_override_template": "伴股骨滑车/股骨髁骨软骨骨折或胫骨平台骨折。", "positive_impression_addition": "合并股骨髁/胫骨平台骨折"}, {"id": "pn_pf_loose", "group": "staging", "group_label": "合并伤排除", "target_module": "synovium_effusion", "clinical_intent": "排除关节腔游离碎骨片及明显脂液平面", "label": "关节腔内未见游离碎骨片", "negative_text_standard": "关节腔内未见明确游离碎骨片嵌顿。", "negative_text_concise": "关节腔内未见游离碎骨片。", "positive_override_template": "关节腔内见游离碎骨片（约 [__]mm）及显著脂液平面。", "positive_impression_addition": "伴关节内游离碎骨片"}, {"id": "pn_pf_extensor", "group": "staging", "group_label": "伸膝装置评估", "target_module": "extensor_tendons", "clinical_intent": "排除股四头肌腱或髌韧带完全断裂", "label": "股四头肌腱及髌韧带连续性尚存，未见明显回缩", "negative_text_standard": "股四头肌腱及髌韧带连续性尚存，未见肌腱完全离断回缩及皮下积气。", "negative_text_concise": "股四头肌腱及髌韧带未见完全离断。", "positive_override_template": "伴髌韧带/股四头肌腱连续性中断，髌骨明显上移/下移，提示伸膝装置断裂。", "positive_impression_addition": "合并伸膝肌腱断裂"}], "impression_rules": {"guideline_ref": "髌骨骨折 AO/OTA 分型及手术指征影像评估规范", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}（{displacement}）。", "recommendation": "建议创伤骨科结合直腿抬高功能（伸膝装置完整性）评估石膏支具保守或切开复位内固定指征。"}}, {"id": "baker_cyst", "name": "腘窝囊肿（Baker 囊肿）", "short_name": "腘窝囊肿", "category": "滑膜与囊肿", "modality_hint": "MRI", "keywords": ["腘窝囊肿", "baker", "贝克囊肿", "半膜肌", "腓肠肌内侧头", "腘窝液性"], "demo_input": "右膝腘窝内侧（腓肠肌内侧头与半膜肌腱之间）见长圆形液性信号囊性影，大小约 35×18mm，边界清晰，考虑腘窝囊肿（Baker 囊肿）", "primary_module": "popliteal_soft_tissue", "positive_slots": [{"key": "size_mm", "label": "囊肿大小 (mm)", "placeholder": "如：35×18mm", "required": true, "default_empty": "[__]×[__]mm"}, {"key": "morphology", "label": "位置与形态特征", "placeholder": "如：位于腓肠肌内侧头与半膜肌腱之间，呈典型“颈部”与关节腔相通，T1WI 低信号、T2WI/PDWI 均匀高信号", "required": true, "default_empty": "位于腓肠肌内侧头与半膜肌腱之间，呈均匀液性信号，边界清晰"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：腘窝囊肿（Baker 囊肿）", "required": true, "default_empty": "腘窝囊肿（Baker 囊肿）"}], "findings_template": "{side}腘窝内侧见一囊性占位影，{morphology}，大小约{size_mm}。", "pertinent_negatives": [{"id": "pn_baker_rupture", "group": "staging", "group_label": "急诊并发症排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "鉴别深静脉血栓（DVT）：排除腘窝囊肿破裂渗漏（假性血栓性静脉炎）", "label": "囊壁完整，无囊肿破裂及小腿后方筋膜间大片渗液", "negative_text_standard": "囊肿壁光整连续，下极边缘锐利，小腿后方腓肠肌内侧头筋膜间及皮下未见羽状液性渗出（不支持囊肿破裂）。", "negative_text_concise": "囊壁完整，未见破裂渗出征象。", "positive_override_template": "囊肿下极边界模糊欠清，见液性渗出沿腓肠肌内侧头筋膜间隙向下蔓延，提示腘窝囊肿破裂（临床需注意与下肢深静脉血栓鉴别）。", "positive_impression_addition": "伴囊肿破裂渗出（请临床鉴别下肢深静脉血栓）"}, {"id": "pn_baker_aneurysm", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "鉴别腘动脉瘤或动静脉畸形", "label": "与腘动脉界限清晰，无流空效应及搏动伪影（排除腘动脉瘤）", "negative_text_standard": "囊肿位于内侧经典解剖间隙，与腘动静脉分界清晰，病灶内未见血管流空效应及相位编码搏动伪影（排除腘动脉瘤）。", "negative_text_concise": "与腘动脉分界清晰，不支持腘动脉瘤。", "positive_override_template": "病灶与腘动脉管腔延续或伴流空/血栓分层信号，高度警惕腘动脉瘤，建议急查 CTA。", "positive_impression_addition": "与腘动脉关系密切，警惕腘动脉瘤，建议 CTA"}, {"id": "pn_baker_tumor", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "鉴别滑膜肉瘤、神经鞘瘤或粘液样脂肪肉瘤", "label": "囊壁薄而光滑，囊内无实性壁结节及异常增厚分隔", "negative_text_standard": "囊壁薄而均匀，内部未见实性软组织壁结节、粗大不规则分隔及明显实性占位成分（不支持囊实性软组织肿瘤）。", "negative_text_concise": "囊壁光整，未见实性壁结节及肿瘤征象。", "positive_override_template": "囊内见异常实性软组织结节/不规则厚壁分隔，软组织肿瘤性病变不除外，建议增强 MRI。", "positive_impression_addition": "囊内见实性成分，肿瘤性病变待排，建议增强 MRI"}, {"id": "pn_baker_meniscus", "group": "staging", "group_label": "原发关节内病因排查", "target_module": "menisci", "clinical_intent": "成人 Baker 囊肿多继发于关节内病变：排查内侧半月板后角撕裂", "label": "内外侧半月板未见明确撕裂（无明确半月板源性诱因）", "negative_text_standard": "内、外侧半月板前后角形态规整，未见明确 III 级撕裂信号。", "negative_text_concise": "内外侧半月板未见明确撕裂。", "positive_override_template": "伴内侧半月板后角 III 级撕裂（考虑为腘窝囊肿原发诱因）。", "positive_impression_addition": "伴内侧半月板后角撕裂"}, {"id": "pn_baker_synovitis", "group": "staging", "group_label": "并发症排除", "target_module": "synovium_effusion", "clinical_intent": "排除囊内游离软骨体及重度增生性滑膜炎", "label": "囊内及关节腔未见游离体及显著滑膜绒毛增生", "negative_text_standard": "囊腔及关节腔内未见明确低信号游离体及显著绒毛结节样滑膜增生。", "negative_text_concise": "囊内未见游离体及明显滑膜增生。", "positive_override_template": "囊腔内见多发类圆形低信号游离体影（提示合并滑膜软骨瘤病/继发游离体）。", "positive_impression_addition": "囊内见多发游离体"}], "impression_rules": {"guideline_ref": "膝关节囊性病变 MRI 鉴别诊断规范", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}（约{size_mm}）。", "recommendation": "若无明显胀痛或压迫症状可定期随访；如症状明显建议骨科评估关节内基础病变处理或关节镜下内引流术。"}}, {"id": "synovitis_effusion", "name": "滑膜炎 / 关节腔积液（含痛风/类风湿鉴别）", "short_name": "滑膜炎 / 积液", "category": "滑膜与囊肿", "modality_hint": "MRI / CT", "keywords": ["滑膜炎", "关节积液", "关节腔积液", "髌上囊积液", "滑膜增厚", "痛风性", "类风湿"], "demo_input": "左膝髌上囊及关节腔内见中量积液，滑膜弥漫性轻中度增厚伴水肿，考虑滑膜炎伴关节腔积液", "primary_module": "synovium_effusion", "positive_slots": [{"key": "effusion_amount", "label": "积液量", "placeholder": "少量 / 中量 / 大量", "options": ["少量", "中量", "大量"], "required": true, "default_empty": "[__]量"}, {"key": "synovium_signs", "label": "滑膜形态与信号/强化特征", "placeholder": "如：滑膜弥漫性轻中度增厚，增强扫描呈均匀强化", "required": true, "default_empty": "滑膜弥漫性轻中度增厚"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：膝关节滑膜炎伴关节腔中量积液", "required": true, "default_empty": "膝关节滑膜炎伴关节腔积液"}], "findings_template": "{side}髌上囊及关节腔内见{effusion_amount}积液，{synovium_signs}。", "pertinent_negatives": [{"id": "pn_syn_septic", "group": "differential", "group_label": "急诊必排鉴别诊断", "target_module": "popliteal_soft_tissue", "clinical_intent": "急诊红线：排除化脓性关节炎及骨髓炎", "label": "无骨髓广泛水肿、软骨快速侵蚀及周围脓肿（排除化脓性关节炎）", "negative_text_standard": "关节组成骨未见广泛骨髓水肿及快速软骨破坏，关节囊外周围肌间隙未见环形强化脓肿及明显蜂窝织炎（不支持化脓性关节炎）。", "negative_text_concise": "未见广泛骨髓水肿及周围脓肿，不支持化脓性关节炎。", "positive_override_template": "伴邻近广泛骨髓水肿、软骨侵蚀及关节旁厚壁脓肿形成，高度警惕化脓性关节炎，请急诊穿刺培养。", "positive_impression_addition": "伴广泛骨髓水肿及周围渗出，高度警惕化脓性关节炎"}, {"id": "pn_syn_pvns", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "synovium_effusion", "clinical_intent": "鉴别色素沉着绒毛结节性滑膜炎（PVNS / 弥漫型腱鞘巨细胞瘤）", "label": "滑膜内无含铁血黄素低信号结节（排除 PVNS）", "negative_text_standard": "增厚滑膜内未见典型 T1WI/T2WI 均呈极低信号之含铁血黄素绒毛结节（不支持 PVNS）。", "negative_text_concise": "未见含铁血黄素低信号结节，不支持 PVNS。", "positive_override_template": "增厚滑膜呈分叶状结节样增生，各序列见特征性含铁血黄素极低信号影，高度提示 PVNS（弥漫型腱鞘巨细胞瘤）。", "positive_impression_addition": "滑膜见含铁血黄素低信号结节，高度提示 PVNS"}, {"id": "pn_syn_gout", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "鉴别痛风性关节炎与类风湿性关节炎（RA）", "label": "关节旁无高密度痛风石及穿凿样/边缘性骨侵蚀", "negative_text_standard": "关节旁软组织及肌腱区未见明确痛风石结节，关节面边缘未见典型穿凿样或鼠咬样骨质侵蚀。", "negative_text_concise": "未见痛风石结节及边缘性骨质侵蚀。", "positive_override_template": "关节旁见痛风石沉积伴悬缘穿凿样骨侵蚀（提示痛风性关节炎）/关节缘多发边缘性骨侵蚀（提示炎性/类风湿性关节炎）。", "positive_impression_addition": "伴骨质侵蚀/痛风石，提示痛风或炎性关节炎（如 RA）可能"}, {"id": "pn_syn_chondro", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "synovium_effusion", "clinical_intent": "鉴别滑膜软骨瘤病", "label": "关节腔内无多发大小相仿软骨/钙化游离体", "negative_text_standard": "关节腔内未见多发大小相仿之软骨或骨化游离体（不支持滑膜软骨瘤病）。", "negative_text_concise": "关节腔内未见多发游离体。", "positive_override_template": "关节腔内见多发大小相仿圆形软骨/钙化结节，提示滑膜软骨瘤病。", "positive_impression_addition": "伴多发关节内游离体，提示滑膜软骨瘤病"}, {"id": "pn_syn_trauma", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "排除创伤性关节积血及隐匿性骨折", "label": "积液内无脂液平面及明确隐匿性骨折", "negative_text_standard": "积液信号均匀，未见明确脂液平面及隐匿性骨折征象。", "negative_text_concise": "未见脂液平面及隐匿骨折。", "positive_override_template": "关节积液呈分层状脂液平面，提示创伤性积血合并关节内隐匿骨折。", "positive_impression_addition": "伴脂液平面，提示创伤性关节积血/隐匿骨折"}], "impression_rules": {"guideline_ref": "膝关节滑膜病变 MRI 鉴别诊断规范", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议结合血沉、CRP、血尿酸、风湿免疫指标及必要时关节穿刺液检查明确滑膜炎病因。"}}, {"id": "ocd_osteonecrosis", "name": "剥脱性骨软骨炎（OCD）/ 软骨下骨坏死（SONK）", "short_name": "OCD / 软骨下骨坏死", "category": "骨缺血与肿瘤", "modality_hint": "MRI / CT", "keywords": ["剥脱性骨软骨炎", "ocd", "骨坏死", "sonk", "sifk", "软骨下不全骨折", "软骨下骨坏死", "缺血坏死"], "demo_input": "右股骨内侧髁负重区外侧面见一约 14×10mm 软骨下局限性异常信号灶，T1WI 低信号、周围少许骨髓水肿，考虑剥脱性骨软骨炎（OCD，稳定期可能）", "primary_module": "bones_marrow", "positive_slots": [{"key": "location", "label": "受累骨髁部位", "placeholder": "如：股骨内侧髁外侧面（经典 OCD 区）/ 股骨内侧髁负重区（SONK）", "options": ["股骨内侧髁外侧面（经典 OCD 好发区）", "股骨内侧髁负重区", "股骨外侧髁负重区", "胫骨内侧平台负重区"], "required": true, "default_empty": "[__股骨髁/平台]"}, {"key": "size_mm", "label": "病灶范围 (mm)", "placeholder": "如：14×10mm", "required": true, "default_empty": "[__]×[__]mm"}, {"key": "signal_signs", "label": "骨质与信号表现", "placeholder": "如：软骨下局灶性 T1WI 低信号、PDWI 周围轻度骨髓水肿，表面软骨尚连续", "required": true, "default_empty": "软骨下局限性低信号区，伴周围骨髓水肿"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：剥脱性骨软骨炎（OCD，倾向稳定型）/ 自发性膝关节骨坏死（SONK）", "required": true, "default_empty": "剥脱性骨软骨炎（OCD）/ 软骨下骨坏死可能"}], "findings_template": "{side}{location}见一约{size_mm}之{signal_signs}。", "pertinent_negatives": [{"id": "pn_ocd_unstable", "group": "staging", "group_label": "稳定性分级关键核查（De Smet 标准）", "target_module": "bones_marrow", "clinical_intent": "决定保守还是手术的核心指标：排除 OCD 不稳定征象", "label": "病灶与母骨间无高信号液性裂隙、无大囊变及软骨破裂（倾向稳定）", "negative_text_standard": "病灶与母骨交界处未见线状 T2WI/PDWI 高信号液性裂隙，深方未见直径 > 5mm 软骨下囊变，表面关节软骨连续完整（符合稳定型表现）。", "negative_text_concise": "病灶基底无液性高信号裂隙及软骨破裂（倾向稳定）。", "positive_override_template": "病灶与母骨间见线状高信号液性裂隙/深方多发囊变（>5mm）及表面软骨中断，提示 OCD 不稳定期。", "positive_impression_addition": "伴基底液性裂隙/软骨破裂，提示病灶不稳定"}, {"id": "pn_ocd_loose", "group": "staging", "group_label": "并发症排除", "target_module": "synovium_effusion", "clinical_intent": "排除骨软骨片完全剥脱形成关节内游离体", "label": "骨软骨片在位，关节腔内未见脱落游离体", "negative_text_standard": "骨软骨病灶尚在位，未见明显移位塌陷，关节腔内未见脱落之游离骨软骨体。", "negative_text_concise": "病灶在位，未见关节内游离体。", "positive_override_template": "原位见空虚骨软骨凹坑，骨软骨片脱落移位至关节腔形成游离体（大小约 [__]mm）。", "positive_impression_addition": "伴骨软骨片剥脱形成关节内游离体"}, {"id": "pn_ocd_meniscus", "group": "staging", "group_label": "诱因排查（SONK/SIFK 关键）", "target_module": "menisci", "clinical_intent": "中老年 SONK/SIFK 极常伴发内侧半月板后根部撕裂", "label": "内侧半月板后根部连续完整、无明显外突", "negative_text_standard": "内侧半月板后根部附着连续完整（未见鬼影征），半月板无明显外突。", "negative_text_concise": "内侧半月板后根部完整。", "positive_override_template": "内侧半月板后根部连续性中断（见“鬼影征”）伴半月板显著外突，提示半月板根部撕裂继发软骨下不全骨折。", "positive_impression_addition": "合并内侧半月板后根部撕裂"}, {"id": "pn_ocd_oa", "group": "staging", "group_label": "并发症排除", "target_module": "articular_cartilage_space", "clinical_intent": "排除继发重度关节面塌陷及骨关节炎", "label": "关节面无显著塌陷变形及重度继发骨关节炎", "negative_text_standard": "相应关节面弧度尚保持，关节间隙未见显著变窄及重度继发骨关节炎改变。", "negative_text_concise": "关节面无明显塌陷，间隙尚可。", "positive_override_template": "伴负重区软骨下骨明显塌陷变平及继发骨关节炎改变。", "positive_impression_addition": "伴关节面塌陷及继发退变"}, {"id": "pn_ocd_tumor", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "鉴别骨骺软骨母细胞瘤等骨肿瘤", "label": "无明显膨胀性骨破坏、骨膜反应及软组织肿块", "negative_text_standard": "病灶局限于软骨下区，未见明显溶骨膨胀破坏、恶性骨膜反应及周围软组织肿块。", "negative_text_concise": "未见肿瘤性骨破坏及软组织肿块。", "positive_override_template": "骨骺区见边界清晰伴周围剧烈水肿及点状钙化之溶骨灶，需鉴别软骨母细胞瘤。", "positive_impression_addition": "需鉴别骨骺肿瘤（如软骨母细胞瘤）"}], "impression_rules": {"guideline_ref": "De Smet OCD 稳定性 MRI 评估标准 / SONK 与 SIFK 诊断共识", "exclude_negative_in_impression": true, "primary_template": "{side}{location}{prelim_dx}（约{size_mm}）。", "recommendation": "建议骨科结合年龄（骨骺是否闭合）与病灶稳定性制定限制负重保守随访或微骨折/骨软骨固定手术方案。"}}, {"id": "synovial_chondromatosis", "name": "滑膜软骨瘤病 / 关节内多发游离体", "short_name": "滑膜软骨瘤病 / 游离体", "category": "滑膜与囊肿", "modality_hint": "CT & MRI", "keywords": ["滑膜软骨瘤", "游离体", "关节鼠", "多发钙化结节", "软骨结节"], "demo_input": "右膝髌上囊、前间室及后关节囊内见多发大小相仿类圆形钙化/骨化结节，较大者约 11mm，考虑原发性滑膜软骨瘤病", "primary_module": "synovium_effusion", "positive_slots": [{"key": "distribution", "label": "分布区域", "placeholder": "如：髌上囊、髁间窝及后关节囊内", "options": ["髌上囊及前后关节囊弥漫分布", "髌上囊为主", "后关节囊及腘窝内为主"], "required": true, "default_empty": "关节腔内（[__区域]）"}, {"key": "nodule_features", "label": "数量、大小及钙化特征", "placeholder": "如：多发大小相仿类圆形钙化/骨化游离体，较大者约 11mm", "required": true, "default_empty": "多发类圆形软骨/钙化游离体，较大者约[__]mm"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：原发性滑膜软骨瘤病 / 关节内多发游离体", "required": true, "default_empty": "滑膜软骨瘤病（关节内多发游离体）"}], "findings_template": "{side}{distribution}见{nodule_features}，伴滑膜轻度增厚及少许积液。", "pertinent_negatives": [{"id": "pn_sc_oa", "group": "differential", "group_label": "原发 vs 继发鉴别", "target_module": "articular_cartilage_space", "clinical_intent": "鉴别原发性滑膜软骨瘤病 vs 骨关节炎继发游离体", "label": "关节面无重度退变及骨赘断裂（支持原发性）", "negative_text_standard": "胫股及髌股关节间隙尚可，关节面未见重度骨关节炎表现及明显骨赘断裂来源（倾向原发性滑膜软骨瘤病）。", "negative_text_concise": "无重度 OA 退变背景，倾向原发性。", "positive_override_template": "伴中重度膝关节骨关节炎及多发骨赘增生，游离体数量较少且大小不一，考虑继发性骨软骨游离体。", "positive_impression_addition": "伴骨关节炎背景，考虑继发性游离体可能"}, {"id": "pn_sc_tumor", "group": "differential", "group_label": "良恶性鉴别排除", "target_module": "bones_marrow", "clinical_intent": "鉴别滑膜软骨肉瘤 / 滑膜肉瘤恶变", "label": "无侵袭性骨髓破坏及向关节囊外浸润性软组织肿块", "negative_text_standard": "邻近骨质未见明显侵袭性骨髓破坏，病灶局限于关节滑膜腔内，未见向关节囊外浸润生长之恶性软组织肿块。", "negative_text_concise": "未见侵袭性骨破坏及囊外恶性浸润肿块。", "positive_override_template": "见骨皮质侵袭破坏、骨髓浸润及囊外巨大分叶软组织肿块，高度警惕恶变（滑膜软骨肉瘤）或滑膜肉瘤。", "positive_impression_addition": "伴骨质侵袭及囊外肿块，警惕恶性变（滑膜软骨肉瘤/滑膜肉瘤）"}, {"id": "pn_sc_pvns", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "synovium_effusion", "clinical_intent": "鉴别 PVNS（无含铁血黄素沉积）", "label": "滑膜无含铁血黄素低信号结节（排除 PVNS）", "negative_text_standard": "滑膜内未见典型含铁血黄素沉积低信号绒毛结节，不支持 PVNS。", "negative_text_concise": "不支持 PVNS。", "positive_override_template": "滑膜伴明显含铁血黄素低信号结节，注意鉴别 PVNS。", "positive_impression_addition": "注意鉴别 PVNS"}, {"id": "pn_sc_lock", "group": "staging", "group_label": "并发症与交锁评估", "target_module": "articular_cartilage_space", "clinical_intent": "排除游离体嵌顿于负重关节间隙致急性交锁", "label": "负重胫股关节间隙内未见游离体直接嵌顿", "negative_text_standard": "胫股负重关节间隙内未见明确游离体卡压嵌顿，相应软骨未见急性刮擦缺损。", "negative_text_concise": "负重关节间隙内未见游离体嵌顿。", "positive_override_template": "见一约 [__]mm 游离体嵌顿于内/外侧胫股关节间隙或髁间窝前部（解释临床关节交锁）。", "positive_impression_addition": "伴游离体嵌顿于关节间隙"}, {"id": "pn_sc_gout", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "鉴别痛风石钙化结节", "label": "关节外肌腱及皮下无痛风石钙化沉积", "negative_text_standard": "关节外肌腱、韧带及皮下软组织未见明确痛风石样云雾状钙化结节。", "negative_text_concise": "关节外未见痛风石沉积。", "positive_override_template": "关节外肌腱及皮下亦见痛风石沉积伴骨侵蚀，倾向痛风性关节炎。", "positive_impression_addition": "注意鉴别痛风性关节炎"}], "impression_rules": {"guideline_ref": "Milgram 滑膜软骨瘤病分期及 CT/MRI 诊断规范", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议骨科评估关节镜下游离体摘除及病变滑膜清理术，并送病理明确诊断。"}}, {"id": "patellar_tendinopathy_hoffa", "name": "髌腱炎（跳跃膝）/ 髌下脂肪垫撞击（Hoffa 病）", "short_name": "髌腱炎 / Hoffa 病", "category": "运动损伤", "modality_hint": "MRI", "keywords": ["髌腱炎", "髌韧带炎", "跳跃膝", "hoffa", "髌下脂肪垫", "脂肪垫水肿", "脂肪垫撞击"], "demo_input": "右膝髌韧带近端（髌骨下极止点）明显增粗伴 PDWI 条片状高信号，伴髌下脂肪垫上外侧区明显水肿，考虑髌腱炎（跳跃膝）伴 Hoffa 脂肪垫撞击", "primary_module": "extensor_tendons", "positive_slots": [{"key": "target_structure", "label": "受累结构", "placeholder": "如：髌韧带近端（髌骨下极附着处）及髌下脂肪垫上外侧区", "options": ["髌韧带近端（髌骨下极止点）", "髌下脂肪垫（Hoffa 脂肪垫）上外侧区", "髌韧带近端及 Hoffa 脂肪垫"], "required": true, "default_empty": "髌韧带近端 / 髌下脂肪垫"}, {"key": "mri_signs", "label": "MRI 异常征象", "placeholder": "如：肌腱局限性梭形增粗、内部 PDWI 高信号，脂肪垫片状高信号水肿", "required": true, "default_empty": "局限性增粗伴 PDWI 高信号水肿"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：髌腱炎（跳跃膝）伴 Hoffa 脂肪垫撞击", "required": true, "default_empty": "髌腱炎 / 髌下脂肪垫撞击（Hoffa 病）"}], "findings_template": "{side}{target_structure}见{mri_signs}。", "pertinent_negatives": [{"id": "pn_hoffa_tear", "group": "staging", "group_label": "手术指征必排", "target_module": "extensor_tendons", "clinical_intent": "排除髌韧带部分/完全撕裂（决定是否急诊缝合）", "label": "髌韧带主体连续性完整，无明显全层撕裂及回缩", "negative_text_standard": "髌韧带主体纤维连续性尚完整，未见明确全层离断、波浪状回缩及高位髌骨移位。", "negative_text_concise": "髌韧带连续性完整，未见完全撕裂。", "positive_override_template": "髌韧带近端/体部见全层高信号中断伴远端回缩及高位髌骨，提示髌韧带撕裂。", "positive_impression_addition": "合并髌韧带部分/完全撕裂"}, {"id": "pn_hoffa_osgood", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "bones_marrow", "clinical_intent": "青少年/运动人群鉴别：胫骨结节骨软骨炎（Osgood-Schlatter）或 Sinding-Larsen-Johansson 病", "label": "胫骨结节及髌骨下极无碎裂及明显骨髓水肿", "negative_text_standard": "胫骨结节及髌骨下极骨皮质光整，未见骨骺碎裂及明显骨髓水肿（不支持典型 Osgood-Schlatter 病）。", "negative_text_concise": "胫骨结节及髌骨下极未见骨碎裂。", "positive_override_template": "胫骨结节见骨块碎裂伴明显骨髓水肿及远端髌腱增粗，符合胫骨结节骨软骨炎（Osgood-Schlatter 病）。", "positive_impression_addition": "伴胫骨结节骨软骨炎（Osgood-Schlatter 病）"}, {"id": "pn_hoffa_bursa", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "extensor_tendons", "clinical_intent": "排除髌下深/浅滑囊脓肿或感染性滑囊炎", "label": "髌下深/浅滑囊未见明显积脓及感染征象", "negative_text_standard": "髌下深、浅滑囊未见明显扩张积液及厚壁强化感染征象。", "negative_text_concise": "髌下深浅滑囊未见明显积液感染。", "positive_override_template": "髌下深滑囊显著扩张积液伴囊壁增厚，提示合并髌下深滑囊炎。", "positive_impression_addition": "合并髌下深滑囊炎"}, {"id": "pn_hoffa_tumor", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "extensor_tendons", "clinical_intent": "鉴别 Hoffa 脂肪垫局限型腱鞘巨细胞瘤或脂肪垫软骨瘤", "label": "髌下脂肪垫内无明确边界清晰实性肿块或钙化骨化块", "negative_text_standard": "髌下脂肪垫内未见明确边界清晰之实性软组织肿块（排除局限型腱鞘巨细胞瘤）及骨化性软骨瘤。", "negative_text_concise": "脂肪垫内未见实性肿块及骨化结节。", "positive_override_template": "髌下脂肪垫内见境界清晰低信号实性结节（约 [__]mm），需鉴别局限型腱鞘巨细胞瘤或 Hoffa 病骨化期。", "positive_impression_addition": "髌下脂肪垫内见实性结节，腱鞘巨细胞瘤待排"}, {"id": "pn_hoffa_meniscus", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "menisci", "clinical_intent": "鉴别前膝痛来源：半月板前角撕裂", "label": "内外侧半月板前角完整无撕裂", "negative_text_standard": "内、外侧半月板前角形态规整，未见明确撕裂信号。", "negative_text_concise": "内外侧半月板前角完整。", "positive_override_template": "伴 [__] 侧半月板前角 III 级撕裂。", "positive_impression_addition": "合并半月板前角撕裂"}], "impression_rules": {"guideline_ref": "前膝痛伸膝装置及 Hoffa 脂肪垫 MRI 诊断规范", "exclude_negative_in_impression": true, "primary_template": "{side}{prelim_dx}。", "recommendation": "建议减少跳跃及剧烈伸膝负荷，运动医学/康复科指导离心肌力训练及物理治疗。"}}, {"id": "knee_bone_tumor_lesion", "name": "膝周骨肿瘤 / 瘤样病变（骨软骨瘤 / 骨巨细胞瘤待排）", "short_name": "膝周骨肿瘤 / 瘤样病变", "category": "骨缺血与肿瘤", "modality_hint": "CT & MRI", "keywords": ["骨肿瘤", "骨软骨瘤", "骨巨细胞瘤", "骨囊肿", "非骨化性纤维瘤", "骨肉瘤", "骨质破坏", "软骨帽", "溶骨"], "demo_input": "右股骨远端内侧干骺端见一带蒂骨性突起背离关节面生长，大小约 24×16mm，骨皮质及髓腔与母骨延续，软骨帽薄（厚约 3mm），考虑骨软骨瘤（良性）", "primary_module": "bones_marrow", "positive_slots": [{"key": "location", "label": "解剖部位（干骺端/骨端/骨骺）", "placeholder": "如：股骨远端内侧干骺端 / 胫骨近端偏心性骨端", "options": ["股骨远端干骺端", "胫骨近端干骺端/骨端", "腓骨近端", "髌骨"], "required": true, "default_empty": "[__骨__段]"}, {"key": "size_mm", "label": "病灶大小 (mm)", "placeholder": "如：24×16mm", "required": true, "default_empty": "[__]×[__]mm"}, {"key": "lesion_features", "label": "骨质与基质/边界特征", "placeholder": "如：背离关节面生长之骨性突起，皮质及髓腔与母骨延续，软骨帽厚约 3mm / 偏心膨胀性溶骨灶，边界尚清", "required": true, "default_empty": "异常骨质占位/密度信号灶，边界尚清"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：良性骨软骨瘤 / 骨巨细胞瘤待排 / 非骨化性纤维瘤", "required": true, "default_empty": "良性骨肿瘤/瘤样病变可能（如骨软骨瘤）"}], "findings_template": "{side}{location}见一约{size_mm}病变，表现为{lesion_features}。", "pertinent_negatives": [{"id": "pn_tumor_malignant", "group": "differential", "group_label": "良恶性核心鉴别排除", "target_module": "bones_marrow", "clinical_intent": "必排恶性骨肉瘤/软骨肉瘤核心侵袭征象", "label": "无虫蚀样骨皮质破坏及恶性骨膜反应（Codman 三角/日光放射）", "negative_text_standard": "病变周围骨皮质未见明显虫蚀样、渗透样侵袭破坏，未见 Codman 三角、葱皮样或日光放射状恶性骨膜反应。", "negative_text_concise": "未见侵袭性骨皮质破坏及恶性骨膜反应。", "positive_override_template": "见明显虫蚀样骨皮质破坏及 Codman 三角/日光放射状恶性骨膜反应，高度警惕恶性骨肿瘤（如骨肉瘤）。", "positive_impression_addition": "伴侵袭性骨破坏及恶性骨膜反应，高度警惕恶性骨肿瘤"}, {"id": "pn_tumor_softtissue", "group": "staging", "group_label": "分期与局部侵犯排除", "target_module": "popliteal_soft_tissue", "clinical_intent": "排除突破骨皮质形成软组织肿块及神经血管束包绕", "label": "周围无浸润性软组织肿块，腘窝神经血管束未受累", "negative_text_standard": "病变未见明显突破骨皮质形成软组织肿块，邻近肌群及腘窝神经血管束受推挤/侵犯征象阴性。", "negative_text_concise": "未见周围软组织肿块及神经血管侵犯。", "positive_override_template": "病灶突破骨皮质形成约 [__]mm 周围软组织肿块，紧邻/包绕神经血管束。", "positive_impression_addition": "伴周围软组织肿块形成及神经血管受累风险"}, {"id": "pn_tumor_cap", "group": "differential", "group_label": "良恶性鉴别排除", "target_module": "bones_marrow", "clinical_intent": "骨软骨瘤必排恶变指标：成人软骨帽厚度 < 15mm", "label": "无异常增厚软骨帽（< 15mm）及继发滑囊炎恶变征象", "negative_text_standard": "表面未见明显不规则分叶状增厚软骨帽（厚度 < 15mm），周围未见明显继发滑囊积液及恶性软骨钙化扩散。", "negative_text_concise": "未见异常增厚软骨帽及恶变征象。", "positive_override_template": "表面软骨帽明显不规则增厚（最大厚约 [__]mm，> 15–20mm）伴周围水肿，高度警惕继发软骨肉瘤恶变。", "positive_impression_addition": "软骨帽明显增厚（>15mm），高度警惕软骨肉瘤恶变"}, {"id": "pn_tumor_fx", "group": "staging", "group_label": "并发症排除", "target_module": "bones_marrow", "clinical_intent": "排除合并病理性骨折或骨软骨瘤蒂部骨折", "label": "病灶区未见合并病理性骨折或蒂部折断", "negative_text_standard": "病灶区及蒂部未见明确病理性骨折线及塌陷移位。", "negative_text_concise": "未见合并病理性骨折。", "positive_override_template": "病灶区/蒂部见低信号骨折线伴周围出血水肿，提示合并病理性骨折。", "positive_impression_addition": "合并病理性骨折"}, {"id": "pn_tumor_skip", "group": "staging", "group_label": "分期排查", "target_module": "bones_marrow", "clinical_intent": "排除同一长骨内跳跃转移灶（Skip Metastasis）及关节腔侵犯", "label": "扫描野其余髓腔未见跳跃病灶，未累及关节腔", "negative_text_standard": "扫描野内骨干其余髓腔信号/密度均匀，未见明确跳跃病灶，病灶未突破关节面累及关节腔。", "negative_text_concise": "未见跳跃病灶及关节腔侵犯。", "positive_override_template": "同侧骨干髓腔内另见异常结节灶（跳跃病灶待排）/病灶突破关节面累及关节腔。", "positive_impression_addition": "伴疑似跳跃病灶/关节腔侵犯"}], "impression_rules": {"guideline_ref": "Bone-RADS 骨肿瘤影像评估规范 / WHO 骨与软组织肿瘤分类", "exclude_negative_in_impression": true, "primary_template": "{side}{location}{prelim_dx}（约{size_mm}）。", "recommendation": "建议骨肿瘤专科结合 X 线、CT 及/或增强 MRI 综合评估，必要时定期随访或穿刺活检明确病理。"}}]}};
+</script>
+<script>
+/**
+ * KneeRadDraft MVP - 膝关节 CT / MRI 辅助报告引擎（15 常见病多选 + 跨病种防冲突 + 纯阳性印象）
+ */
+
+const NORMAL_MODE_ID = "__normal__";
+const STORAGE_KEY_SETTINGS = "knee_raddraft_settings_v1";
+const IS_STANDALONE = Boolean(window.__STANDALONE_SCHEMAS__);
+
+const state = {
+  l1Base: null,
+  l2Diseases: null,
+  side: "右膝",
+  protocolKey: "mri_plain",
+  styleKey: "standard",
+  activeCategory: "全部",
+  searchQuery: "",
+  highlightEnabled: true,
+  activeView: "semantic",
+  isNormalMode: false,
+  selectedDiseaseIds: [],
+  slotsByDisease: {},
+  negStates: {},
+  selectedIncidentals: new Set(),
+  lastAutoReport: {
+    technique: "",
+    findingsPlain: "",
+    impressionPlain: ""
+  },
+  manualEditsDirty: false,
+  customAiOverride: null,
+  settings: {
+    baseUrl: "",
+    model: "",
+    apiKey: "",
+    styleSample: ""
+  }
+};
+
+const $ = (id) => document.getElementById(id);
+
+function showToast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function highlightPlaceholders(escapedHtml) {
+  return escapedHtml.replace(/(\[[^\]]*__[^\]]*\])/g, '<span class="seg-placeholder">$1</span>');
+}
+
+function applySide(text) {
+  return String(text || "").replaceAll("{side}", state.side);
+}
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+    if (raw) Object.assign(state.settings, JSON.parse(raw));
+  } catch {
+    // ignore
+  }
+  $("llmBaseUrl").value = state.settings.baseUrl || "";
+  $("llmModel").value = state.settings.model || "";
+  $("llmApiKey").value = state.settings.apiKey || "";
+  $("personalStyleSample").value = state.settings.styleSample || "";
+}
+
+function saveSettings() {
+  state.settings.baseUrl = $("llmBaseUrl").value.trim();
+  state.settings.model = $("llmModel").value.trim();
+  state.settings.apiKey = $("llmApiKey").value.trim();
+  state.settings.styleSample = $("personalStyleSample").value.trim();
+  localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(state.settings));
+  $("settingsDialog").close();
+  showToast("个人风格与 LLM 配置已保存");
+}
+
+function getDiseaseById(id) {
+  return state.l2Diseases?.diseases.find((d) => d.id === id) || null;
+}
+
+function getSelectedDiseases() {
+  if (state.isNormalMode) return [];
+  return state.selectedDiseaseIds.map(getDiseaseById).filter(Boolean);
+}
+
+function getIncidentals() {
+  return state.l2Diseases?.incidental_library || [];
+}
+
+function ensureDiseaseInitialized(diseaseId, forceClearSlots = false) {
+  const disease = getDiseaseById(diseaseId);
+  if (!disease) return;
+
+  if (!state.slotsByDisease[diseaseId] || forceClearSlots) {
+    const map = {};
+    disease.positive_slots.forEach((s) => {
+      map[s.key] = "";
+    });
+    state.slotsByDisease[diseaseId] = map;
+  }
+
+  disease.pertinent_negatives.forEach((pn) => {
+    if (!state.negStates[pn.id]) {
+      state.negStates[pn.id] = {
+        status: "unverified_neg",
+        customPositiveText: pn.positive_override_template
+      };
+    }
+  });
+}
+
+function setNormalMode() {
+  state.isNormalMode = true;
+  state.selectedDiseaseIds = [];
+  state.customAiOverride = null;
+  state.manualEditsDirty = false;
+  renderAllPanels();
+}
+
+function setSelectedDiseases(diseaseIds, forceClearSlots = false) {
+  const unique = [...new Set(diseaseIds)].filter((id) => Boolean(getDiseaseById(id)));
+  if (unique.length === 0) {
+    setNormalMode();
+    return;
+  }
+  state.isNormalMode = false;
+  state.selectedDiseaseIds = unique;
+  state.customAiOverride = null;
+  unique.forEach((id) => ensureDiseaseInitialized(id, forceClearSlots));
+  state.manualEditsDirty = false;
+  renderAllPanels();
+}
+
+function toggleDiseaseSelection(diseaseId) {
+  state.customAiOverride = null;
+  if (state.isNormalMode) {
+    setSelectedDiseases([diseaseId], false);
+    return;
+  }
+  if (state.selectedDiseaseIds.includes(diseaseId)) {
+    const remaining = state.selectedDiseaseIds.filter((id) => id !== diseaseId);
+    if (remaining.length === 0) setNormalMode();
+    else setSelectedDiseases(remaining, false);
+  } else {
+    setSelectedDiseases([...state.selectedDiseaseIds, diseaseId], false);
+  }
+}
+
+function renderAllPanels() {
+  renderCategoryTabs();
+  renderDiseasePills();
+  renderSlotEditors();
+  renderNegativesChecklist();
+  renderReport();
+}
+
+/* ==================== 1. 跨病种冲突与去重引擎 ==================== */
+
+function evaluateNegativesMeta(selectedDiseases) {
+  const conflictRules = state.l2Diseases?.conflict_rules || {};
+  const dedupeTopics = state.l2Diseases?.dedupe_topics || {};
+  const selectedIdSet = new Set(selectedDiseases.map((d) => d.id));
+  const meta = {};
+
+  for (const d of selectedDiseases) {
+    for (const pn of d.pertinent_negatives) {
+      const conflictIds = conflictRules[pn.id] || [];
+      const conflictingDiseases = conflictIds
+        .filter((cid) => cid !== d.id && selectedIdSet.has(cid))
+        .map(getDiseaseById)
+        .filter(Boolean);
+      meta[pn.id] = { conflictWith: conflictingDiseases, dedupedBy: null };
+    }
+  }
+
+  const seenTopics = {};
+  for (const d of selectedDiseases) {
+    for (const pn of d.pertinent_negatives) {
+      if (meta[pn.id].conflictWith.length > 0) continue;
+      const st = state.negStates[pn.id];
+      if (!st || st.status === "skipped" || st.status === "flipped_pos") continue;
+      const topic = dedupeTopics[pn.id];
+      if (!topic) continue;
+      if (seenTopics[topic]) {
+        meta[pn.id].dedupedBy = seenTopics[topic].diseaseName;
+      } else {
+        seenTopics[topic] = { pnId: pn.id, diseaseName: d.short_name };
+      }
+    }
+  }
+
+  return meta;
+}
+
+/* ==================== 2. 膝关节短句智能解析（支持多病种 + 侧别 + 尺寸） ==================== */
+
+function detectDiseasesFromText(text) {
+  const lower = text.toLowerCase();
+  const scored = [];
+  for (const d of state.l2Diseases.diseases) {
+    let score = 0;
+    for (const kw of d.keywords) {
+      if (lower.includes(kw.toLowerCase())) {
+        score += kw.length >= 3 ? 3 : 2;
+      }
+    }
+    if (score > 0) scored.push({ disease: d, score });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map((s) => s.disease);
+}
+
+function extractSize(text) {
+  const match = text.match(/(\d+(?:\.\d+)?(?:\s*[×xX*]\s*\d+(?:\.\d+)?)?\s*(?:mm|cm|毫米|厘米))/i);
+  if (!match) return "";
+  let raw = match[1].replace(/\s+/g, "");
+  if (/cm|厘米/i.test(raw)) {
+    const num = parseFloat(raw);
+    if (!Number.isNaN(num)) return `${Math.round(num * 10)}mm`;
+  }
+  return raw.replace(/毫米/g, "mm");
+}
+
+function extractPrelimDx(text) {
+  const match = text.match(/(?:初步)?(?:考虑|拟诊|提示|倾向于?|符合|诊断为?)([^，。；\n]+)/);
+  return match && match[1] ? match[1].trim() : "";
+}
+
+function extractSlotsForDisease(disease, clauseText) {
+  ensureDiseaseInitialized(disease.id, false);
+  const slotMap = state.slotsByDisease[disease.id];
+  const size = extractSize(clauseText);
+  const prelim = extractPrelimDx(clauseText);
+
+  if (prelim && "prelim_dx" in slotMap) slotMap.prelim_dx = prelim;
+  if (size && "size_mm" in slotMap) slotMap.size_mm = size;
+
+  switch (disease.id) {
+    case "meniscal_tear": {
+      const mLoc = clauseText.match(/(?:内侧|外侧)半月板(?:前角|后角|体部(?:及[前后]角)?)?/);
+      if (mLoc) slotMap.location = mLoc[0];
+      if (/水平撕裂/.test(clauseText)) slotMap.tear_pattern = "线状高信号达关节面（水平撕裂）";
+      else if (/斜行撕裂/.test(clauseText)) slotMap.tear_pattern = "斜行高信号达关节面（斜行撕裂）";
+      else if (/纵行撕裂|纵裂/.test(clauseText)) slotMap.tear_pattern = "垂直高信号达关节面（纵行撕裂）";
+      else if (/复合撕裂/.test(clauseText)) slotMap.tear_pattern = "复合撕裂伴形态不规整";
+      else if (/线状高信号|撕裂/.test(clauseText)) slotMap.tear_pattern = "线状高信号影达关节面（Stoller III 级）";
+      break;
+    }
+    case "acl_tear": {
+      if (/完全撕裂|完全断裂/.test(clauseText)) slotMap.tear_grade = "完全撕裂";
+      else if (/部分撕裂/.test(clauseText)) slotMap.tear_grade = "部分撕裂";
+      const signs = [];
+      if (/中段/.test(clauseText)) signs.push("中段");
+      if (/股骨止点/.test(clauseText)) signs.push("股骨止点区");
+      if (/连续性中断|断裂/.test(clauseText)) signs.push("连续性中断");
+      if (/增粗/.test(clauseText)) signs.push("纤维松弛增粗");
+      if (/高信号/.test(clauseText)) signs.push("伴 PDWI/T2WI 高信号");
+      if (signs.length) slotMap.site_signs = signs.join("、");
+      if (/对吻|骨挫伤|骨髓水肿/.test(clauseText)) {
+        slotMap.bone_bruise = "股骨外侧髁及胫骨平台外侧后缘见典型对吻骨髓水肿（骨挫伤）";
+      }
+      break;
+    }
+    case "pcl_tear": {
+      if (/完全撕裂|完全断裂/.test(clauseText)) slotMap.tear_grade = "完全撕裂";
+      else if (/部分撕裂/.test(clauseText)) slotMap.tear_grade = "部分撕裂";
+      else if (/撕脱/.test(clauseText)) slotMap.tear_grade = "胫骨止点撕脱损伤";
+      if (/增粗|中断|高信号/.test(clauseText)) {
+        slotMap.site_signs = "体部明显增粗、纤维连续性中断伴 PDWI 高信号";
+      }
+      break;
+    }
+    case "collateral_ligament_injury": {
+      if (/内侧副韧带|mcl/i.test(clauseText)) slotMap.ligament_side = "内侧副韧带（MCL）";
+      else if (/外侧副韧带|lcl/i.test(clauseText)) slotMap.ligament_side = "外侧副韧带（LCL）";
+      if (/iii级|3级|完全断裂/i.test(clauseText)) slotMap.injury_grade = "III 级损伤（完全断裂、回缩）";
+      else if (/ii级|2级|部分/i.test(clauseText)) slotMap.injury_grade = "II 级损伤（部分纤维中断、增粗伴高信号）";
+      else if (/i级|1级|水肿/i.test(clauseText)) slotMap.injury_grade = "I 级损伤（韧带连续完整，周围水肿）";
+      break;
+    }
+    case "knee_osteoarthritis": {
+      if (/内侧/.test(clauseText)) slotMap.compartment = "内侧胫股间室为主";
+      else if (/外侧/.test(clauseText)) slotMap.compartment = "外侧胫股间室为主";
+      else if (/髌股/.test(clauseText)) slotMap.compartment = "髌股间室为主";
+      else slotMap.compartment = "全膝三间室（以内侧为著）";
+      const s = [];
+      if (/间隙.*窄/.test(clauseText)) s.push("关节间隙变窄");
+      if (/骨赘|增生/.test(clauseText)) s.push("关节缘多发骨赘形成");
+      if (/硬化/.test(clauseText)) s.push("软骨下骨质硬化");
+      if (/囊变/.test(clauseText)) s.push("伴小囊变");
+      if (/软骨/.test(clauseText)) s.push("及局灶关节软骨磨损变薄");
+      if (s.length) slotMap.oa_signs = s.join("，");
+      break;
+    }
+    case "chondromalacia_patellae": {
+      if (/内侧.*外侧|双侧/.test(clauseText)) slotMap.facet = "髌骨中央嵴及双侧关节面";
+      else if (/外侧/.test(clauseText)) slotMap.facet = "髌骨外侧关节面";
+      else if (/内侧/.test(clauseText)) slotMap.facet = "髌骨内侧关节面";
+      if (/iv级|4级|全层/i.test(clauseText)) slotMap.grade_signs = "软骨全层缺损伴软骨下骨暴露囊变（IV级）";
+      else if (/iii级|3级|50%/i.test(clauseText)) slotMap.grade_signs = "软骨深裂隙/缺损 > 50%（III级）";
+      else if (/ii级|2级/i.test(clauseText)) slotMap.grade_signs = "软骨表浅毛糙缺损 < 50%（II级）";
+      else if (/i级|1级/i.test(clauseText)) slotMap.grade_signs = "软骨肿胀信号增高、表面尚完整（I级）";
+      break;
+    }
+    case "patellar_dislocation_mpfl": {
+      if (/mpfl|内侧髌股韧带|内侧支持带/i.test(clauseText)) {
+        slotMap.mpfl_signs = "内侧髌股韧带（MPFL）髌骨附着处连续性中断伴周围显著水肿";
+      }
+      if (/对吻|骨挫伤|水肿/.test(clauseText)) {
+        slotMap.kissing_bruise = "髌骨内侧缘及股骨外侧髁外侧份见典型对吻骨挫伤";
+      }
+      break;
+    }
+    case "tibial_plateau_fracture": {
+      if (/外侧平台/.test(clauseText)) slotMap.location = "胫骨外侧平台";
+      else if (/内侧平台/.test(clauseText)) slotMap.location = "胫骨内侧平台";
+      else if (/双侧|双髁/.test(clauseText)) slotMap.location = "胫骨双侧平台（干骺端分离）";
+
+      if (/ii\s*型|2\s*型|劈裂.*塌陷/i.test(clauseText)) slotMap.fracture_pattern = "劈裂伴关节面塌陷（Schatzker II 型）";
+      else if (/iii\s*型|3\s*型/i.test(clauseText)) slotMap.fracture_pattern = "单纯中央塌陷骨折（Schatzker III 型）";
+      else if (/iv\s*型|4\s*型/i.test(clauseText)) slotMap.fracture_pattern = "内侧平台骨折（Schatzker IV 型）";
+      else if (/v\s*型|vi\s*型|5\s*型|6\s*型/i.test(clauseText)) slotMap.fracture_pattern = "双髁骨折（Schatzker V/VI 型）";
+      else if (/劈裂/.test(clauseText)) slotMap.fracture_pattern = "单纯劈裂骨折（Schatzker I 型）";
+
+      const disp = clauseText.match(/(?:塌陷|移位)[^，。；]*/g);
+      if (disp) slotMap.displacement = disp.join("，");
+      else if (size) slotMap.displacement = `关节面最大塌陷深度约 ${size}`;
+      break;
+    }
+    case "patellar_fracture": {
+      if (/横行/.test(clauseText)) slotMap.pattern = "横行骨折";
+      else if (/粉碎/.test(clauseText)) slotMap.pattern = "粉碎性（星芒状）骨折";
+      else if (/纵行/.test(clauseText)) slotMap.pattern = "纵行骨折";
+      else if (/撕脱/.test(clauseText)) slotMap.pattern = "下极撕脱性骨折";
+      const disp = clauseText.match(/(?:分离|台阶|移位)[^，。；]*/g);
+      if (disp) slotMap.displacement = disp.join("，");
+      else if (size) slotMap.displacement = `断端分离约 ${size}`;
+      break;
+    }
+    case "baker_cyst": {
+      if (/腓肠肌|半膜肌|长圆形|液性/.test(clauseText)) {
+        slotMap.morphology = "位于腓肠肌内侧头与半膜肌腱之间，呈均匀液性信号，边界清晰";
+      }
+      break;
+    }
+    case "synovitis_effusion": {
+      if (/大量/.test(clauseText)) slotMap.effusion_amount = "大量";
+      else if (/中量/.test(clauseText)) slotMap.effusion_amount = "中量";
+      else if (/少量/.test(clauseText)) slotMap.effusion_amount = "少量";
+      if (/增厚|水肿/.test(clauseText)) slotMap.synovium_signs = "滑膜弥漫性轻中度增厚伴水肿";
+      break;
+    }
+    case "ocd_osteonecrosis": {
+      if (/股骨内侧髁外侧面/.test(clauseText)) slotMap.location = "股骨内侧髁外侧面（经典 OCD 好发区）";
+      else if (/股骨内侧髁/.test(clauseText)) slotMap.location = "股骨内侧髁负重区";
+      else if (/股骨外侧髁/.test(clauseText)) slotMap.location = "股骨外侧髁负重区";
+      else if (/胫骨/.test(clauseText)) slotMap.location = "胫骨内侧平台负重区";
+      if (/低信号|水肿/.test(clauseText)) {
+        slotMap.signal_signs = "软骨下局限性异常信号灶，T1WI 低信号、周围见骨髓水肿";
+      }
+      break;
+    }
+    case "synovial_chondromatosis": {
+      if (/髌上囊.*后关节囊/.test(clauseText)) slotMap.distribution = "髌上囊及前后关节囊弥漫分布";
+      else if (/髌上囊/.test(clauseText)) slotMap.distribution = "髌上囊为主";
+      else if (/后关节囊|腘窝/.test(clauseText)) slotMap.distribution = "后关节囊及腘窝内为主";
+      if (size) slotMap.nodule_features = `多发大小相仿类圆形钙化/骨化结节，较大者约 ${size}`;
+      break;
+    }
+    case "patellar_tendinopathy_hoffa": {
+      if (/髌韧带/.test(clauseText) && /脂肪垫|hoffa/i.test(clauseText)) {
+        slotMap.target_structure = "髌韧带近端及 Hoffa 脂肪垫";
+      } else if (/脂肪垫|hoffa/i.test(clauseText)) {
+        slotMap.target_structure = "髌下脂肪垫（Hoffa 脂肪垫）上外侧区";
+      } else if (/髌韧带|髌腱/.test(clauseText)) {
+        slotMap.target_structure = "髌韧带近端（髌骨下极止点）";
+      }
+      if (/增粗|高信号|水肿/.test(clauseText)) {
+        slotMap.mri_signs = "局限性增粗伴 PDWI 条片状高信号水肿";
+      }
+      break;
+    }
+    case "knee_bone_tumor_lesion": {
+      if (/股骨远端/.test(clauseText)) slotMap.location = "股骨远端干骺端";
+      else if (/胫骨近端/.test(clauseText)) slotMap.location = "胫骨近端干骺端/骨端";
+      else if (/腓骨/.test(clauseText)) slotMap.location = "腓骨近端";
+      else if (/髌骨/.test(clauseText)) slotMap.location = "髌骨";
+      if (/骨软骨瘤|带蒂|软骨帽/.test(clauseText)) {
+        slotMap.lesion_features = "带蒂骨性突起背离关节面生长，骨皮质及髓腔与母骨延续，软骨帽薄";
+      } else if (/溶骨|膨胀/.test(clauseText)) {
+        slotMap.lesion_features = "偏心膨胀性溶骨性骨质破坏区，边界尚清";
+      }
+      break;
+    }
+  }
+}
+
+function parseQuickInput(text) {
+  const cleaned = text.trim();
+  if (!cleaned) {
+    showToast("请先输入一句话初步诊断或点击「填入已选病种示例」");
+    return;
+  }
+
+  // Auto-detect side
+  if (/左膝|左胫骨|左股骨|左髌骨/.test(cleaned)) {
+    state.side = "左膝";
+    $("sideSelect").value = "左膝";
+  } else if (/右膝|右胫骨|右股骨|右髌骨/.test(cleaned)) {
+    state.side = "右膝";
+    $("sideSelect").value = "右膝";
+  } else if (/双膝/.test(cleaned)) {
+    state.side = "双膝";
+    $("sideSelect").value = "双膝";
+  }
+
+  if (/^(?:左膝|右膝|双膝)?(?:关节)?(?:ct|mri)?(?:平扫|增强)?(?:正常|未见明显异常|未见异常|无明显异常|无异常|阴性)$/i.test(cleaned)) {
+    setNormalMode();
+    $("parseHint").textContent = `已切换为「${state.side}正常 / 未见明显异常」底板模式。`;
+    showToast(`已切换：${state.side}正常（未见明显异常）`);
+    return;
+  }
+
+  const clauses = cleaned
+    .split(/[；;\n。]+|(?:同时|另见|合并见)/)
+    .map((c) => c.trim())
+    .filter(Boolean);
+
+  const clauseMap = new Map();
+  for (const clause of clauses) {
+    const matched = detectDiseasesFromText(clause);
+    if (matched.length > 0) {
+      const top = matched[0];
+      if (!clauseMap.has(top.id)) clauseMap.set(top.id, []);
+      clauseMap.get(top.id).push(clause);
+    }
+  }
+
+  const matchedIds = [...clauseMap.keys()];
+  if (matchedIds.length === 0) {
+    const fb = detectDiseasesFromText(cleaned);
+    if (fb.length > 0) {
+      matchedIds.push(fb[0].id);
+      clauseMap.set(fb[0].id, [cleaned]);
+    }
+  }
+
+  if (matchedIds.length === 0) {
+    showToast("未自动匹配到知识库病种，请直接点击上方病种胶囊勾选");
+    return;
+  }
+
+  setSelectedDiseases(matchedIds, true);
+  for (const id of matchedIds) {
+    const d = getDiseaseById(id);
+    const dText = (clauseMap.get(id) || [cleaned]).join("，");
+    extractSlotsForDisease(d, dText);
+  }
+
+  state.manualEditsDirty = false;
+  renderAllPanels();
+
+  const names = matchedIds.map((id) => getDiseaseById(id)?.short_name).filter(Boolean).join(" + ");
+  $("parseHint").textContent = `已识别【${state.side}】${matchedIds.length} 个病种（${names}）并提取槽位，冲突阴性已自动处理。`;
+  showToast(`已匹配：${state.side} · ${names}`);
+}
+
+/* ==================== 3. L1 (CT/MRI自适应) + 多病种 L2 无冲突融合 ==================== */
+
+function getSlotValue(disease, key) {
+  const slotDef = disease.positive_slots.find((s) => s.key === key);
+  const val = (state.slotsByDisease[disease.id]?.[key] || "").trim();
+  if (val) return val;
+  return slotDef ? slotDef.default_empty : "";
+}
+
+function buildPositiveSentence(disease) {
+  let tpl = applySide(disease.findings_template);
+  for (const s of disease.positive_slots) {
+    tpl = tpl.replaceAll(`{${s.key}}`, getSlotValue(disease, s.key));
+  }
+  const slotMap = state.slotsByDisease[disease.id] || {};
+  const bruiseVal = (slotMap.bone_bruise || "").trim();
+  tpl = tpl.replaceAll("{bone_bruise_clause}", bruiseVal ? `，${bruiseVal}` : "");
+  return tpl.replace(/，，+/g, "，").replace(/，。/g, "。").replace(/；。/g, "。");
+}
+
+function getModuleDefaultNormal(mod, modalityMode, isConcise) {
+  let raw = "";
+  if (modalityMode === "ct") {
+    raw = isConcise ? mod.default_normal_ct_concise : mod.default_normal_ct_standard;
+  } else {
+    raw = isConcise ? mod.default_normal_mri_concise : mod.default_normal_mri_standard;
+  }
+  return applySide(raw);
+}
+
+function assembleReport() {
+  const l1 = state.l1Base;
+  if (!l1) return null;
+
+  const protocol = l1.scan_protocols[state.protocolKey] || l1.scan_protocols.mri_plain;
+  const modalityMode = protocol.modality_mode || "mri";
+  const technique = applySide(protocol.technique_text);
+  const isConcise = state.styleKey === "concise";
+
+  const incidentalByModule = {};
+  const incidentalImpressions = [];
+  for (const inc of getIncidentals()) {
+    if (state.selectedIncidentals.has(inc.id)) {
+      if (!incidentalByModule[inc.target_module]) incidentalByModule[inc.target_module] = [];
+      incidentalByModule[inc.target_module].push(applySide(inc.finding));
+      incidentalImpressions.push(applySide(inc.impression));
+    }
+  }
+
+  // Normal mode
+  if (state.isNormalMode) {
+    const findingsLinesHtml = [];
+    const findingsLinesPlain = [];
+    for (const mod of l1.modules) {
+      const modIncs = incidentalByModule[mod.id] || [];
+      if (modIncs.length > 0) {
+        findingsLinesPlain.push(modIncs.join(""));
+        findingsLinesHtml.push(modIncs.map((t) => `<span class="seg-pos">${escapeHtml(t)}</span>`).join(""));
+      } else {
+        const defNormal = getModuleDefaultNormal(mod, modalityMode, isConcise);
+        findingsLinesPlain.push(defNormal);
+        findingsLinesHtml.push(escapeHtml(defNormal));
+      }
+    }
+
+    let impressionPlain = "";
+    let impressionHtml = "";
+    if (incidentalImpressions.length > 0) {
+      impressionPlain = incidentalImpressions.map((t, i) => `${i + 1}. ${t}`).join("\n");
+      impressionHtml = incidentalImpressions.map((t, i) => `${i + 1}. <span class="seg-pos">${escapeHtml(t)}</span>`).join("\n");
+    } else {
+      const normalImp = applySide(protocol.normal_impression || l1.normal_impression_default || "未见明显异常。");
+      impressionPlain = normalImp;
+      impressionHtml = escapeHtml(normalImp);
+    }
+
+    return {
+      technique,
+      findingsHtml: findingsLinesHtml.join("\n"),
+      findingsPlain: findingsLinesPlain.join("\n"),
+      impressionHtml,
+      impressionPlain,
+      guidelineRef: `L1 膝关节标准正常底板（${protocol.label}）`,
+      missingPlaceholders: [],
+      unverifiedCount: 0,
+      verifiedCount: 0,
+      totalNegCount: 0,
+      conflictSuppressedCount: 0,
+      isNormalMode: true
+    };
+  }
+
+  const selectedDiseases = getSelectedDiseases();
+  if (selectedDiseases.length === 0) return null;
+
+  if (state.customAiOverride) {
+    return {
+      technique,
+      findingsHtml: highlightPlaceholders(escapeHtml(state.customAiOverride.findings)),
+      findingsPlain: state.customAiOverride.findings,
+      impressionHtml: highlightPlaceholders(escapeHtml(state.customAiOverride.impression)),
+      impressionPlain: state.customAiOverride.impression,
+      guidelineRef: "AI 自由病种推理草稿（请主治医师逐条核对）",
+      missingPlaceholders: (state.customAiOverride.findings + state.customAiOverride.impression).match(/\[[^\]]*__[^\]]*\]/g) || [],
+      unverifiedCount: 0,
+      totalNegCount: 0,
+      conflictSuppressedCount: 0,
+      isNormalMode: false
+    };
+  }
+
+  const negMeta = evaluateNegativesMeta(selectedDiseases);
+  const primaryPosByModule = {};
+  const moduleOverrides = {};
+  const flippedByDisease = {};
+  let unverifiedCount = 0;
+  let verifiedCount = 0;
+  let totalActiveNegCount = 0;
+  let conflictSuppressedCount = 0;
+
+  for (const d of selectedDiseases) {
+    const posSentence = buildPositiveSentence(d);
+    if (!primaryPosByModule[d.primary_module]) primaryPosByModule[d.primary_module] = [];
+    primaryPosByModule[d.primary_module].push(posSentence);
+    flippedByDisease[d.id] = [];
+
+    for (const pn of d.pertinent_negatives) {
+      const m = negMeta[pn.id];
+      if (m.conflictWith.length > 0) {
+        conflictSuppressedCount += 1;
+        continue;
+      }
+
+      const st = state.negStates[pn.id] || { status: "unverified_neg", customPositiveText: pn.positive_override_template };
+      if (st.status === "skipped") continue;
+      if (st.status !== "flipped_pos" && m.dedupedBy) continue;
+
+      totalActiveNegCount += 1;
+      if (st.status === "unverified_neg") unverifiedCount += 1;
+      if (st.status === "verified_neg") verifiedCount += 1;
+
+      if (!moduleOverrides[pn.target_module]) moduleOverrides[pn.target_module] = [];
+
+      if (st.status === "flipped_pos") {
+        const posText = applySide((st.customPositiveText || pn.positive_override_template).trim());
+        moduleOverrides[pn.target_module].push({ type: "flip-pos", text: posText });
+        flippedByDisease[d.id].push(applySide(pn.positive_impression_addition));
+      } else {
+        const negText = applySide(isConcise ? pn.negative_text_concise : pn.negative_text_standard);
+        moduleOverrides[pn.target_module].push({
+          type: st.status === "verified_neg" ? "neg-verified" : "neg-unverified",
+          text: negText
+        });
+      }
+    }
+  }
+
+  for (const modId of Object.keys(moduleOverrides)) {
+    const entries = moduleOverrides[modId];
+    if (entries.some((e) => e.type === "flip-pos") && modId !== "bones_marrow") {
+      moduleOverrides[modId] = entries.filter((e) => e.type === "flip-pos");
+    }
+  }
+
+  const findingsLinesHtml = [];
+  const findingsLinesPlain = [];
+
+  for (const mod of l1.modules) {
+    const segmentsHtml = [];
+    const segmentsPlain = [];
+    const modPosList = primaryPosByModule[mod.id] || [];
+    const modPNs = moduleOverrides[mod.id] || [];
+    const modIncs = incidentalByModule[mod.id] || [];
+
+    if (modPosList.length > 0) {
+      for (const posSentence of modPosList) {
+        segmentsPlain.push(posSentence);
+        segmentsHtml.push(`<span class="seg-pos">${highlightPlaceholders(escapeHtml(posSentence))}</span>`);
+      }
+      for (const item of modPNs) {
+        segmentsPlain.push(item.text);
+        const cls = item.type === "flip-pos" ? "seg-flip-pos" : item.type === "neg-verified" ? "seg-neg-verified" : "seg-neg-unverified";
+        segmentsHtml.push(`<span class="${cls}">${highlightPlaceholders(escapeHtml(item.text))}</span>`);
+      }
+      for (const incText of modIncs) {
+        segmentsPlain.push(incText);
+        segmentsHtml.push(`<span class="seg-pos">${escapeHtml(incText)}</span>`);
+      }
+      if (mod.id === "bones_marrow") {
+        const rem = modalityMode === "ct" ? mod.remaining_normal_ct : mod.remaining_normal_mri;
+        if (rem) {
+          segmentsPlain.push(rem);
+          segmentsHtml.push(escapeHtml(rem));
+        }
+      }
+    } else if (modPNs.length > 0) {
+      for (const item of modPNs) {
+        segmentsPlain.push(item.text);
+        const cls = item.type === "flip-pos" ? "seg-flip-pos" : item.type === "neg-verified" ? "seg-neg-verified" : "seg-neg-unverified";
+        segmentsHtml.push(`<span class="${cls}">${highlightPlaceholders(escapeHtml(item.text))}</span>`);
+      }
+      for (const incText of modIncs) {
+        segmentsPlain.push(incText);
+        segmentsHtml.push(`<span class="seg-pos">${escapeHtml(incText)}</span>`);
+      }
+    } else if (modIncs.length > 0) {
+      for (const incText of modIncs) {
+        segmentsPlain.push(incText);
+        segmentsHtml.push(`<span class="seg-pos">${escapeHtml(incText)}</span>`);
+      }
+    } else {
+      const defNormal = getModuleDefaultNormal(mod, modalityMode, isConcise);
+      segmentsPlain.push(defNormal);
+      segmentsHtml.push(escapeHtml(defNormal));
+    }
+
+    findingsLinesPlain.push(segmentsPlain.join(""));
+    findingsLinesHtml.push(segmentsHtml.join(""));
+  }
+
+  // Strictly Positive-Only Impression
+  const impItemsPlain = [];
+  const impItemsHtml = [];
+  const recommendations = [];
+  const guidelineRefs = [];
+  let idx = 1;
+
+  for (const d of selectedDiseases) {
+    const impRules = d.impression_rules;
+    let primaryImp = applySide(impRules.primary_template);
+    for (const s of d.positive_slots) {
+      primaryImp = primaryImp.replaceAll(`{${s.key}}`, getSlotValue(d, s.key));
+    }
+    let linePlain = `${idx}. ${primaryImp}`;
+    let lineHtml = `${idx}. <span class="seg-pos">${highlightPlaceholders(escapeHtml(primaryImp))}</span>`;
+
+    const flips = flippedByDisease[d.id] || [];
+    if (flips.length > 0) {
+      const flipSuffix = flips.join("；") + "。";
+      linePlain += flipSuffix;
+      lineHtml += `<span class="seg-flip-pos">${highlightPlaceholders(escapeHtml(flipSuffix))}</span>`;
+    }
+
+    impItemsPlain.push(linePlain);
+    impItemsHtml.push(lineHtml);
+    idx += 1;
+
+    if (impRules.recommendation) recommendations.push(impRules.recommendation);
+    if (impRules.guideline_ref) guidelineRefs.push(impRules.guideline_ref);
+  }
+
+  for (const incImp of incidentalImpressions) {
+    impItemsPlain.push(`${idx}. ${incImp}`);
+    impItemsHtml.push(`${idx}. <span class="seg-pos">${escapeHtml(incImp)}</span>`);
+    idx += 1;
+  }
+
+  if (recommendations.length === 1) {
+    impItemsPlain.push(`建议：${recommendations[0]}`);
+    impItemsHtml.push(`建议：${escapeHtml(recommendations[0])}`);
+  } else if (recommendations.length > 1) {
+    const mergedRec = recommendations.map((r, i) => `（${i + 1}）${r}`).join("");
+    impItemsPlain.push(`建议：${mergedRec}`);
+    impItemsHtml.push(`建议：${escapeHtml(mergedRec)}`);
+  }
+
+  const findingsPlain = findingsLinesPlain.join("\n");
+  const impressionPlain = impItemsPlain.join("\n");
+  const missingPlaceholders = (findingsPlain + "\n" + impressionPlain).match(/\[[^\]]*__[^\]]*\]/g) || [];
+
+  return {
+    technique,
+    findingsHtml: findingsLinesHtml.join("\n"),
+    findingsPlain,
+    impressionHtml: impItemsHtml.join("\n"),
+    impressionPlain,
+    guidelineRef: guidelineRefs.join("；"),
+    missingPlaceholders,
+    unverifiedCount,
+    verifiedCount,
+    totalNegCount: totalActiveNegCount,
+    conflictSuppressedCount,
+    isNormalMode: false
+  };
+}
+
+/* ==================== 4. UI 渲染层 ==================== */
+
+function renderTopSelects() {
+  const sideSelect = $("sideSelect");
+  sideSelect.innerHTML = "";
+  for (const s of state.l1Base.sides) {
+    const opt = document.createElement("option");
+    opt.value = s.key;
+    opt.textContent = s.label;
+    sideSelect.appendChild(opt);
+  }
+  sideSelect.value = state.side;
+
+  const pSelect = $("protocolSelect");
+  pSelect.innerHTML = "";
+  for (const [key, val] of Object.entries(state.l1Base.scan_protocols)) {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = val.label;
+    pSelect.appendChild(opt);
+  }
+  pSelect.value = state.protocolKey;
+
+  const sSelect = $("styleSelect");
+  sSelect.innerHTML = "";
+  for (const [key, val] of Object.entries(state.l1Base.style_presets)) {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = val.label;
+    sSelect.appendChild(opt);
+  }
+  sSelect.value = state.styleKey;
+}
+
+function renderCategoryTabs() {
+  const container = $("categoryTabs");
+  container.innerHTML = "";
+  const categories = state.l2Diseases.categories || ["全部"];
+
+  for (const cat of categories) {
+    const count = cat === "全部"
+      ? state.l2Diseases.diseases.length
+      : state.l2Diseases.diseases.filter((d) => d.category === cat).length;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-btn" + (state.activeCategory === cat ? " active" : "");
+    btn.textContent = `${cat} (${count})`;
+    btn.addEventListener("click", () => {
+      state.activeCategory = cat;
+      renderCategoryTabs();
+      renderDiseasePills();
+    });
+    container.appendChild(btn);
+  }
+}
+
+function renderDiseasePills() {
+  const container = $("diseasePills");
+  container.innerHTML = "";
+
+  const countBadge = $("selectedCountBadge");
+  if (countBadge) {
+    countBadge.textContent = state.isNormalMode ? "正常模式" : `已选 ${state.selectedDiseaseIds.length} 个`;
+  }
+
+  // Always show Normal pill when category is 全部 and no search query
+  if (state.activeCategory === "全部" && !state.searchQuery.trim()) {
+    const normalBtn = document.createElement("button");
+    normalBtn.type = "button";
+    normalBtn.className = "disease-pill" + (state.isNormalMode ? " active" : "");
+    normalBtn.textContent = (state.isNormalMode ? "✓ " : "") + "正常（未见明显异常）";
+    normalBtn.addEventListener("click", () => {
+      setNormalMode();
+      $("quickInput").value = "";
+      $("parseHint").textContent = "已切换为「正常底板」模式；诊断印象仅输出未见明显异常。";
+    });
+    container.appendChild(normalBtn);
+  }
+
+  const q = state.searchQuery.trim().toLowerCase();
+  const filtered = state.l2Diseases.diseases.filter((d) => {
+    const matchCat = state.activeCategory === "全部" || d.category === state.activeCategory;
+    if (!matchCat) return false;
+    if (!q) return true;
+    return (
+      d.name.toLowerCase().includes(q) ||
+      d.short_name.toLowerCase().includes(q) ||
+      d.category.toLowerCase().includes(q) ||
+      d.keywords.some((kw) => kw.toLowerCase().includes(q))
+    );
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<span class="helper-text">未找到匹配病种，请清空搜索词。</span>';
+    return;
+  }
+
+  for (const d of filtered) {
+    const isSelected = !state.isNormalMode && state.selectedDiseaseIds.includes(d.id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "disease-pill" + (isSelected ? " active" : "");
+    btn.setAttribute("aria-pressed", String(isSelected));
+    btn.title = `${d.name}（${d.category} · 推荐模态：${d.modality_hint}）— 点击勾选或取消合并`;
+    btn.innerHTML = `${isSelected ? "✓ " : "+ "}${escapeHtml(d.short_name)}<span class="mod-tag">${escapeHtml(d.modality_hint)}</span>`;
+    btn.addEventListener("click", () => {
+      toggleDiseaseSelection(d.id);
+      const selected = getSelectedDiseases();
+      if (selected.length === 0) {
+        $("parseHint").textContent = "已切换为「正常底板」模式。";
+      } else if (selected.length === 1) {
+        $("parseHint").textContent = `已选「${selected[0].short_name}」，可继续勾选其他病种合并，或点击「填入已选病种示例」。`;
+      } else {
+        $("parseHint").textContent = `多病种合并：${selected.map((x) => x.short_name).join(" + ")}，系统已自动处理跨病种冲突与去重。`;
+      }
+    });
+    container.appendChild(btn);
+  }
+}
+
+function createSlotCard(disease, slot) {
+  const slotMap = state.slotsByDisease[disease.id] || {};
+  const val = slotMap[slot.key] || "";
+  const isMissing = slot.required && !val.trim();
+
+  const card = document.createElement("div");
+  card.className = "slot-item" + (isMissing ? " missing-required" : "");
+
+  const head = document.createElement("div");
+  head.className = "slot-head";
+  const lbl = document.createElement("label");
+  lbl.htmlFor = `slot_${disease.id}_${slot.key}`;
+  lbl.textContent = slot.label;
+  const badge = document.createElement("span");
+  badge.className = "req-badge" + (isMissing ? "" : " ok");
+  badge.textContent = slot.required ? (isMissing ? `待填 ${slot.default_empty}` : "已填") : "选填";
+  head.append(lbl, badge);
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.id = `slot_${disease.id}_${slot.key}`;
+  input.value = val;
+  input.placeholder = slot.placeholder;
+  input.addEventListener("input", (e) => {
+    state.slotsByDisease[disease.id][slot.key] = e.target.value;
+    state.customAiOverride = null;
+    state.manualEditsDirty = false;
+    const nowMissing = slot.required && !e.target.value.trim();
+    card.classList.toggle("missing-required", nowMissing);
+    badge.className = "req-badge" + (nowMissing ? "" : " ok");
+    badge.textContent = slot.required ? (nowMissing ? `待填 ${slot.default_empty}` : "已填") : "选填";
+    renderReport();
+  });
+
+  card.append(head, input);
+
+  if (slot.options && slot.options.length > 0) {
+    const optRow = document.createElement("div");
+    optRow.className = "quick-options";
+    for (const optText of slot.options) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "opt-chip" + (val === optText ? " active" : "");
+      chip.textContent = optText;
+      chip.addEventListener("click", () => {
+        state.slotsByDisease[disease.id][slot.key] = optText;
+        state.customAiOverride = null;
+        state.manualEditsDirty = false;
+        renderSlotEditors();
+        renderReport();
+      });
+      optRow.appendChild(chip);
+    }
+    card.appendChild(optRow);
+  }
+
+  return card;
+}
+
+function renderSlotEditors() {
+  const container = $("slotContainer");
+  container.innerHTML = "";
+  if (state.isNormalMode) {
+    container.innerHTML = '<div class="slot-item"><p class="helper-text" style="margin:0;">当前为<strong>正常底板模式</strong>，无需填写阳性病变槽位。右侧【影像所见】已随所选 CT/MRI 协议生成正常底板，【诊断印象】直接输出“未见明显异常”。</p></div>';
+    return;
+  }
+
+  const selectedDiseases = getSelectedDiseases();
+  const isMulti = selectedDiseases.length > 1;
+
+  for (const disease of selectedDiseases) {
+    if (isMulti) {
+      const group = document.createElement("div");
+      group.className = "slot-disease-group";
+
+      const header = document.createElement("div");
+      header.className = "slot-disease-header";
+      const title = document.createElement("span");
+      title.className = "slot-disease-title";
+      title.textContent = `● ${disease.name}`;
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "btn-link muted";
+      removeBtn.textContent = "移除";
+      removeBtn.addEventListener("click", () => toggleDiseaseSelection(disease.id));
+      header.append(title, removeBtn);
+      group.appendChild(header);
+
+      for (const slot of disease.positive_slots) {
+        group.appendChild(createSlotCard(disease, slot));
+      }
+      container.appendChild(group);
+    } else {
+      for (const slot of disease.positive_slots) {
+        container.appendChild(createSlotCard(disease, slot));
+      }
+    }
+  }
+}
+
+function renderIncidentalChips() {
+  const container = $("incidentalChips");
+  container.innerHTML = "";
+  for (const inc of getIncidentals()) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "incidental-chip" + (state.selectedIncidentals.has(inc.id) ? " active" : "");
+    btn.textContent = (state.selectedIncidentals.has(inc.id) ? "✓ " : "+ ") + inc.label;
+    btn.addEventListener("click", () => {
+      if (state.selectedIncidentals.has(inc.id)) state.selectedIncidentals.delete(inc.id);
+      else state.selectedIncidentals.add(inc.id);
+      state.manualEditsDirty = false;
+      renderIncidentalChips();
+      renderReport();
+    });
+    container.appendChild(btn);
+  }
+}
+
+function renderNegativesChecklist() {
+  const container = $("negativesContainer");
+  container.innerHTML = "";
+  if (state.isNormalMode) {
+    container.innerHTML = `
+      <div class="neg-card state-verified_neg">
+        <span class="neg-intent">正常底板模式</span>
+        <h4 class="neg-title">全解剖模块均为正常描述（无病种鉴别阴性待核查）</h4>
+        <p class="neg-desc">当前已套用 L1 膝关节 8 大解剖模块标准正常底板（支持 MRI / CT 术语自动切换），右侧【诊断印象】直接输出「未见明显异常」。</p>
+      </div>
+    `;
+    return;
+  }
+
+  const selectedDiseases = getSelectedDiseases();
+  const isMulti = selectedDiseases.length > 1;
+  const negMeta = evaluateNegativesMeta(selectedDiseases);
+
+  const groups = [
+    { key: "differential", title: "A. 鉴别诊断排除（Differential Negatives）" },
+    { key: "staging", title: "B. 合并伤、分期与并发症排除（Associated Injuries & Staging）" }
+  ];
+
+  for (const disease of selectedDiseases) {
+    if (isMulti) {
+      const banner = document.createElement("div");
+      banner.className = "neg-disease-banner";
+      banner.innerHTML = `<span>${escapeHtml(disease.name)}</span><span class="neg-intent" style="margin:0;">${escapeHtml(disease.modality_hint)}</span>`;
+      container.appendChild(banner);
+    }
+
+    for (const grp of groups) {
+      const items = disease.pertinent_negatives.filter((pn) => pn.group === grp.key);
+      if (!items.length) continue;
+
+      const h = document.createElement("div");
+      h.className = "neg-group-title";
+      h.textContent = grp.title;
+      container.appendChild(h);
+
+      for (const pn of items) {
+        const meta = negMeta[pn.id];
+        const isConflict = meta.conflictWith.length > 0;
+        const st = state.negStates[pn.id];
+
+        const card = document.createElement("div");
+        card.className = `neg-card state-${isConflict ? "auto_conflict" : st.status}`;
+
+        const intent = document.createElement("span");
+        intent.className = "neg-intent";
+        intent.textContent = pn.clinical_intent;
+        card.appendChild(intent);
+
+        if (!isConflict && meta.dedupedBy && st.status !== "flipped_pos" && st.status !== "skipped") {
+          const dup = document.createElement("span");
+          dup.className = "dedupe-tag";
+          dup.textContent = `🔁 已与「${meta.dedupedBy}」同项合并去重`;
+          card.appendChild(dup);
+        }
+
+        const title = document.createElement("h4");
+        title.className = "neg-title";
+        title.textContent = pn.label;
+
+        const desc = document.createElement("p");
+        desc.className = "neg-desc";
+        desc.textContent = applySide(state.styleKey === "concise" ? pn.negative_text_concise : pn.negative_text_standard);
+
+        card.append(title, desc);
+
+        if (isConflict) {
+          const conflictNames = meta.conflictWith.map((c) => `「${c.short_name}」`).join("、");
+          const tag = document.createElement("div");
+          tag.className = "conflict-tag";
+          tag.textContent = `⚡ 与已选共病 ${conflictNames} 冲突，已自动屏蔽防报告自相矛盾`;
+          card.appendChild(tag);
+          container.appendChild(card);
+          continue;
+        }
+
+        const controls = document.createElement("div");
+        controls.className = "tri-control";
+
+        const btnVerified = document.createElement("button");
+        btnVerified.type = "button";
+        btnVerified.className = "tri-btn" + (st.status === "verified_neg" ? " active-verified" : st.status === "unverified_neg" ? " active-unverified" : "");
+        btnVerified.textContent = st.status === "verified_neg" ? "✓ 已确认阴性" : st.status === "unverified_neg" ? "待核查·点此确认阴性" : "✓ 设为阴性";
+        btnVerified.addEventListener("click", () => {
+          st.status = "verified_neg";
+          state.customAiOverride = null;
+          state.manualEditsDirty = false;
+          renderNegativesChecklist();
+          renderReport();
+        });
+
+        const btnPos = document.createElement("button");
+        btnPos.type = "button";
+        btnPos.className = "tri-btn" + (st.status === "flipped_pos" ? " active-positive" : "");
+        btnPos.textContent = "! 改为阳性";
+        btnPos.addEventListener("click", () => {
+          st.status = "flipped_pos";
+          state.customAiOverride = null;
+          state.manualEditsDirty = false;
+          renderNegativesChecklist();
+          renderReport();
+        });
+
+        const btnSkip = document.createElement("button");
+        btnSkip.type = "button";
+        btnSkip.className = "tri-btn" + (st.status === "skipped" ? " active-skipped" : "");
+        btnSkip.textContent = "× 跳过";
+        btnSkip.addEventListener("click", () => {
+          st.status = "skipped";
+          state.customAiOverride = null;
+          state.manualEditsDirty = false;
+          renderNegativesChecklist();
+          renderReport();
+        });
+
+        controls.append(btnVerified, btnPos, btnSkip);
+        card.appendChild(controls);
+
+        if (st.status === "flipped_pos") {
+          const flipBox = document.createElement("div");
+          flipBox.className = "flip-editor";
+          const lbl = document.createElement("label");
+          lbl.textContent = "阳性改写描述（将自动替换对应模块并同步写入【诊断印象】）：";
+          const ta = document.createElement("textarea");
+          ta.rows = 2;
+          ta.value = st.customPositiveText;
+          ta.addEventListener("input", (e) => {
+            st.customPositiveText = e.target.value;
+            state.manualEditsDirty = false;
+            renderReport();
+          });
+          flipBox.append(lbl, ta);
+          card.appendChild(flipBox);
+        }
+
+        container.appendChild(card);
+      }
+    }
+  }
+}
+
+function renderReport() {
+  const assembled = assembleReport();
+  if (!assembled) return;
+
+  state.lastAutoReport = {
+    technique: assembled.technique,
+    findingsPlain: assembled.findingsPlain,
+    impressionPlain: assembled.impressionPlain
+  };
+
+  const prog = $("verifyProgress");
+  if (assembled.isNormalMode) {
+    prog.textContent = "正常底板模式";
+    prog.classList.add("complete");
+  } else if (assembled.unverifiedCount === 0) {
+    prog.textContent = `全部核查完毕 (${assembled.totalNegCount}/${assembled.totalNegCount})`;
+    prog.classList.add("complete");
+  } else {
+    prog.textContent = `待核查 ${assembled.unverifiedCount}/${assembled.totalNegCount}`;
+    prog.classList.remove("complete");
+  }
+
+  const vBar = $("validationBar");
+  const pills = [];
+  if (assembled.isNormalMode) {
+    pills.push(`<span class="val-pill ok">✓ 正常底板已就绪，可直接复制</span>`);
+  } else {
+    if (state.selectedDiseaseIds.length > 1) {
+      pills.push(`<span class="val-pill ok">✓ 多病种合并 (${state.selectedDiseaseIds.length})</span>`);
+    }
+    if (assembled.missingPlaceholders.length > 0) {
+      pills.push(`<span class="val-pill danger">⚠ 尚有 ${assembled.missingPlaceholders.length} 处未填占位符 [__]</span>`);
+    } else {
+      pills.push(`<span class="val-pill ok">✓ 无缺失占位符</span>`);
+    }
+    if (assembled.unverifiedCount > 0) {
+      pills.push(`<span class="val-pill warn">⚠ ${assembled.unverifiedCount} 条鉴别阴性待核对</span>`);
+    } else {
+      pills.push(`<span class="val-pill ok">✓ 鉴别阴性均已确认</span>`);
+    }
+    if (assembled.conflictSuppressedCount > 0) {
+      pills.push(`<span class="val-pill ok">⚡ 已自动屏蔽 ${assembled.conflictSuppressedCount} 条跨病种冲突项</span>`);
+    }
+  }
+  vBar.innerHTML = pills.join("");
+
+  const semanticView = $("semanticView");
+  semanticView.classList.toggle("hl-enabled", state.highlightEnabled);
+  $("legendBar").classList.toggle("hidden", !state.highlightEnabled);
+
+  $("previewTechnique").textContent = assembled.technique;
+  $("previewFindings").innerHTML = assembled.findingsHtml;
+  $("previewImpression").innerHTML = assembled.impressionHtml;
+  $("guidelineBadge").textContent = `参考依据：${assembled.guidelineRef}`;
+
+  if (!state.manualEditsDirty) {
+    $("editFindings").value = assembled.findingsPlain;
+    $("editImpression").value = assembled.impressionPlain;
+  }
+}
+
+/* ==================== 5. 快捷组合试跑、复制、语音与反馈 ==================== */
+
+function runPresetCombo(comboKey) {
+  if (comboKey === "triad") {
+    state.side = "右膝";
+    state.protocolKey = "mri_plain";
+    $("sideSelect").value = "右膝";
+    $("protocolSelect").value = "mri_plain";
+    const ids = ["acl_tear", "meniscal_tear", "collateral_ligament_injury"];
+    setSelectedDiseases(ids, true);
+    const demos = ids.map((id) => getDiseaseById(id).demo_input);
+    $("quickInput").value = demos.join("；\n");
+    ids.forEach((id) => extractSlotsForDisease(getDiseaseById(id), getDiseaseById(id).demo_input));
+    renderAllPanels();
+    showToast("已载入经典多病种组合：不幸三联征（ACL + 半月板 + MCL）");
+  } else if (comboKey === "oa_baker") {
+    state.side = "右膝";
+    state.protocolKey = "mri_plain";
+    $("sideSelect").value = "右膝";
+    $("protocolSelect").value = "mri_plain";
+    const ids = ["knee_osteoarthritis", "baker_cyst"];
+    setSelectedDiseases(ids, true);
+    const demos = ids.map((id) => getDiseaseById(id).demo_input);
+    $("quickInput").value = demos.join("；\n");
+    ids.forEach((id) => extractSlotsForDisease(getDiseaseById(id), getDiseaseById(id).demo_input));
+    renderAllPanels();
+    showToast("已载入经典组合：骨关节炎 (OA) + 腘窝囊肿");
+  } else if (comboKey === "ct_fx") {
+    state.side = "右膝";
+    state.protocolKey = "ct_plain_3d";
+    $("sideSelect").value = "右膝";
+    $("protocolSelect").value = "ct_plain_3d";
+    const ids = ["tibial_plateau_fracture"];
+    setSelectedDiseases(ids, true);
+    const d = getDiseaseById("tibial_plateau_fracture");
+    $("quickInput").value = d.demo_input;
+    extractSlotsForDisease(d, d.demo_input);
+    renderAllPanels();
+    showToast("已切换至膝关节 CT 三维重建模式：胫骨平台骨折");
+  }
+}
+
+async function copyText(text, label) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    showToast(`已复制${label}（纯文本无格式，可直接粘贴）`);
+  } catch {
+    showToast("复制失败，请手动选中复制");
+  }
+}
+
+function getEffectivePlainReport() {
+  if (state.activeView === "editable" || state.manualEditsDirty) {
+    return {
+      technique: state.lastAutoReport.technique,
+      findings: $("editFindings").value.trim(),
+      impression: $("editImpression").value.trim()
+    };
+  }
+  return {
+    technique: state.lastAutoReport.technique,
+    findings: state.lastAutoReport.findingsPlain,
+    impression: state.lastAutoReport.impressionPlain
+  };
+}
+
+function buildFeedbackText() {
+  const selected = getSelectedDiseases();
+  const diseaseLabel = state.isNormalMode
+    ? "正常（未见明显异常）"
+    : selected.map((d) => d.name).join(" + ") || "未知";
+  const protocolLabel = state.l1Base?.scan_protocols[state.protocolKey]?.label || state.protocolKey;
+  const comment = ($("doctorComment")?.value || "").trim();
+  const current = getEffectivePlainReport();
+  const lines = [
+    `【KneeRadDraft 膝关节 Demo 试用反馈】`,
+    `侧别与检查：${state.side} · ${protocolLabel} | 风格：${state.styleKey === "concise" ? "精炼高年资版" : "标准规范版"}`,
+    `病种：${diseaseLabel}`,
+    `输入短句：${$("quickInput").value.trim() || "（空）"}`
+  ];
+  if (comment) lines.push(`\n【医生建议】\n${comment}`);
+  lines.push(`\n【微调后·影像所见】\n${current.findings}`);
+  lines.push(`\n【微调后·诊断印象】\n${current.impression}`);
+  return lines.join("\n");
+}
+
+async function saveDoctorFeedback() {
+  if (IS_STANDALONE) {
+    await copyText(buildFeedbackText(), "修改反馈（请直接粘贴回微信发送）");
+    return;
+  }
+  const payload = {
+    anatomy: "knee",
+    side: state.side,
+    disease_ids: state.isNormalMode ? [NORMAL_MODE_ID] : state.selectedDiseaseIds,
+    protocol: state.protocolKey,
+    style: state.styleKey,
+    quick_input: $("quickInput").value.trim(),
+    doctor_comment: ($("doctorComment")?.value || "").trim(),
+    auto_findings: state.lastAutoReport.findingsPlain,
+    edited_findings: $("editFindings").value.trim(),
+    auto_impression: state.lastAutoReport.impressionPlain,
+    edited_impression: $("editImpression").value.trim()
+  };
+  try {
+    const res = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "保存失败");
+    showToast(`已记录本次修改偏好至 ${data.saved_to}`);
+  } catch (err) {
+    showToast(`保存失败：${err.message}`);
+  }
+}
+
+async function callLlmEndpoint(mode) {
+  if (!state.settings.baseUrl || !state.settings.model) {
+    $("settingsDialog").showModal();
+    showToast("请先配置本地 Ollama 或 OpenAI 兼容模型地址");
+    return;
+  }
+  const btn = mode === "custom_disease" ? $("customAiBtn") : $("llmPolishBtn");
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "AI 处理中...";
+  try {
+    const current = getEffectivePlainReport();
+    const res = await fetch("/api/llm-polish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode,
+        base_url: state.settings.baseUrl,
+        model: state.settings.model,
+        api_key: state.settings.apiKey,
+        style_sample: state.settings.styleSample,
+        quick_input: $("quickInput").value.trim(),
+        findings: current.findings,
+        impression: current.impression
+      })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "LLM 请求失败");
+    const result = data.result;
+    if (mode === "custom_disease") {
+      state.isNormalMode = false;
+      state.customAiOverride = { findings: result.findings || "", impression: result.impression || "" };
+      state.manualEditsDirty = false;
+      renderReport();
+      showToast("AI 自由病种草稿生成成功");
+    } else {
+      $("editFindings").value = result.findings || current.findings;
+      $("editImpression").value = result.impression || current.impression;
+      state.manualEditsDirty = true;
+      switchView("editable");
+      showToast("AI 语境润色完成");
+    }
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+}
+
+function setupVoiceInput() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = $("voiceInputBtn");
+  if (!SpeechRec) {
+    btn.addEventListener("click", () => showToast("当前浏览器不支持语音识别，建议使用 Chrome 或直接打字"));
+    return;
+  }
+  let recognition = null;
+  let isListening = false;
+  btn.addEventListener("click", () => {
+    if (isListening && recognition) {
+      recognition.stop();
+      return;
+    }
+    recognition = new SpeechRec();
+    recognition.lang = "zh-CN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.onstart = () => {
+      isListening = true;
+      btn.textContent = "⏹ 正在听写...";
+    };
+    recognition.onresult = (ev) => {
+      const t = ev.results[0][0].transcript;
+      const box = $("quickInput");
+      box.value = box.value ? `${box.value}；${t}` : t;
+      parseQuickInput(box.value);
+    };
+    recognition.onerror = () => showToast("语音识别未获取有效内容");
+    recognition.onend = () => {
+      isListening = false;
+      btn.textContent = "🎙 语音口述";
+    };
+    recognition.start();
+  });
+}
+
+function switchView(view) {
+  state.activeView = view;
+  const isSemantic = view === "semantic";
+  $("tabSemantic").classList.toggle("active", isSemantic);
+  $("tabSemantic").setAttribute("aria-selected", String(isSemantic));
+  $("tabEditable").classList.toggle("active", !isSemantic);
+  $("tabEditable").setAttribute("aria-selected", String(!isSemantic));
+  $("semanticView").classList.toggle("hidden", !isSemantic);
+  $("editableView").classList.toggle("hidden", isSemantic);
+}
+
+/* ==================== 6. 事件绑定与初始化 ==================== */
+
+function bindEvents() {
+  $("sideSelect").addEventListener("change", (e) => {
+    state.side = e.target.value;
+    state.manualEditsDirty = false;
+    renderNegativesChecklist();
+    renderReport();
+  });
+
+  $("protocolSelect").addEventListener("change", (e) => {
+    state.protocolKey = e.target.value;
+    state.manualEditsDirty = false;
+    renderReport();
+  });
+
+  $("styleSelect").addEventListener("change", (e) => {
+    state.styleKey = e.target.value;
+    state.manualEditsDirty = false;
+    renderNegativesChecklist();
+    renderReport();
+  });
+
+  $("highlightToggle").addEventListener("change", (e) => {
+    state.highlightEnabled = e.target.checked;
+    renderReport();
+  });
+
+  $("themeToggleBtn").addEventListener("click", () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute("data-theme") === "dark";
+    html.setAttribute("data-theme", isDark ? "light" : "dark");
+    $("themeToggleBtn").textContent = isDark ? "☾" : "☀";
+  });
+
+  $("diseaseSearchInput").addEventListener("input", (e) => {
+    state.searchQuery = e.target.value;
+    renderDiseasePills();
+  });
+
+  document.querySelectorAll(".combo-chip").forEach((btn) => {
+    btn.addEventListener("click", () => runPresetCombo(btn.getAttribute("data-combo")));
+  });
+
+  $("loadDemoBtn").addEventListener("click", () => {
+    if (state.isNormalMode) {
+      $("quickInput").value = `${state.side}未见明显异常`;
+      showToast("当前为正常底板模式，右侧已生成「未见明显异常」报告");
+      return;
+    }
+    const selected = getSelectedDiseases();
+    if (selected.length === 0) return;
+    $("quickInput").value = selected.map((d) => d.demo_input).join("；\n");
+    for (const d of selected) {
+      ensureDiseaseInitialized(d.id, true);
+      extractSlotsForDisease(d, d.demo_input);
+    }
+    state.manualEditsDirty = false;
+    renderAllPanels();
+    showToast(`已填入 ${selected.length} 个已选病种的示范数据`);
+  });
+
+  $("parseInputBtn").addEventListener("click", () => parseQuickInput($("quickInput").value));
+
+  $("clearInputBtn").addEventListener("click", () => {
+    $("quickInput").value = "";
+    if (!state.isNormalMode) setSelectedDiseases(state.selectedDiseaseIds, true);
+  });
+
+  $("confirmAllNegBtn").addEventListener("click", () => {
+    for (const d of getSelectedDiseases()) {
+      for (const pn of d.pertinent_negatives) {
+        if (state.negStates[pn.id]?.status === "unverified_neg") {
+          state.negStates[pn.id].status = "verified_neg";
+        }
+      }
+    }
+    state.manualEditsDirty = false;
+    renderNegativesChecklist();
+    renderReport();
+    showToast("已将所有待核查鉴别阴性标记为「已确认」");
+  });
+
+  $("resetNegBtn").addEventListener("click", () => {
+    for (const d of getSelectedDiseases()) {
+      for (const pn of d.pertinent_negatives) {
+        state.negStates[pn.id] = {
+          status: "unverified_neg",
+          customPositiveText: pn.positive_override_template
+        };
+      }
+    }
+    state.manualEditsDirty = false;
+    renderNegativesChecklist();
+    renderReport();
+  });
+
+  $("tabSemantic").addEventListener("click", () => switchView("semantic"));
+  $("tabEditable").addEventListener("click", () => switchView("editable"));
+
+  $("editFindings").addEventListener("input", () => (state.manualEditsDirty = true));
+  $("editImpression").addEventListener("input", () => (state.manualEditsDirty = true));
+
+  $("syncFromAutoBtn").addEventListener("click", () => {
+    state.manualEditsDirty = false;
+    renderReport();
+    showToast("已重新同步左侧自动生成内容");
+  });
+
+  $("saveFeedbackBtn").addEventListener("click", saveDoctorFeedback);
+  $("copyFindingsBtn").addEventListener("click", () => copyText(getEffectivePlainReport().findings, "【影像所见】"));
+  $("copyImpressionBtn").addEventListener("click", () => copyText(getEffectivePlainReport().impression, "【诊断印象】"));
+  $("copyFullReportBtn").addEventListener("click", () => {
+    const r = getEffectivePlainReport();
+    copyText(`【检查技术】\n${r.technique}\n\n【影像所见】\n${r.findings}\n\n【诊断印象】\n${r.impression}`, "完整结构化报告");
+  });
+  $("llmPolishBtn").addEventListener("click", () => callLlmEndpoint("polish"));
+  $("copyWechatFeedbackBtn")?.addEventListener("click", () => copyText(buildFeedbackText(), "修改反馈（可直接粘贴发微信）"));
+  $("customAiBtn").addEventListener("click", () => {
+    if (!$("quickInput").value.trim()) {
+      showToast("请先填写自由病种初步判断与所见");
+      return;
+    }
+    callLlmEndpoint("custom_disease");
+  });
+
+  $("schemaModalBtn").addEventListener("click", () => {
+    $("schemaJsonView").textContent = JSON.stringify(state.l1Base, null, 2);
+    $("showL1Btn").className = "btn btn-sm btn-primary";
+    $("showL2Btn").className = "btn btn-sm btn-ghost";
+    $("schemaDialog").showModal();
+  });
+  $("showL1Btn").addEventListener("click", () => {
+    $("schemaJsonView").textContent = JSON.stringify(state.l1Base, null, 2);
+    $("showL1Btn").className = "btn btn-sm btn-primary";
+    $("showL2Btn").className = "btn btn-sm btn-ghost";
+  });
+  $("showL2Btn").addEventListener("click", () => {
+    $("schemaJsonView").textContent = JSON.stringify(state.l2Diseases, null, 2);
+    $("showL2Btn").className = "btn btn-sm btn-primary";
+    $("showL1Btn").className = "btn btn-sm btn-ghost";
+  });
+
+  $("settingsModalBtn").addEventListener("click", () => $("settingsDialog").showModal());
+  $("saveSettingsBtn").addEventListener("click", saveSettings);
+
+  document.querySelectorAll(".close-modal").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-close");
+      if (id) $(id).close();
+    });
+  });
+  ["schemaDialog", "settingsDialog"].forEach((id) => {
+    const dlg = $(id);
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
+  setupVoiceInput();
+}
+
+function applyStandaloneUiAdjustments() {
+  if (!IS_STANDALONE) return;
+  $("llmPolishBtn")?.classList.add("hidden");
+  $("customAiBtn")?.classList.add("hidden");
+  $("settingsModalBtn")?.classList.add("hidden");
+  $("copyWechatFeedbackBtn")?.classList.remove("hidden");
+  const saveBtn = $("saveFeedbackBtn");
+  if (saveBtn) saveBtn.textContent = "一键复制修改反馈（发微信）";
+  const hint = $("editableHintText");
+  if (hint) {
+    hint.textContent = "离线单文件试用版：修改完文案或填写下方建议后，点击「一键复制修改反馈（发微信）」即可直接粘贴发回给开发者。";
+  }
+}
+
+async function bootstrap() {
+  loadSettings();
+  bindEvents();
+  applyStandaloneUiAdjustments();
+  try {
+    if (IS_STANDALONE) {
+      state.l1Base = window.__STANDALONE_SCHEMAS__.l1_base;
+      state.l2Diseases = window.__STANDALONE_SCHEMAS__.l2_diseases;
+    } else {
+      const res = await fetch("/api/knee-schemas");
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Knee Schema 加载失败");
+      state.l1Base = data.l1_base;
+      state.l2Diseases = data.l2_diseases;
+    }
+
+    renderTopSelects();
+    renderIncidentalChips();
+
+    // Default start with Meniscal Tear demo
+    const first = state.l2Diseases.diseases[0];
+    setSelectedDiseases([first.id], true);
+    $("quickInput").value = first.demo_input;
+    parseQuickInput(first.demo_input);
+  } catch (err) {
+    showToast(`初始化失败：${err.message}`);
+  }
+}
+
+bootstrap();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChestCT RadDraft · 胸部 CT 辅助报告与鉴别阴性工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-badge">CT</div>
+      <div>
+        <h1>ChestCT RadDraft <span class="tag-mvp">MVP</span></h1>
+        <p class="subtitle">初步诊断 → 结构化所见 + 鉴别阴性核查 + 规范诊断印象</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="control-group" title="检查扫描方式">
+        <span class="control-label">扫描</span>
+        <select id="protocolSelect" class="select-compact"></select>
+      </label>
+
+      <label class="control-group" title="报告详略风格">
+        <span class="control-label">风格</span>
+        <select id="styleSelect" class="select-compact"></select>
+      </label>
+
+      <label class="toggle-chip" title="在预览中高亮区分阳性描述、鉴别阴性与占位符">
+        <input type="checkbox" id="highlightToggle" checked />
+        <span>语义高亮</span>
+      </label>
+
+      <button type="button" id="schemaModalBtn" class="btn btn-ghost">查看 Schema</button>
+      <button type="button" id="settingsModalBtn" class="btn btn-ghost">风格 &amp; LLM</button>
+      <button type="button" id="themeToggleBtn" class="btn btn-icon" aria-label="切换暗色/亮色阅片模式" title="切换阅片室暗色/亮色模式">☀</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- 左栏：初步诊断输入 & 阳性槽位 -->
+    <section class="panel panel-input" aria-label="初步诊断与阳性征象">
+      <div class="panel-header">
+        <h2><span class="step-num">1</span> 初步诊断与阳性征象</h2>
+        <span class="privacy-pill" title="严禁输入患者姓名、住院号等个人隐私信息">零隐私脱敏模式</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">高频病种知识卡（Top 5 · 支持多选合并）<span id="selectedCountBadge" class="count-pill"></span></span>
+            <button type="button" id="loadDemoBtn" class="btn-link">填入已选病种示例</button>
+          </div>
+          <div id="diseasePills" class="pill-grid" role="group" aria-label="多选胸部CT病种"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <label for="quickInput" class="block-label">一句话录入（自由短句 / 口述）</label>
+            <div class="inline-actions">
+              <button type="button" id="voiceInputBtn" class="btn-link" title="使用浏览器语音输入">🎙 语音口述</button>
+              <button type="button" id="clearInputBtn" class="btn-link muted">清空</button>
+            </div>
+          </div>
+          <textarea
+            id="quickInput"
+            rows="3"
+            placeholder="例如：右肺上叶尖段 16mm 混杂磨玻璃结节，分叶、短毛刺、胸膜牵拉，初步考虑浸润性腺癌可能"
+          ></textarea>
+          <div class="input-action-row">
+            <button type="button" id="parseInputBtn" class="btn btn-primary">智能匹配病种并填充槽位</button>
+            <button type="button" id="customAiBtn" class="btn btn-secondary" title="面向Top 5以外病种，需配置本地Ollama或LLM API">自由病种 AI 生成</button>
+          </div>
+          <p id="parseHint" class="helper-text">输入后点击解析，自动识别病种、肺叶/段、毫米尺寸及征象；也可直接修改下方槽位实时联动。</p>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">核心阳性特征槽位（必填项未填将生成 [__] 占位符）</span>
+          </div>
+          <div id="slotContainer" class="slot-list"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">常见合并/附带征象（一键追加，无冲突）</span>
+          </div>
+          <div id="incidentalChips" class="incidental-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中栏：鉴别阴性核查清单 -->
+    <section class="panel panel-negatives" aria-label="鉴别阴性核查清单">
+      <div class="panel-header">
+        <h2><span class="step-num">2</span> 鉴别阴性核查清单</h2>
+        <div id="verifyProgress" class="progress-badge">待核查 5/5</div>
+      </div>
+
+      <div class="safety-banner">
+        <strong>防漏诊核查机制：</strong>AI 不会静默编造未确认的阴性结果。请对照影像确认每条鉴别阴性，或一键切换为<strong>「改为阳性」</strong>联动改写结论。
+        <div class="safety-actions">
+          <button type="button" id="confirmAllNegBtn" class="btn btn-sm btn-teal">✓ 我已核阅影像，全部确认阴性</button>
+          <button type="button" id="resetNegBtn" class="btn btn-sm btn-ghost">重置核查状态</button>
+        </div>
+      </div>
+
+      <div id="negativesContainer" class="panel-body negatives-list"></div>
+    </section>
+
+    <!-- 右栏：结构化报告实时预览与导出 -->
+    <section class="panel panel-preview" aria-label="结构化报告预览与复制">
+      <div class="panel-header">
+        <h2><span class="step-num">3</span> 结构化报告预览</h2>
+        <div class="view-tabs" role="tablist">
+          <button type="button" id="tabSemantic" class="tab-btn active" role="tab" aria-selected="true">语义高亮</button>
+          <button type="button" id="tabEditable" class="tab-btn" role="tab" aria-selected="false">纯文本微调</button>
+        </div>
+      </div>
+
+      <div id="validationBar" class="validation-bar"></div>
+
+      <div class="panel-body preview-body">
+        <!-- 语义高亮视图 -->
+        <div id="semanticView" class="report-sheet">
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【检查技术】</h3>
+            </div>
+            <div id="previewTechnique" class="report-text"></div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【影像所见】</h3>
+              <button type="button" id="copyFindingsBtn" class="btn btn-xs btn-ghost">复制所见</button>
+            </div>
+            <div id="previewFindings" class="report-text"></div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【诊断印象】</h3>
+              <button type="button" id="copyImpressionBtn" class="btn btn-xs btn-ghost">复制印象</button>
+            </div>
+            <div id="previewImpression" class="report-text"></div>
+            <div id="guidelineBadge" class="guideline-note"></div>
+          </div>
+
+          <div class="legend-bar" id="legendBar">
+            <span class="legend-item"><i class="dot dot-pos"></i>阳性核心描述</span>
+            <span class="legend-item"><i class="dot dot-neg"></i>已核查鉴别阴性</span>
+            <span class="legend-item"><i class="dot dot-unverified"></i>待核查阴性</span>
+            <span class="legend-item"><i class="dot dot-flip"></i>阴转阳改写</span>
+            <span class="legend-item"><i class="dot dot-slot"></i>未填占位符</span>
+          </div>
+        </div>
+
+        <!-- 纯文本可编辑视图 -->
+        <div id="editableView" class="editable-sheet hidden">
+          <p class="helper-text" id="editableHintText">可在此直接微调文字；点击底部「保存本次修改偏好」可记录修改意见，用于后续沉淀您的个人模板。</p>
+          <label class="edit-label" for="editFindings">【影像所见】（纯文本）</label>
+          <textarea id="editFindings" rows="9" class="mono-edit"></textarea>
+          <label class="edit-label" for="editImpression">【诊断印象】（纯文本）</label>
+          <textarea id="editImpression" rows="5" class="mono-edit"></textarea>
+          <label class="edit-label" for="doctorComment">【给开发者的修改建议 / 漏掉的鉴别阴性】（选填）</label>
+          <textarea id="doctorComment" rows="2" placeholder="例如：肺结节这里建议补充胸膜凹陷的阴性描述；纵隔淋巴结短径阈值我们科室习惯写10mm..."></textarea>
+          <div class="edit-actions-row">
+            <button type="button" id="syncFromAutoBtn" class="btn btn-xs btn-ghost">↺ 从左侧重新同步生成内容</button>
+            <button type="button" id="saveFeedbackBtn" class="btn btn-xs btn-secondary">保存本次修改偏好</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-footer">
+        <button type="button" id="copyFullReportBtn" class="btn btn-primary btn-lg">一键复制完整报告（纯文本）</button>
+        <button type="button" id="llmPolishBtn" class="btn btn-secondary">AI 语境润色</button>
+        <button type="button" id="copyWechatFeedbackBtn" class="btn btn-secondary hidden">复制修改反馈（发微信）</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Schema 查看弹窗 -->
+  <dialog id="schemaDialog" class="modal">
+    <div class="modal-header">
+      <h3>胸部 CT 知识库 Schema（L1 底板 &amp; L2 Top 5 病种）</h3>
+      <button type="button" class="btn btn-icon close-modal" data-close="schemaDialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button type="button" id="showL1Btn" class="btn btn-sm btn-primary">L1 正常底板 (chest_ct_l1_base.json)</button>
+        <button type="button" id="showL2Btn" class="btn btn-sm btn-ghost">L2 Top 5 病种 (chest_ct_top5_diseases.json)</button>
+      </div>
+      <p class="helper-text">直接修改项目目录 <code>schemas/</code> 下的 JSON 文件并刷新页面，即可实时扩充或定制病种与鉴别阴性库。</p>
+      <pre id="schemaJsonView" class="code-viewer"></pre>
+    </div>
+  </dialog>
+
+  <!-- 个人风格与 LLM 设置弹窗 -->
+  <dialog id="settingsDialog" class="modal">
+    <div class="modal-header">
+      <h3>个人报告风格 &amp; 可选 LLM 增强配置</h3>
+      <button type="button" class="btn btn-icon close-modal" data-close="settingsDialog">✕</button>
+    </div>
+    <div class="modal-body form-stack">
+      <p class="helper-text">
+        <strong>说明：</strong>基础规则 + L1/L2 知识库模式<strong>完全离线、无需任何 API Key</strong> 即可使用。
+        若希望体验「AI 语境润色」或「Top 5 以外自由病种生成」，可配置本地 Ollama（如 <code>http://localhost:11434/v1</code>）或兼容 OpenAI 的模型接口。配置仅保存在当前浏览器本地。
+      </p>
+
+      <label class="field">
+        <span>API Base URL（支持本地 Ollama / DeepSeek / Qwen / OpenAI）</span>
+        <input type="url" id="llmBaseUrl" placeholder="http://localhost:11434/v1" />
+      </label>
+
+      <label class="field">
+        <span>Model 名称</span>
+        <input type="text" id="llmModel" placeholder="qwen2.5:14b / deepseek-chat / gpt-4o-mini" />
+      </label>
+
+      <label class="field">
+        <span>API Key（本地 Ollama 可留空）</span>
+        <input type="password" id="llmApiKey" placeholder="sk-...（本地模型可留空）" />
+      </label>
+
+      <label class="field">
+        <span>医生个人历史报告风格样本（Few-shot 参考，脱敏）</span>
+        <textarea id="personalStyleSample" rows="4" placeholder="粘贴 1-2 份医生本人平时最满意的脱敏报告片段，用于 AI 润色时对齐措辞习惯（如‘欠规整’、序号风格等）。"></textarea>
+      </label>
+
+      <div class="modal-footer">
+        <button type="button" id="saveSettingsBtn" class="btn btn-primary">保存设置</button>
+        <button type="button" class="btn btn-ghost close-modal" data-close="settingsDialog">取消</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

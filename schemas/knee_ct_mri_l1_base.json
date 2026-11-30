@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "modality": "CT_MRI",
+  "anatomy": "Knee",
+  "display_name": "膝关节 CT / MRI 标准结构化底板 (L1)",
+  "description": "按膝关节 8 大标准解剖模块拆分的正常底板，支持 MRI 与 CT 术语自动切换、左右侧别联动及多病种无冲突模块替换。",
+  "sides": [
+    { "key": "右膝", "label": "右膝" },
+    { "key": "左膝", "label": "左膝" },
+    { "key": "双膝", "label": "双膝" }
+  ],
+  "scan_protocols": {
+    "mri_plain": {
+      "label": "膝关节 MRI 平扫",
+      "modality_mode": "mri",
+      "technique_text": "行{side}关节 MRI 矢状位、冠状位及轴位多序列平扫（含 T1WI、T2WI 及脂肪抑制 PDWI-FS 序列）。",
+      "normal_impression": "{side}关节 MRI 平扫未见明显异常。"
+    },
+    "mri_enhanced": {
+      "label": "膝关节 MRI 平扫 + 增强",
+      "modality_mode": "mri",
+      "technique_text": "行{side}关节 MRI 多平面平扫（T1WI、T2WI、PDWI-FS）及静脉注射对比剂后脂肪抑制 T1WI 增强扫描。",
+      "normal_impression": "{side}关节 MRI 平扫及增强扫描未见明显异常。"
+    },
+    "ct_plain_3d": {
+      "label": "膝关节 CT 平扫 + 三维重建",
+      "modality_mode": "ct",
+      "technique_text": "行{side}关节多层螺旋 CT 薄层容积平扫，并行骨窗/软组织窗多平面重组（MPR）及三维容积再现（VR）。",
+      "normal_impression": "{side}关节 CT 平扫及三维重建未见明显异常。"
+    },
+    "ct_mri_combined": {
+      "label": "膝关节 CT + MRI 联合评估",
+      "modality_mode": "mri",
+      "technique_text": "结合{side}关节薄层 CT（含三维重建）及多序列 MRI 平扫（T1WI、T2WI、PDWI-FS）综合评估骨质及软组织结构。",
+      "normal_impression": "{side}关节 CT 及 MRI 检查未见明显异常。"
+    }
+  },
+  "style_presets": {
+    "standard": {
+      "label": "标准规范版（推荐）",
+      "description": "结构完整，鉴别阴性充分展开，适合三甲日常质控标准"
+    },
+    "concise": {
+      "label": "精炼高年资版",
+      "description": "措辞紧凑精炼，突出核心阳性与关键鉴别排除项"
+    }
+  },
+  "modules": [
+    {
+      "id": "bones_marrow",
+      "order": 1,
+      "title": "骨质与骨髓",
+      "default_normal_mri_standard": "{side}关节组成骨（股骨下段、胫骨上段、腓骨小头及髌骨）形态规则，骨皮质连续，骨髓内未见明显异常信号影。",
+      "default_normal_mri_concise": "{side}关节组成骨形态、骨皮质连续性及骨髓信号未见明显异常。",
+      "default_normal_ct_standard": "{side}关节组成骨（股骨下段、胫骨上段、腓骨小头及髌骨）形态规整，骨皮质完整连续，骨小梁结构清晰，未见明确骨折线、骨质破坏及异常密度影。",
+      "default_normal_ct_concise": "{side}关节组成骨骨皮质完整，未见明确骨折及异常密度影。",
+      "remaining_normal_mri": "其余组成骨形态及骨髓信号未见明显异常。",
+      "remaining_normal_ct": "其余组成骨骨质连续性及密度未见明显异常。"
+    },
+    {
+      "id": "articular_cartilage_space",
+      "order": 2,
+      "title": "关节对位、间隙与软骨",
+      "default_normal_mri_standard": "胫股关节及髌股关节对位关系良好，关节间隙对称、无明显变窄，各关节面软骨厚度均匀、连续完整，未见明显缺损及异常信号。",
+      "default_normal_mri_concise": "关节对位及间隙正常，关节面软骨未见明显缺损及信号异常。",
+      "default_normal_ct_standard": "胫股关节及髌股关节在位，对合关系良好，关节间隙未见明显变窄或增宽，关节面光整，未见明显骨质增生硬化及软骨下囊变。",
+      "default_normal_ct_concise": "关节对位及间隙尚可，关节面光整。"
+    },
+    {
+      "id": "menisci",
+      "order": 3,
+      "title": "内外侧半月板",
+      "default_normal_mri_standard": "内、外侧半月板前后角及体部形态规则，呈均匀低信号，未见明确异常高信号撕裂线及移位。",
+      "default_normal_mri_concise": "内外侧半月板形态及信号未见明显异常。",
+      "default_normal_ct_standard": "内外侧半月板区未见明显异常高密度钙化影（注：CT 对半月板软组织撕裂显示有限）。",
+      "default_normal_ct_concise": "半月板区未见明显钙化（CT 软组织分辨有限）。"
+    },
+    {
+      "id": "cruciate_ligaments",
+      "order": 4,
+      "title": "前后交叉韧带",
+      "default_normal_mri_standard": "前、后交叉韧带走行自然，连续性完整，粗细均匀，其内未见明显异常信号。",
+      "default_normal_mri_concise": "前后交叉韧带走行、连续性及信号正常。",
+      "default_normal_ct_standard": "髁间窝及胫骨髁间棘形态正常，未见明确交叉韧带止点撕脱骨片。",
+      "default_normal_ct_concise": "髁间窝及髁间棘未见撕脱骨折征象。"
+    },
+    {
+      "id": "collateral_ligaments",
+      "order": 5,
+      "title": "副韧带与髌骨支持带",
+      "default_normal_mri_standard": "内、外侧副韧带及内、外侧髌骨支持带连续性完整，信号均匀，周围未见明显水肿。",
+      "default_normal_mri_concise": "内外侧副韧带及髌骨支持带连续性完整，未见异常信号。",
+      "default_normal_ct_standard": "内外侧副韧带及支持带附着处骨皮质光整，未见撕脱骨片及异常钙化。",
+      "default_normal_ct_concise": "侧副韧带止点未见撕脱骨片。"
+    },
+    {
+      "id": "extensor_tendons",
+      "order": 6,
+      "title": "伸膝装置与髌下脂肪垫",
+      "default_normal_mri_standard": "股四头肌腱及髌韧带连续性完整，信号正常；髌下脂肪垫（Hoffa 脂肪垫）信号均匀，未见明显水肿影。",
+      "default_normal_mri_concise": "股四头肌腱、髌韧带及髌下脂肪垫未见明显异常。",
+      "default_normal_ct_standard": "股四头肌腱、髌韧带及髌下脂肪垫形态密度未见明显异常，未见异常钙化或软组织肿胀。",
+      "default_normal_ct_concise": "伸膝肌腱及髌下脂肪垫密度形态未见明显异常。"
+    },
+    {
+      "id": "synovium_effusion",
+      "order": 7,
+      "title": "关节腔、滑膜与游离体",
+      "default_normal_mri_standard": "髌上囊及关节腔内未见明显积液，滑膜无明显增厚，关节腔内未见明确游离体。",
+      "default_normal_mri_concise": "关节腔未见明显积液、滑膜增厚及游离体。",
+      "default_normal_ct_standard": "髌上囊及关节腔未见明显积液扩张，关节腔内未见明确高密度骨性/钙化游离体，未见脂液平面。",
+      "default_normal_ct_concise": "关节腔未见明显积液及高密度游离体。"
+    },
+    {
+      "id": "popliteal_soft_tissue",
+      "order": 8,
+      "title": "腘窝及周围软组织",
+      "default_normal_mri_standard": "腘窝结构清晰，未见明显囊性或实性占位影，关节周围肌肉及皮下软组织未见明显水肿及肿块。",
+      "default_normal_mri_concise": "腘窝及周围软组织未见明显异常。",
+      "default_normal_ct_standard": "腘窝及膝周软组织层次清晰，未见明显肿胀、积血、软组织肿块及异常钙化影。",
+      "default_normal_ct_concise": "膝周软组织未见明显肿胀及占位。"
+    }
+  ],
+  "normal_impression_default": "{side}关节未见明显异常。"
+}

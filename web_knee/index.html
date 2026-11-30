@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KneeRadDraft · 膝关节 CT/MRI 辅助报告与鉴别阴性工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .cat-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-family: inherit;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .cat-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .cat-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .disease-search {
+      margin-bottom: 8px;
+      font-size: 12.5px !important;
+      padding: 6px 9px !important;
+    }
+    .mod-tag {
+      font-size: 10px;
+      opacity: 0.78;
+      margin-left: 4px;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.16);
+    }
+    .disease-pill.active .mod-tag {
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .combo-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .combo-chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .combo-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-badge">KNEE</div>
+      <div>
+        <h1>KneeRadDraft <span class="tag-mvp">CT &amp; MRI · 15 病种</span></h1>
+        <p class="subtitle">膝关节初步诊断 → 结构化所见 + 鉴别阴性核查 + 纯阳性诊断印象</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="control-group" title="受检侧别">
+        <span class="control-label">侧别</span>
+        <select id="sideSelect" class="select-compact"></select>
+      </label>
+
+      <label class="control-group" title="检查模态与扫描协议（自动切换 CT / MRI 底板术语）">
+        <span class="control-label">检查</span>
+        <select id="protocolSelect" class="select-compact"></select>
+      </label>
+
+      <label class="control-group" title="报告详略风格">
+        <span class="control-label">风格</span>
+        <select id="styleSelect" class="select-compact"></select>
+      </label>
+
+      <label class="toggle-chip" title="在预览中高亮区分阳性描述、鉴别阴性与占位符">
+        <input type="checkbox" id="highlightToggle" checked />
+        <span>语义高亮</span>
+      </label>
+
+      <button type="button" id="schemaModalBtn" class="btn btn-ghost">查看 Schema</button>
+      <button type="button" id="settingsModalBtn" class="btn btn-ghost">风格 &amp; LLM</button>
+      <button type="button" id="themeToggleBtn" class="btn btn-icon" aria-label="切换暗色/亮色阅片模式" title="切换阅片室暗色/亮色模式">☀</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- 左栏：初步诊断输入 & 15 病种多选 & 阳性槽位 -->
+    <section class="panel panel-input" aria-label="初步诊断与阳性征象">
+      <div class="panel-header">
+        <h2><span class="step-num">1</span> 初步诊断与阳性征象</h2>
+        <span class="privacy-pill" title="严禁输入患者姓名、住院号等个人隐私信息">零隐私离线模式</span>
+      </div>
+
+      <div class="panel-body">
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">膝关节常见病知识卡（15 病种 · 支持多选合并）<span id="selectedCountBadge" class="count-pill"></span></span>
+            <button type="button" id="loadDemoBtn" class="btn-link">填入已选病种示例</button>
+          </div>
+          <div id="categoryTabs" class="cat-filter-row" role="tablist" aria-label="按类别筛选病种"></div>
+          <input type="text" id="diseaseSearchInput" class="disease-search" placeholder="快速检索病种（如：半月板、ACL、平台骨折、腘窝囊肿、滑膜炎...）" />
+          <div id="diseasePills" class="pill-grid" role="group" aria-label="多选膝关节病种"></div>
+          <div class="combo-presets">
+            <button type="button" class="combo-chip" data-combo="triad">⚡ 一键试跑：不幸三联征（ACL+半月板+MCL）</button>
+            <button type="button" class="combo-chip" data-combo="oa_baker">⚡ 一键试跑：OA + 腘窝囊肿</button>
+            <button type="button" class="combo-chip" data-combo="ct_fx">⚡ 一键试跑：CT 胫骨平台骨折</button>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <label for="quickInput" class="block-label">一句话录入（自由短句 / 支持多病种分句解析）</label>
+            <div class="inline-actions">
+              <button type="button" id="voiceInputBtn" class="btn-link" title="使用浏览器语音输入">🎙 语音口述</button>
+              <button type="button" id="clearInputBtn" class="btn-link muted">清空</button>
+            </div>
+          </div>
+          <textarea
+            id="quickInput"
+            rows="3"
+            placeholder="例如：右膝内侧半月板后角水平撕裂；同时前交叉韧带中段完全撕裂伴外侧对吻骨挫伤"
+          ></textarea>
+          <div class="input-action-row">
+            <button type="button" id="parseInputBtn" class="btn btn-primary">智能匹配病种并填充槽位</button>
+            <button type="button" id="customAiBtn" class="btn btn-secondary" title="面向知识库以外病种，需配置本地Ollama或LLM API">自由病种 AI 生成</button>
+          </div>
+          <p id="parseHint" class="helper-text">自动识别左右膝、多病种组合及毫米数值；跨病种冲突阴性自动屏蔽防矛盾。</p>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">核心阳性特征槽位（必填项未填将生成 [__] 占位符）</span>
+          </div>
+          <div id="slotContainer" class="slot-list"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="block-label-row">
+            <span class="block-label">常见合并/附带征象（一键追加，无冲突）</span>
+          </div>
+          <div id="incidentalChips" class="incidental-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中栏：鉴别阴性核查清单 -->
+    <section class="panel panel-negatives" aria-label="鉴别阴性核查清单">
+      <div class="panel-header">
+        <h2><span class="step-num">2</span> 鉴别阴性核查清单</h2>
+        <div id="verifyProgress" class="progress-badge">待核查</div>
+      </div>
+
+      <div class="safety-banner">
+        <strong>防漏诊核查机制：</strong>鉴别阴性详尽写入【影像所见】供排除鉴别，【诊断印象】严格不写阴性诊断。对照影像核实后可勾选确认，或一键<strong>「改为阳性」</strong>联动进入印象。
+        <div class="safety-actions">
+          <button type="button" id="confirmAllNegBtn" class="btn btn-sm btn-teal">✓ 我已核阅影像，全部确认阴性</button>
+          <button type="button" id="resetNegBtn" class="btn btn-sm btn-ghost">重置核查状态</button>
+        </div>
+      </div>
+
+      <div id="negativesContainer" class="panel-body negatives-list"></div>
+    </section>
+
+    <!-- 右栏：结构化报告实时预览与导出 -->
+    <section class="panel panel-preview" aria-label="结构化报告预览与复制">
+      <div class="panel-header">
+        <h2><span class="step-num">3</span> 结构化报告预览</h2>
+        <div class="view-tabs" role="tablist">
+          <button type="button" id="tabSemantic" class="tab-btn active" role="tab" aria-selected="true">语义高亮</button>
+          <button type="button" id="tabEditable" class="tab-btn" role="tab" aria-selected="false">纯文本微调</button>
+        </div>
+      </div>
+
+      <div id="validationBar" class="validation-bar"></div>
+
+      <div class="panel-body preview-body">
+        <!-- 语义高亮视图 -->
+        <div id="semanticView" class="report-sheet">
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【检查技术】</h3>
+            </div>
+            <div id="previewTechnique" class="report-text"></div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【影像所见】</h3>
+              <button type="button" id="copyFindingsBtn" class="btn btn-xs btn-ghost">复制所见</button>
+            </div>
+            <div id="previewFindings" class="report-text"></div>
+          </div>
+
+          <div class="report-section">
+            <div class="report-section-head">
+              <h3>【诊断印象】</h3>
+              <button type="button" id="copyImpressionBtn" class="btn btn-xs btn-ghost">复制印象</button>
+            </div>
+            <div id="previewImpression" class="report-text"></div>
+            <div id="guidelineBadge" class="guideline-note"></div>
+          </div>
+
+          <div class="legend-bar" id="legendBar">
+            <span class="legend-item"><i class="dot dot-pos"></i>阳性核心描述</span>
+            <span class="legend-item"><i class="dot dot-neg"></i>已核查鉴别阴性</span>
+            <span class="legend-item"><i class="dot dot-unverified"></i>待核查阴性</span>
+            <span class="legend-item"><i class="dot dot-flip"></i>阴转阳改写</span>
+            <span class="legend-item"><i class="dot dot-slot"></i>未填占位符</span>
+          </div>
+        </div>
+
+        <!-- 纯文本可编辑视图 -->
+        <div id="editableView" class="editable-sheet hidden">
+          <p class="helper-text" id="editableHintText">可在此直接微调文字；点击底部按钮可记录修改意见，用于沉淀个人模板。</p>
+          <label class="edit-label" for="editFindings">【影像所见】（纯文本）</label>
+          <textarea id="editFindings" rows="9" class="mono-edit"></textarea>
+          <label class="edit-label" for="editImpression">【诊断印象】（纯文本）</label>
+          <textarea id="editImpression" rows="5" class="mono-edit"></textarea>
+          <label class="edit-label" for="doctorComment">【给开发者的修改建议 / 漏掉的鉴别阴性】（选填）</label>
+          <textarea id="doctorComment" rows="2" placeholder="例如：半月板撕裂这里习惯把外突毫米数单独写；CT 平台骨折想补充三柱分型..."></textarea>
+          <div class="edit-actions-row">
+            <button type="button" id="syncFromAutoBtn" class="btn btn-xs btn-ghost">↺ 从左侧重新同步生成内容</button>
+            <button type="button" id="saveFeedbackBtn" class="btn btn-xs btn-secondary">保存本次修改偏好</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-footer">
+        <button type="button" id="copyFullReportBtn" class="btn btn-primary btn-lg">一键复制完整报告（纯文本）</button>
+        <button type="button" id="llmPolishBtn" class="btn btn-secondary">AI 语境润色</button>
+        <button type="button" id="copyWechatFeedbackBtn" class="btn btn-secondary hidden">复制修改反馈（发微信）</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Schema 查看弹窗 -->
+  <dialog id="schemaDialog" class="modal">
+    <div class="modal-header">
+      <h3>膝关节 CT/MRI 知识库 Schema（L1 8 大模块 &amp; L2 15 个常见病）</h3>
+      <button type="button" class="btn btn-icon close-modal" data-close="schemaDialog">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button type="button" id="showL1Btn" class="btn btn-sm btn-primary">L1 正常底板 (knee_ct_mri_l1_base.json)</button>
+        <button type="button" id="showL2Btn" class="btn btn-sm btn-ghost">L2 15 病种 (knee_ct_mri_15_diseases.json)</button>
+      </div>
+      <pre id="schemaJsonView" class="code-viewer"></pre>
+    </div>
+  </dialog>
+
+  <!-- 个人风格与 LLM 设置弹窗 -->
+  <dialog id="settingsDialog" class="modal">
+    <div class="modal-header">
+      <h3>个人报告风格 &amp; 可选 LLM 增强配置</h3>
+      <button type="button" class="btn btn-icon close-modal" data-close="settingsDialog">✕</button>
+    </div>
+    <div class="modal-body form-stack">
+      <p class="helper-text">
+        <strong>说明：</strong>基础规则 + 15 病种知识库模式<strong>完全离线、无需任何 API Key</strong> 即可使用。如需 AI 语境润色可填写本地 Ollama 或兼容 OpenAI 接口。
+      </p>
+      <label class="field">
+        <span>API Base URL</span>
+        <input type="url" id="llmBaseUrl" placeholder="http://localhost:11434/v1" />
+      </label>
+      <label class="field">
+        <span>Model 名称</span>
+        <input type="text" id="llmModel" placeholder="qwen2.5:14b / deepseek-chat" />
+      </label>
+      <label class="field">
+        <span>API Key（本地 Ollama 可留空）</span>
+        <input type="password" id="llmApiKey" placeholder="sk-..." />
+      </label>
+      <label class="field">
+        <span>医生个人历史报告风格样本（脱敏）</span>
+        <textarea id="personalStyleSample" rows="4" placeholder="粘贴 1-2 份膝关节脱敏报告样本。"></textarea>
+      </label>
+      <div class="modal-footer">
+        <button type="button" id="saveSettingsBtn" class="btn btn-primary">保存设置</button>
+        <button type="button" class="btn btn-ghost close-modal" data-close="settingsDialog">取消</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/knee/app.js"></script>
+</body>
+</html>
