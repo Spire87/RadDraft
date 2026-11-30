@@ -1,3 +1,5 @@
+
+
 # RadDraft · 放射科鉴别阴性核查与结构化报告工作台
 
 > **Checklist-Driven Radiology Structured Reporting & Pertinent Negatives Workbench**  
@@ -12,6 +14,7 @@
 ## 演示录屏（Demo）
 https://github.com/user-attachments/assets/1faaa0c0-bd10-4e4d-a036-1ca264f41514
 
+<img width="1485" height="808" alt="Screenshot 2026-11-30 at 11 14 09" src="https://github.com/user-attachments/assets/5110790e-5008-4e44-86cd-96e9d9245814" />
 
 ## 在线试玩（GitHub Pages）
 
