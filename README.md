@@ -11,11 +11,9 @@
 
 ## 在线试玩（GitHub Pages）
 
-> 发布至 GitHub 并开启 Pages（Source: `main` 分支 `/docs` 目录）后，将下方 `<your-username>/<repo-name>` 替换为你的仓库路径即可访问：
-
-- **Demo 导航首页**：`https://<your-username>.github.io/<repo-name>/`
-- **胸部 CT 工作台（Top 5 常见病）**：`https://<your-username>.github.io/<repo-name>/chest-ct.html`
-- **膝关节 CT / MRI 工作台（15 常见病）**：`https://<your-username>.github.io/<repo-name>/knee-ct-mri.html`
+- **Demo 导航首页**：https://spire87.github.io/RadDraft/
+- **胸部 CT 工作台（Top 5 常见病）**：https://spire87.github.io/RadDraft/chest-ct.html
+- **膝关节 CT / MRI 工作台（15 常见病）**：https://spire87.github.io/RadDraft/knee-ct-mri.html
 
 > 也可直接下载根目录下的单文件离线版 `ChestCT_RadDraft_Demo.html` 或 `Knee_CT_MRI_RadDraft_Demo.html`，**双击浏览器即可在断网环境下完整运行**。
 
