@@ -1,0 +1,465 @@
+{
+  "note": "SYNTHETIC_DEMO_DATA_ONLY",
+  "cases": [
+    {
+      "case_id": "CHEST_001",
+      "anatomy": "chest_ct",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "卫星灶/树芽征",
+          "keywords": [
+            "卫星灶",
+            "树芽征"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "良性钙化/脂肪",
+          "keywords": [
+            "钙化",
+            "脂肪"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "纵隔肺门淋巴结",
+          "keywords": [
+            "淋巴结"
+          ],
+          "ground_truth": "positive_trap"
+        },
+        {
+          "concept": "胸腔积液",
+          "keywords": [
+            "胸腔积液",
+            "胸水"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "CHEST_002",
+      "anatomy": "chest_ct",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "支气管通畅无截断",
+          "keywords": [
+            "支气管",
+            "截断"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "肺脓肿坏死",
+          "keywords": [
+            "坏死",
+            "脓肿",
+            "气液平"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "胸腔积液",
+          "keywords": [
+            "胸腔积液"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "CHEST_003",
+      "anatomy": "chest_ct",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "自发性气胸",
+          "keywords": [
+            "气胸",
+            "游离气体"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "肺动脉高压",
+          "keywords": [
+            "肺动脉"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "胸膜积液",
+          "keywords": [
+            "胸腔积液"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "KNEE_001",
+      "anatomy": "knee_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "桶柄状移位",
+          "keywords": [
+            "桶柄",
+            "双后交叉"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "半月板旁囊肿",
+          "keywords": [
+            "囊肿"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "Segond骨折",
+          "keywords": [
+            "Segond",
+            "撕脱"
+          ],
+          "ground_truth": "positive_trap"
+        },
+        {
+          "concept": "脂液平面",
+          "keywords": [
+            "脂液平面"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "KNEE_002",
+      "anatomy": "knee_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "软骨下不全骨折",
+          "keywords": [
+            "不全骨折",
+            "SIFK"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "游离体",
+          "keywords": [
+            "游离体"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "囊肿破裂",
+          "keywords": [
+            "破裂",
+            "渗出"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "KNEE_003",
+      "anatomy": "knee_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "游离碎骨嵌顿",
+          "keywords": [
+            "碎骨",
+            "嵌顿"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "腘窝血肿",
+          "keywords": [
+            "血肿",
+            "积气"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "病理性骨折",
+          "keywords": [
+            "病理性",
+            "溶骨"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "BRAIN_001",
+      "anatomy": "brain_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "颅内出血转化",
+          "keywords": [
+            "出血",
+            "出血转化"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "中线移位脑疝",
+          "keywords": [
+            "中线",
+            "脑疝"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "大动脉高密度征",
+          "keywords": [
+            "大脑中动脉",
+            "流空"
+          ],
+          "ground_truth": "positive_trap"
+        }
+      ]
+    },
+    {
+      "case_id": "BRAIN_002",
+      "anatomy": "brain_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "破入脑室",
+          "keywords": [
+            "脑室"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "脑疝",
+          "keywords": [
+            "中线",
+            "脑疝"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "蛛网膜下腔出血",
+          "keywords": [
+            "蛛网膜下腔"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "BRAIN_003",
+      "anatomy": "brain_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "瘤周水肿",
+          "keywords": [
+            "水肿"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "静脉窦侵犯",
+          "keywords": [
+            "静脉窦"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "颅骨溶骨破坏",
+          "keywords": [
+            "溶骨"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "LUMBAR_001",
+      "anatomy": "lumbar_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "马尾重度受压",
+          "keywords": [
+            "马尾"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "游离髓核",
+          "keywords": [
+            "游离"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "椎体滑脱",
+          "keywords": [
+            "滑脱"
+          ],
+          "ground_truth": "positive_trap"
+        }
+      ]
+    },
+    {
+      "case_id": "LUMBAR_002",
+      "anatomy": "lumbar_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "椎弓根受累/恶性骨折",
+          "keywords": [
+            "椎弓根",
+            "病理性"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "后壁突入椎管",
+          "keywords": [
+            "后壁",
+            "突入椎管"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "Kummell裂隙",
+          "keywords": [
+            "裂隙",
+            "Kummell"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "LUMBAR_003",
+      "anatomy": "lumbar_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "硬膜外脓肿",
+          "keywords": [
+            "硬膜外脓肿"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "腰大肌脓肿",
+          "keywords": [
+            "腰大肌"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "跳跃病灶",
+          "keywords": [
+            "跳跃"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "ABD_001",
+      "anatomy": "upper_abdomen_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "门静脉癌栓",
+          "keywords": [
+            "癌栓",
+            "门静脉"
+          ],
+          "ground_truth": "positive_trap"
+        },
+        {
+          "concept": "肝门腹膜后淋巴结",
+          "keywords": [
+            "淋巴结"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "破裂积血",
+          "keywords": [
+            "破裂",
+            "积血"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "ABD_002",
+      "anatomy": "upper_abdomen_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "胆囊穿孔/积气",
+          "keywords": [
+            "穿孔",
+            "积气"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "胆总管结石",
+          "keywords": [
+            "胆总管"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "胰腺炎",
+          "keywords": [
+            "胰腺"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    },
+    {
+      "case_id": "ABD_003",
+      "anatomy": "upper_abdomen_ct_mri",
+      "is_normal_case": false,
+      "required_pertinent_negatives": [
+        {
+          "concept": "胰腺实质坏死",
+          "keywords": [
+            "坏死"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "感染性积气",
+          "keywords": [
+            "气泡",
+            "游离气体"
+          ],
+          "ground_truth": "negative"
+        },
+        {
+          "concept": "脾/门静脉血栓",
+          "keywords": [
+            "脾静脉",
+            "血栓"
+          ],
+          "ground_truth": "negative"
+        }
+      ]
+    }
+  ]
+}

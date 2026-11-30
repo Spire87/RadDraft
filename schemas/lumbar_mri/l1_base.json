@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "modality": "MRI_CT",
+  "anatomy": "Lumbar_Spine",
+  "display_name": "腰椎 MRI（含 CT 骨质补充）标准结构化底板 (L1)",
+  "description": "腰椎 7 大解剖模块标准底板，支持 MRI 平扫/增强与 CT 术语自适应切换及高频节段快选。",
+  "default_protocol": "mri_plain",
+  "context_vars": [
+    {
+      "key": "level",
+      "label": "主责节段",
+      "default": "L4/5",
+      "options": [
+        {
+          "key": "L4/5",
+          "label": "L4/5",
+          "match": "L4/5|L4-5|腰4/5"
+        },
+        {
+          "key": "L5/S1",
+          "label": "L5/S1",
+          "match": "L5/S1|L5-S1|腰5/骶1"
+        },
+        {
+          "key": "L4/5及L5/S1",
+          "label": "L4/5及L5/S1",
+          "match": "L4/5.*L5/S1"
+        },
+        {
+          "key": "L3/4",
+          "label": "L3/4",
+          "match": "L3/4|L3-4"
+        },
+        {
+          "key": "L2/3",
+          "label": "L2/3",
+          "match": "L2/3|L2-3"
+        },
+        {
+          "key": "L1/2",
+          "label": "L1/2",
+          "match": "L1/2|L1-2"
+        },
+        {
+          "key": "L1",
+          "label": "L1椎体",
+          "match": "L1椎体|腰1椎体"
+        },
+        {
+          "key": "L2",
+          "label": "L2椎体",
+          "match": "L2椎体|腰2椎体"
+        }
+      ]
+    }
+  ],
+  "scan_protocols": {
+    "mri_plain": {
+      "label": "腰椎 MRI 平扫",
+      "modality_mode": "mri",
+      "technique_text": "行腰椎 MRI 矢状位 T1WI、T2WI、STIR（脂肪抑制 T2WI）及轴位 T2WI 平扫。",
+      "normal_impression": "腰椎 MRI 平扫未见明显异常。"
+    },
+    "mri_enhanced": {
+      "label": "腰椎 MRI 平扫 + 增强",
+      "modality_mode": "mri",
+      "technique_text": "行腰椎 MRI 多序列平扫（T1WI、T2WI、STIR）及静脉注射对比剂后脂肪抑制 T1WI 增强扫描。",
+      "normal_impression": "腰椎 MRI 平扫及增强扫描未见明显异常。"
+    },
+    "ct_3d_plain": {
+      "label": "腰椎 CT 平扫 + 三维重建",
+      "modality_mode": "ct",
+      "technique_text": "行腰椎多层螺旋 CT 薄层容积平扫，并行矢状、冠状 MPR 及骨三维重建。",
+      "normal_impression": "腰椎 CT 平扫未见明显异常。"
+    }
+  },
+  "style_presets": {
+    "standard": {
+      "label": "标准规范版（推荐）",
+      "description": "结构完整，鉴别阴性充分展开"
+    },
+    "concise": {
+      "label": "精炼高年资版",
+      "description": "措辞紧凑精炼"
+    }
+  },
+  "modules": [
+    {
+      "id": "alignment_curvature",
+      "order": 1,
+      "title": "生理曲度与椎体序列",
+      "default_normal_mri_standard": "腰椎生理前凸存在，各椎体序列规整，未见明确滑脱及侧弯畸形。",
+      "default_normal_mri_concise": "腰椎生理曲度及序列正常，无滑脱。",
+      "default_normal_ct_standard": "腰椎生理曲度存在，椎体排列齐整，未见滑脱及椎弓峡部裂。",
+      "default_normal_ct_concise": "腰椎序列规整，无滑脱。"
+    },
+    {
+      "id": "vertebral_marrow",
+      "order": 2,
+      "title": "椎体形态与骨髓信号",
+      "default_normal_mri_standard": "腰 1–5 椎体及附件形态规整，骨皮质连续，椎体骨髓信号均匀，STIR 序列未见明确异常高信号水肿及骨质破坏。",
+      "default_normal_mri_concise": "各椎体形态及骨髓信号未见明显异常。",
+      "default_normal_ct_standard": "腰 1–5 椎体及附件骨质密度均匀，骨皮质完整，未见压缩骨折线及溶骨性骨质破坏。",
+      "default_normal_ct_concise": "各椎体骨质结构完整，未见骨折及破坏。",
+      "remaining_normal_mri": "其余椎体形态及骨髓信号未见明显异常。",
+      "remaining_normal_ct": "其余椎体骨质密度及连续性正常。"
+    },
+    {
+      "id": "intervertebral_discs",
+      "order": 3,
+      "title": "椎间盘形态与信号",
+      "default_normal_mri_standard": "各腰椎间盘高度正常，髓核信号尚可，未见明确膨出、突出及脱出征象。",
+      "default_normal_mri_concise": "各腰椎间盘形态及信号未见明显突出。",
+      "default_normal_ct_standard": "各腰椎间隙未见明显变窄，椎间盘未见明确后突及真空征。",
+      "default_normal_ct_concise": "各腰椎间盘未见明显突出。",
+      "remaining_normal_mri": "其余腰椎间盘形态信号未见明显异常。",
+      "remaining_normal_ct": "其余椎间盘未见明显异常。"
+    },
+    {
+      "id": "spinal_canal_foramina",
+      "order": 4,
+      "title": "椎管、侧隐窝与椎间孔",
+      "default_normal_mri_standard": "腰椎管矢状径正常，硬膜囊形态光整无受压，双侧侧隐窝及各椎间孔通畅，相应神经根走行自然。",
+      "default_normal_mri_concise": "椎管、侧隐窝及椎间孔通畅，硬膜囊及神经根无受压。",
+      "default_normal_ct_standard": "骨性椎管及双侧椎间孔宽畅，未见骨性狭窄。",
+      "default_normal_ct_concise": "椎管及椎间孔未见明显狭窄。"
+    },
+    {
+      "id": "conus_cauda_equina",
+      "order": 5,
+      "title": "脊髓圆锥与马尾神经",
+      "default_normal_mri_standard": "脊髓圆锥末端位于正常平面（T12–L1），形态及信号正常；马尾神经根在蛛网膜下腔内分布自然，未见异常增粗、聚集或占位。",
+      "default_normal_mri_concise": "脊髓圆锥及马尾神经形态信号正常。",
+      "default_normal_ct_standard": "椎管内软组织窗未见明确高密度血肿或钙化占位（软组织评估以 MRI 为准）。",
+      "default_normal_ct_concise": "椎管内未见明确异常高密度占位。"
+    },
+    {
+      "id": "facets_ligamentum",
+      "order": 6,
+      "title": "椎小关节与黄韧带",
+      "default_normal_mri_standard": "各腰椎小关节对合良好，未见明显增生积液；黄韧带及后纵韧带未见明显肥厚钙化。",
+      "default_normal_mri_concise": "椎小关节及黄韧带未见明显异常。",
+      "default_normal_ct_standard": "椎小关节及附件结构正常，黄韧带及后纵韧带未见明显骨化。",
+      "default_normal_ct_concise": "椎小关节及韧带未见明显增生骨化。"
+    },
+    {
+      "id": "paraspinal_retroperitoneum",
+      "order": 7,
+      "title": "椎旁软组织、骶管与扫描野腹膜后",
+      "default_normal_mri_standard": "双侧腰大肌及椎旁软组织对称、信号均匀，未见肿胀及脓肿；骶管及扫描野腹膜后大血管未见明显异常。",
+      "default_normal_mri_concise": "椎旁软组织、骶管及所见腹膜后未见异常。",
+      "default_normal_ct_standard": "双侧腰大肌及椎旁软组织对称清晰，腹主动脉未见明显瘤样扩张。",
+      "default_normal_ct_concise": "椎旁软组织及所见腹膜后未见异常。"
+    }
+  ],
+  "normal_impression_default": "腰椎检查未见明显异常。"
+}

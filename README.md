@@ -1,13 +1,11 @@
+# RadDraft v2.0 · 全科放射科鉴别阴性核查与结构化报告工作台
 
-
-# RadDraft · 放射科鉴别阴性核查与结构化报告工作台
-
-> **Checklist-Driven Radiology Structured Reporting & Pertinent Negatives Workbench**  
-> 面向影像科医师与规培医师的开源原型：从 **「初步诊断 + 关键阳性征象」** 出发，基于 **L1 解剖模块底板 × L2 病种鉴别阴性知识库 Schema**，快速生成详尽无冲突的【影像所见】与纯阳性【诊断印象】。
+> **Checklist-Driven Structured Radiology Reporting & Pertinent Negatives Workbench**  
+> 面向影像科医师与规培医师的开源原型：从 **「初步诊断 + 关键阳性征象」** 出发，基于 **L1 解剖模块底板 × L2 病种鉴别阴性知识库 Schema**，覆盖 **5 大高频部位 × Top 15 常见多发病（共 75 病种、375 条鉴别阴性、156 条跨病种防冲突规则）**，配套**多中心临床对照研究自动化评估脚本**。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20HTML%2FJS%20%2B%20Python3)-10b981.svg)](#快速启动)
-[![Offline First](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero%20Upload-f59e0b.svg)](#合规与隐私声明)
+[![Coverage: 5 Anatomies / 75 Diseases](https://img.shields.io/badge/Coverage-5%20Anatomies%20%7C%2075%20Diseases%20%7C%20375%20Negatives-10b981.svg)](#已覆盖核心部位与-top-15-病种矩阵)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20HTML%2FJS%20%2B%20Python3)-a78bfa.svg)](#快速启动)
 
 ---
 
@@ -18,125 +16,77 @@ https://github.com/user-attachments/assets/1faaa0c0-bd10-4e4d-a036-1ca264f41514
 
 ## 在线试玩（GitHub Pages）
 
-- **Demo 导航首页**：https://spire87.github.io/RadDraft/
-- **胸部 CT 工作台（Top 5 常见病）**：https://spire87.github.io/RadDraft/chest-ct.html
-- **膝关节 CT / MRI 工作台（15 常见病）**：https://spire87.github.io/RadDraft/knee-ct-mri.html
+- **门户首页**：https://spire87.github.io/RadDraft/
+- **全科 5 合 1 工作台（75 病种一键切换）**：https://spire87.github.io/RadDraft/all-in-one.html
+- **分部位独立在线试玩**：
+  - 胸部 CT（Top 15）：https://spire87.github.io/RadDraft/chest-ct.html
+  - 膝关节 CT / MRI（Top 15）：https://spire87.github.io/RadDraft/knee-ct-mri.html
+  - 头颅 CT / MRI（Top 15）：https://spire87.github.io/RadDraft/brain-ct-mri.html
+  - 腰椎 MRI（Top 15）：https://spire87.github.io/RadDraft/lumbar-mri.html
+  - 上腹部 CT / MRI（Top 15）：https://spire87.github.io/RadDraft/upper-abdomen.html
 
-> 也可直接下载根目录下的单文件离线版 `ChestCT_RadDraft_Demo.html` 或 `Knee_CT_MRI_RadDraft_Demo.html`，**双击浏览器即可在断网环境下完整运行**。
-
----
-
-## 为什么做 RadDraft？（核心临床痛点与设计机制）
-
-在日常放射科报告书写中，通用大模型或传统静态宏模板普遍存在 **4 个痛点**：
-1. **阴性幻觉与自动化偏见（Negative Hallucination）**：AI 静默写上“未见出血 / 未见游离气体 / 纵隔未见肿大淋巴结”，极易导致漏诊与医疗风险。
-2. **遗漏关键鉴别阴性（Pertinent Negatives）**：年轻/规培医师常漏写用于排除鉴别诊断或急诊并发症的关键阴性描述。
-3. **多病种共存自相矛盾**：手工拼接多个静态模板时，极易出现“前面刚写 16mm 肺结节，后面底板仍残留双肺未见异常”的逻辑冲突。
-4. **诊断印象冗余**：把大量阴性排除句堆进【诊断印象】，不符合国内放射科规范。
-
-### RadDraft 的 4 层解决方案架构
-
-```text
-[医师极简输入: 侧别/协议 + 初步诊断短句或病种多选]
-                        │
-        ┌───────────────┴───────────────┐
-        ▼                               ▼
-【L1 标准解剖底板库】             【L2 病种与鉴别阴性知识库 Schema】
-(按解剖模块拆分，支持 CT/MRI 切换)  (阳性槽位 / 鉴别阴性 / 阴转阳模板 / 跨病种冲突规则)
-        └───────────────┬───────────────┘
-                        ▼
-             【L3 无冲突模块融合引擎】
-   (定向模块替换 + 跨病种冲突自动屏蔽 + 同主题阴性去重 + 缺失数值 [__] 占位)
-                        │
-                        ▼
-          【L4 防漏诊核查工作台 (Human-in-the-loop)】
-   (高亮待核查阴性 + 一键阴转阳联动 + 纯阳性诊断印象 + 一键无格式复制)
-```
+> 根目录同步提供 **1 份全科单文件离线版**（`RadDraft_AllInOne_Demo.html`）与 **5 份分部位单文件离线版**，微信发送后双击浏览器即可在断网环境下完整运行。
 
 ---
 
-## 当前已覆盖部位与病种清单
+## 核心临床机制（解决 AI 报告 4 大痛点）
 
-### 1. 胸部 CT（L1 7 大解剖模块 · Top 5 高频病种 · 25 条鉴别阴性）
-- 支持扫描协议：`平扫` / `平扫+增强` / `低剂量筛查 (LDCT)` 及 `正常（未见明显异常）` 模式
-- 覆盖病种：
-  1. 孤立性肺结节 / 拟诊早期肺癌
-  2. 社区获得性肺炎 / 肺部感染
-  3. 肺结核（继发性 / 活动性待排）
-  4. 支气管扩张合并感染
-  5. COPD / 肺气肿合并肺大疱
-
-### 2. 膝关节 CT / MRI（L1 8 大解剖模块 · 15 个常见病多发病 · 75 条鉴别阴性 · 38 条跨病种冲突规则）
-- 支持侧别联动：`右膝 / 左膝 / 双膝`
-- 支持检查协议：`MRI 平扫` / `MRI 增强` / `CT 平扫+三维重建` / `CT+MRI 联合`（**自动切换 CT 与 MRI 规范底板术语**）
-- 内置快捷多病种试跑：`不幸三联征（ACL + 半月板 + MCL）`、`骨关节炎 + 腘窝囊肿`、`CT 胫骨平台骨折`
-- 覆盖 15 个高频病种：
-  - **运动损伤**：半月板撕裂（III 级）、前交叉韧带（ACL）撕裂、后交叉韧带（PCL）撕裂、内/外侧副韧带损伤（MCL/LCL）、急性髌骨外侧脱位 / MPFL 损伤、髌腱炎（跳跃膝）/ Hoffa 病
-  - **退变与软骨**：膝关节骨关节炎（OA）、髌骨软化症（Outerbridge 分级）
-  - **骨折创伤**：胫骨平台骨折（Schatzker 分型）、髌骨骨折
-  - **滑膜与囊肿**：腘窝囊肿（Baker 囊肿）、滑膜炎 / 关节腔积液、滑膜软骨瘤病 / 多发游离体
-  - **骨缺血与肿瘤**：剥脱性骨软骨炎（OCD）/ 软骨下骨坏死（SONK）、膝周骨肿瘤 / 瘤样病变
+1. **防阴性幻觉核查（Checklist-Driven Pertinent Negatives）**：鉴别诊断与急诊并发症阴性项默认标为「待核查」，需医师对照影像显性确认；任意一项可一键**「改为阳性」**联动改写所见与印象。
+2. **多病种无冲突融合**：支持多种疾病共存自由多选，内置 **156 条跨病种防冲突规则**（自动屏蔽自相矛盾的阴性句）与同主题阴性合并去重。
+3. **严格符合国内放射科规范**：鉴别阴性详尽写入【影像所见】；【诊断印象】严格不含阴性诊断；正常片一键输出「未见明显异常」；缺失数值强制以红色 `[__]` 占位，严禁编造尺寸。
+4. **CT / MRI 术语自适应 & 内置科研评测模式**：同一部位切换 CT/MRI 协议时 L1 底板术语自动切换；顶部支持开启 **「🔬 科研模式」**，自动采集脱敏病例耗时与核查日志并导出 `JSONL` 对接多中心评测脚本。
 
 ---
 
-## 项目目录结构
+## 已覆盖核心部位与 Top 15 病种矩阵（P0 · 75 病种）
 
-```text
-.
-├── schemas/
-│   ├── chest_ct_l1_base.json           # 胸部 CT L1 标准底板
-│   ├── chest_ct_top5_diseases.json     # 胸部 CT Top 5 病种与鉴别阴性 Schema
-│   ├── knee_ct_mri_l1_base.json        # 膝关节 CT/MRI L1 标准底板（术语自适应）
-│   └── knee_ct_mri_15_diseases.json    # 膝关节 15 常见病与防冲突规则 Schema
-├── web/                                # 胸部 CT 工作台前端（零框架原生 HTML/CSS/JS）
-├── web_knee/                           # 膝关节 CT/MRI 工作台前端
-├── docs/                               # GitHub Pages 静态发布目录（含导航首页与在线试玩）
-├── server.py                           # Python 3 零依赖本地服务（支持可选 Ollama / OpenAI LLM 润色代理）
-├── build_standalone.py                 # 胸部 CT 单文件离线版打包脚本
-├── build_knee_standalone.py            # 膝关节单文件离线版打包脚本
-├── build_release.py                    # 一键校验全部 Schema 并构建离线版 + docs/ 页面
-├── CONTRIBUTING.md                     # 医师与开发者 Schema 贡献指南
-└── LICENSE                             # MIT 开源协议
-```
+| 核心部位 | L1 模块 | 覆盖模态与维度 | Top 15 高频常见病与急诊病种 |
+| :--- | :---: | :--- | :--- |
+| **胸部 CT** | 7 模块 | 平扫 / 增强 / LDCT / CTPA | 孤立肺结节(早期肺癌)、中央型肺癌、肺转移瘤、肺炎、肺结核、肺脓肿、肺真菌感染、支扩、COPD/肺大疱、间质性肺病(ILD)、气胸、胸腔积液、肺动脉栓塞(PE)、纵隔占位、主动脉夹层 |
+| **膝关节 CT / MRI** | 8 模块 | MRI / CT 三维 / 联合 · 左右侧别 | 半月板撕裂、ACL 撕裂、PCL 撕裂、MCL/LCL 损伤、髌骨脱位/MPFL、髌腱炎/Hoffa、骨关节炎(OA)、髌骨软化、胫骨平台骨折、髌骨骨折、腘窝囊肿、滑膜炎/积液、滑膜软骨瘤病、OCD/SONK、膝周骨肿瘤 |
+| **头颅 CT / MRI** | 8 模块 | 急诊 CT / CTA / MRI+DWI / 增强 | 急性脑梗死、急性脑出血、SAH、硬膜外/下血肿、脑静脉窦血栓(CVST)、腔梗/脑小血管病(Fazekas)、脑萎缩/脑积水(iNPH)、动脉瘤/AVM、脑膜瘤、胶质瘤、脑转移瘤、垂体瘤、脑脓肿、颅骨骨折/脑挫裂伤、蛛网膜囊肿 |
+| **腰椎 MRI（含 CT）** | 7 模块 | MRI 平扫 / 增强 / CT · 节段快选 | 椎间盘突出、椎管狭窄、腰椎滑脱(Meyerding)、终板炎(Modic)、纤维环撕裂(HIZ)、骨质疏松压缩骨折(OVCF)、爆裂骨折、许莫氏结节、化脓性脊柱炎、脊柱结核(Pott)、强直性脊柱炎、椎体转移瘤、椎体血管瘤、神经鞘瘤/脊膜瘤、骶管/滑膜囊肿 |
+| **上腹部 CT / MRI** | 8 模块 | CT 三期增强 / 平扫 / MRI+MRCP | 肝细胞癌(HCC/LI-RADS)、肝血管瘤、肝转移瘤、肝囊肿、肝硬化/门脉高压、脂肪肝、肝脓肿、FNH、胆囊炎/结石、胆总管结石、胆管细胞癌(ICC)、急性胰腺炎(CTSI)、胰腺癌(PDAC 血管可切除性)、胰腺囊性病变(IPMN)、肾上腺腺瘤 |
 
 ---
 
-## 快速启动
+## 多中心临床对照评估套件（`evaluation/`）
 
-### 方式一：双击离线单文件（零安装、零命令行）
-直接下载并用 Chrome / Edge / Safari 双击打开：
-- `ChestCT_RadDraft_Demo.html`
-- `Knee_CT_MRI_RadDraft_Demo.html`
+零第三方依赖 Python 3 评测工具，面向多中心 3 臂交叉对照研究（`Arm A 传统手工` vs `Arm B 纯通用大模型` vs `Arm C RadDraft`）：
+* 自动计算：**报告耗时（均值±SD、中位数[IQR]、配对 Wilcoxon 检验 p 值）**、**否定语境敏感的鉴别阴性覆盖率**、**假阴性幻觉率（陷阱病例检出）**、**逻辑自相矛盾率**、**印象混入阴性率**、**专家 Likert 评分与二次加权 Cohen's Kappa**。
+* 一键运行附带模拟多中心数据验证（生成论文级 Table 1–4 Markdown 表与明细 CSV）：
 
-### 方式二：本地启动开发服务（仅需 Python 3，零第三方依赖）
 ```bash
+python3 evaluation/evaluate_reports.py \
+  --study evaluation/sample_multicenter_data.jsonl \
+  --gold evaluation/sample_gold_standards.json \
+  --outdir evaluation/output
+```
+
+---
+
+## 全身 7 大亚专业 / 25 单元路线图（`schemas/registry.json` 原生预留）
+
+- [x] **P0 核心 5 部位（已上线，共 75 病种）**：胸部 CT、膝关节 CT/MRI、头颅 CT/MRI、腰椎 MRI、上腹部 CT/MRI
+- [x] **临床对照研究评估脚本（已上线）**：耗时、否定敏感阴性覆盖率、假阴性幻觉率、逻辑矛盾率、Wilcoxon 检验与 Weighted Kappa
+- [ ] **P1 高频扩展（10 单元）**：心脏冠脉 CTA（CAD-RADS 2.0）、下腹/全腹急腹症 CT、肩关节 MRI/CT、髋关节/骨盆/骶髂关节、踝关节与足部、颈部（甲状腺/咽喉/淋巴结）、颈椎 MRI/CT、泌尿系 CTU、女性盆腔（O-RADS）、男性前列腺（PI-RADS）、乳腺（BI-RADS）
+- [ ] **P2 专科进阶（10 单元）**：肘/腕/手小关节、五官科（鼻窦/眼眶/颞骨）、垂体鞍区专科、胸椎、心脏 CMR、直肠癌/肛瘘 MRI、长骨软组织肿瘤、外周血管 CTA / DR
+
+---
+
+## 快速启动与一键打包
+
+```bash
+# 1. 启动本地开发与全科 5 合 1 预览服务（Python 3 零依赖）
 python3 server.py --port 8765
-```
-- 胸部 CT 工作台：`http://127.0.0.1:8765/`
-- 膝关节 CT / MRI 工作台：`http://127.0.0.1:8765/knee`
-- （可选）在页面右上角「风格 & LLM」中配置本地 Ollama（如 `http://localhost:11434/v1`）或兼容 OpenAI 接口，可启用自由病种扩写与个人风格润色。
 
-### 修改 Schema 后一键重新打包
-```bash
+# 2. 修改任意部位 JSON Schema 后，一键全量校验并构建 6 份离线单文件 + docs/ 页面
 python3 build_release.py
 ```
 
 ---
 
-## 路线图（Roadmap）
-
-- [x] 胸部 CT（L1 7 模块 + Top 5 病种）离线工作台
-- [x] 膝关节 CT / MRI（L1 8 模块 + 15 病种 + 跨病种冲突自动屏蔽）离线工作台
-- [ ] 头颅 CT / MRI（脑卒中、脑出血、占位等急诊与常规高频病种）
-- [ ] 腰椎 MRI（椎间盘突出、椎管狭窄、滑脱、终板炎等）
-- [ ] 上腹部 CT / MRI（肝囊肿/血管瘤/HCC、胆囊炎、胰腺炎等）
-- [ ] 面向临床研究的多中心对照评估脚本（报告耗时、鉴别阴性覆盖率与逻辑冲突率评测）
-
----
-
 ## 合规与隐私声明
 
-> **重要提示**：
-> 1. 本项目为纯本地浏览器运行的开源原型工具，**默认不连接外网、不向任何远程服务器发送数据**。
-> 2. 使用时请**严格脱敏，切勿输入患者姓名、身份证号、住院号、检查号等任何个人身份信息（PII）**。
-> 3. 本项目生成的结构化文本仅供医学专业人员用于文书排版辅助、规培教学及医学信息学研究，**不构成医疗诊断设备或临床诊疗建议**；所有临床报告均须由具备执业资格的放射科医师结合原始影像独立审核并承担最终签发责任。
+> 1. 本项目默认**纯浏览器本地离线运行，零数据上传服务器**；使用时请严格脱敏，**严禁输入任何患者个人身份信息（PII）**。
+> 2. 生成文本仅供医学专业人员用于文书排版辅助、规培教学及临床信息学研究，**不构成医疗诊断设备或诊疗建议**；所有临床报告均须由执业放射科医师独立审核签发。

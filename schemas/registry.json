@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.0.0",
+  "project": "RadDraft",
+  "description": "全身 7 大影像亚专业系统、25 个标准检查单元统一注册表（v2.0 完整落地 P0 核心 5 大部位 × Top 15 = 75 病种，P1/P2 原生预留即插即用插槽）。",
+  "systems": [
+    {
+      "id": "neuro_head_neck",
+      "name": "神经与头颈系统",
+      "units": [
+        { "id": "brain_ct_mri", "name": "头颅 CT / MRI", "badge": "BRAIN", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["CT", "MRI", "CTA", "DWI"], "schema_dir": "brain_ct_mri", "pages_file": "brain-ct-mri.html", "standalone_file": "Brain_CT_MRI_RadDraft_Demo.html" },
+        { "id": "neck_ct_mri", "name": "颈部（甲状腺/咽喉/淋巴结）", "badge": "NECK", "priority": "P1", "status": "planned", "modalities": ["CT", "MRI"] },
+        { "id": "ent_orbit_temporal", "name": "五官科（鼻窦/眼眶/颞骨乳突）", "badge": "ENT", "priority": "P1", "status": "planned", "modalities": ["HRCT", "MRI"] },
+        { "id": "pituitary_sella", "name": "鞍区 / 垂体专科", "badge": "SELLA", "priority": "P2", "status": "planned", "modalities": ["MRI"] }
+      ]
+    },
+    {
+      "id": "spine",
+      "name": "脊柱系统",
+      "units": [
+        { "id": "lumbar_mri", "name": "腰椎 MRI（含 CT 骨质补充）", "badge": "L-SPINE", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["MRI", "CT"], "schema_dir": "lumbar_mri", "pages_file": "lumbar-mri.html", "standalone_file": "Lumbar_MRI_RadDraft_Demo.html" },
+        { "id": "cervical_spine", "name": "颈椎 MRI / CT", "badge": "C-SPINE", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"] },
+        { "id": "thoracic_spine", "name": "胸椎 MRI / CT", "badge": "T-SPINE", "priority": "P2", "status": "planned", "modalities": ["MRI", "CT"] }
+      ]
+    },
+    {
+      "id": "thoracic_cardiac_breast",
+      "name": "胸部、心血管与乳腺系统",
+      "units": [
+        { "id": "chest_ct", "name": "胸部 CT", "badge": "CHEST", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["CT", "LDCT", "CTPA"], "schema_dir": "chest_ct", "pages_file": "chest-ct.html", "standalone_file": "ChestCT_RadDraft_Demo.html" },
+        { "id": "coronary_cta", "name": "心脏冠脉 CTA（CAD-RADS 2.0）", "badge": "CCTA", "priority": "P1", "status": "planned", "modalities": ["CTA"] },
+        { "id": "cardiac_mri_aorta", "name": "心脏 MRI（CMR）与大血管 CTA", "badge": "CMR", "priority": "P2", "status": "planned", "modalities": ["CMR", "CTA"] },
+        { "id": "breast_mri_mg", "name": "乳腺 MRI / 钼靶（BI-RADS）", "badge": "BREAST", "priority": "P1", "status": "planned", "modalities": ["MRI", "MG"] }
+      ]
+    },
+    {
+      "id": "abdomen_gi",
+      "name": "消化与腹部系统",
+      "units": [
+        { "id": "upper_abdomen_ct_mri", "name": "上腹部 CT / MRI（肝胆胰脾肾上腺）", "badge": "U-ABD", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["CT", "MRI", "MRCP"], "schema_dir": "upper_abdomen_ct_mri", "pages_file": "upper-abdomen.html", "standalone_file": "UpperAbdomen_CT_MRI_RadDraft_Demo.html" },
+        { "id": "lower_abdomen_gi", "name": "下腹部与胃肠道（急腹症核心）", "badge": "GI-ABD", "priority": "P1", "status": "planned", "modalities": ["CT", "CTE", "MRE"] }
+      ]
+    },
+    {
+      "id": "gu_pelvis",
+      "name": "泌尿与盆腔系统",
+      "units": [
+        { "id": "urinary_ctu_mri", "name": "泌尿系（双肾/输尿管/膀胱 CTU）", "badge": "GU", "priority": "P1", "status": "planned", "modalities": ["CTU", "MRI"] },
+        { "id": "female_pelvis", "name": "女性盆腔 MRI / CT（O-RADS）", "badge": "F-PELV", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"] },
+        { "id": "male_prostate", "name": "男性盆腔 / 前列腺 mpMRI（PI-RADS）", "badge": "M-PELV", "priority": "P1", "status": "planned", "modalities": ["mpMRI", "CT"] },
+        { "id": "rectum_anal_fistula", "name": "直肠癌分期与肛瘘高分辨 MRI", "badge": "RECTUM", "priority": "P2", "status": "planned", "modalities": ["MRI"] }
+      ]
+    },
+    {
+      "id": "msk_joints",
+      "name": "骨肌与关节系统",
+      "units": [
+        { "id": "knee_ct_mri", "name": "膝关节 CT / MRI", "badge": "KNEE", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["MRI", "CT"], "schema_dir": "knee_ct_mri", "pages_file": "knee-ct-mri.html", "standalone_file": "Knee_CT_MRI_RadDraft_Demo.html" },
+        { "id": "shoulder_mri_ct", "name": "肩关节 MRI / CT", "badge": "SHLDR", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"] },
+        { "id": "hip_pelvis_si", "name": "髋关节 / 骨盆 / 骶髂关节", "badge": "HIP", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"] },
+        { "id": "ankle_foot", "name": "踝关节与足部小关节", "badge": "ANKLE", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"] },
+        { "id": "wrist_hand", "name": "腕关节与手部小关节", "badge": "WRIST", "priority": "P2", "status": "planned", "modalities": ["MRI", "CT"] },
+        { "id": "elbow_joint", "name": "肘关节 MRI / CT", "badge": "ELBOW", "priority": "P2", "status": "planned", "modalities": ["MRI", "CT"] },
+        { "id": "long_bone_soft_tissue", "name": "四肢长骨及软组织占位", "badge": "BONE", "priority": "P2", "status": "planned", "modalities": ["CT", "MRI"] }
+      ]
+    },
+    {
+      "id": "vascular_dr",
+      "name": "专项血管与常规平片",
+      "units": [
+        { "id": "peripheral_cta_dr", "name": "外周血管 CTA 与常规 DR 平片", "badge": "VASC/DR", "priority": "P2", "status": "planned", "modalities": ["CTA", "DR"] }
+      ]
+    }
+  ]
+}

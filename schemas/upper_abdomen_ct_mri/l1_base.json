@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0.0",
+  "modality": "CT_MRI",
+  "anatomy": "Upper_Abdomen",
+  "display_name": "上腹部 CT / MRI 标准结构化底板 (L1)",
+  "description": "上腹部（肝、胆、胰、脾、肾上腺及门脉血管）8 大标准解剖模块底板，支持 CT 三期增强、CT 平扫与 MRI+MRCP 术语自适应切换。",
+  "default_protocol": "ct_triphase",
+  "context_vars": [],
+  "scan_protocols": {
+    "ct_triphase": {
+      "label": "上腹部 CT 平扫 + 三期增强",
+      "modality_mode": "ct",
+      "technique_text": "行上腹部多层螺旋 CT 容积平扫及静脉团注碘对比剂动脉期、门静脉期、延迟期三期增强扫描及 MPR 重组。",
+      "normal_impression": "上腹部 CT 平扫及三期增强扫描未见明显异常。"
+    },
+    "ct_plain": {
+      "label": "上腹部 CT 平扫",
+      "modality_mode": "ct",
+      "technique_text": "行上腹部多层螺旋 CT 容积平扫及薄层重组。",
+      "normal_impression": "上腹部 CT 平扫未见明显异常。"
+    },
+    "mri_mrcp_enh": {
+      "label": "上腹部 MRI + MRCP + 动态增强",
+      "modality_mode": "mri",
+      "technique_text": "行上腹部 MRI 多序列平扫（含同反相位 T1WI、T2WI-FS、DWI）、MRCP 胰胆管水成像及动态增强扫描。",
+      "normal_impression": "上腹部 MRI、MRCP 及动态增强扫描未见明显异常。"
+    }
+  },
+  "style_presets": {
+    "standard": {
+      "label": "标准规范版（推荐）",
+      "description": "结构完整，鉴别与分期阴性充分展开"
+    },
+    "concise": {
+      "label": "精炼高年资版",
+      "description": "措辞紧凑精炼"
+    }
+  },
+  "modules": [
+    {
+      "id": "liver",
+      "order": 1,
+      "title": "肝脏实质与肝内胆管",
+      "default_normal_ct_standard": "肝脏大小、形态正常，各叶比例协调，肝表面光滑，肝实质密度均匀，三期增强未见明确异常强化灶；肝内胆管无扩张。",
+      "default_normal_ct_concise": "肝脏大小形态及密度正常，未见异常强化灶，肝内胆管无扩张。",
+      "default_normal_mri_standard": "肝脏形态大小正常，轮廓光整，肝实质信号均匀（同反相位未见明显信号减低），DWI 及动态增强未见明确异常占位；肝内胆管无扩张。",
+      "default_normal_mri_concise": "肝脏形态及信号正常，动态增强未见异常占位。",
+      "remaining_normal_ct": "余肝实质密度及强化均匀，未见明确其他异常占位。",
+      "remaining_normal_mri": "余肝实质信号及强化均匀，未见明确其他异常占位。"
+    },
+    {
+      "id": "gallbladder_biliary",
+      "order": 2,
+      "title": "胆囊与肝外胆管",
+      "default_normal_ct_standard": "胆囊充盈良好，形态大小正常，壁光滑无增厚，腔内未见明确阳性高密度结石影；肝外胆管及胆总管无扩张。",
+      "default_normal_ct_concise": "胆囊大小壁厚正常，未见阳性结石，胆总管无扩张。",
+      "default_normal_mri_standard": "胆囊大小形态正常，壁光滑无水肿增厚，腔内信号均匀无充盈缺损；MRCP 示肝内外胆管走行自然，胆总管未见扩张及结石影。",
+      "default_normal_mri_concise": "胆囊及肝内外胆管未见结石及扩张。"
+    },
+    {
+      "id": "pancreas",
+      "order": 3,
+      "title": "胰腺与主胰管",
+      "default_normal_ct_standard": "胰腺形态、大小及密度均匀，增强扫描实质均匀强化，主胰管未见扩张，胰周脂肪间隙清晰。",
+      "default_normal_ct_concise": "胰腺形态密度及强化正常，胰管无扩张，胰周清晰。",
+      "default_normal_mri_standard": "胰腺形态、大小及各序列信号均匀，动态增强未见异常占位，主胰管无扩张，胰周脂肪间隙清晰。",
+      "default_normal_mri_concise": "胰腺形态信号正常，主胰管无扩张，胰周清晰。"
+    },
+    {
+      "id": "spleen",
+      "order": 4,
+      "title": "脾脏",
+      "default_normal_ct_standard": "脾脏大小、形态正常，实质密度及强化均匀，未见异常占位。",
+      "default_normal_ct_concise": "脾脏不大，密度均匀。",
+      "default_normal_mri_standard": "脾脏大小、形态及信号正常，实质未见异常占位。",
+      "default_normal_mri_concise": "脾脏形态大小及信号未见异常。"
+    },
+    {
+      "id": "adrenals_kidneys",
+      "order": 5,
+      "title": "双侧肾上腺与扫描野肾脏",
+      "default_normal_ct_standard": "双侧肾上腺形态纤细自然，未见明确增粗及结节占位；扫描野内双肾形态、实质密度及强化正常，肾盂肾盏无扩张积水。",
+      "default_normal_ct_concise": "双侧肾上腺及所见双肾未见明显异常。",
+      "default_normal_mri_standard": "双侧肾上腺形态及信号正常，未见明确结节；扫描野内双肾实质信号均匀，无明显积水。",
+      "default_normal_mri_concise": "双侧肾上腺及所见双肾未见明显异常。"
+    },
+    {
+      "id": "vessels_portal",
+      "order": 6,
+      "title": "门静脉、肝静脉与腹主动脉",
+      "default_normal_ct_standard": "门静脉主干及左右支、脾静脉、肠系膜上静脉及下腔静脉通畅，腔内未见充盈缺损；腹主动脉及主要内脏动脉分支走行自然。",
+      "default_normal_ct_concise": "门脉系统、下腔静脉及腹主动脉通畅无栓子。",
+      "default_normal_mri_standard": "门静脉、肝静脉、下腔静脉及腹主动脉流空及增强显影通畅，未见癌栓及血栓。",
+      "default_normal_mri_concise": "门静脉及腹腔主要大血管显影通畅。"
+    },
+    {
+      "id": "retroperitoneum_ascites",
+      "order": 7,
+      "title": "腹膜后淋巴结与腹腔积液",
+      "default_normal_ct_standard": "肝门区及腹膜后未见明显肿大淋巴结，腹腔内未见明确积液及游离气体影。",
+      "default_normal_ct_concise": "肝门及腹膜后未见肿大淋巴结，无腹腔积液。",
+      "default_normal_mri_standard": "肝门区及腹膜后未见明显肿大淋巴结，腹腔内未见明显游离积液。",
+      "default_normal_mri_concise": "腹膜后未见肿大淋巴结，无腹水。"
+    },
+    {
+      "id": "gi_chest_bone",
+      "order": 8,
+      "title": "扫描野胃肠、下胸底与骨质",
+      "default_normal_ct_standard": "扫描野内所见胃肠壁无明显增厚，双肺底及胸膜腔清晰，所见胸腰椎及肋骨未见明确骨质破坏。",
+      "default_normal_ct_concise": "所见胃肠、肺底及骨质未见明显异常。",
+      "default_normal_mri_standard": "扫描野内所见胃肠、双肺底及椎体骨髓未见明显异常。",
+      "default_normal_mri_concise": "所见胃肠、肺底及骨质未见异常。"
+    }
+  ],
+  "normal_impression_default": "上腹部检查未见明显异常。"
+}

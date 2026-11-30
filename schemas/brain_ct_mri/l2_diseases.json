@@ -1,0 +1,2023 @@
+{
+  "schema_version": "2.0.0",
+  "modality": "CT_MRI",
+  "anatomy": "Brain",
+  "description": "头颅 CT / MRI Top 15 急诊与常规高频病种知识库（75 条鉴别阴性 + 跨病种防冲突/去重规则 + 纯阳性印象）。",
+  "categories": [
+    "全部",
+    "急诊卒中与出血",
+    "小血管病与血管病变",
+    "颅内肿瘤与占位",
+    "感染、外伤与囊肿"
+  ],
+  "incidental_library": [
+    {
+      "id": "sinusitis_inc",
+      "label": "副鼻窦炎",
+      "target_module": "skull_sinuses",
+      "finding": "双侧上颌窦/筛窦黏膜轻度增厚，提示副鼻窦炎。",
+      "impression": "副鼻窦炎。"
+    },
+    {
+      "id": "cavum_septum",
+      "label": "透明隔间腔（变异）",
+      "target_module": "ventricles",
+      "finding": "透明隔间腔形成，属正常解剖变异。",
+      "impression": "透明隔间腔形成（正常变异）。"
+    },
+    {
+      "id": "pineal_calc",
+      "label": "松果体生理钙化",
+      "target_module": "sella_pineal",
+      "finding": "松果体及双侧脉络丛见生理性钙化影。",
+      "impression": "松果体区生理性钙化。"
+    },
+    {
+      "id": "enlarged_pvs",
+      "label": "血管周围间隙略宽",
+      "target_module": "brain_parenchyma",
+      "finding": "双侧基底节下份见少许细小扩大血管周围间隙（PVS）。",
+      "impression": "双侧基底节区血管周围间隙略增宽。"
+    }
+  ],
+  "preset_combos": [
+    {
+      "label": "急诊脑梗死（溶栓评估）",
+      "protocol": "mri_dwi_plain",
+      "context": {
+        "side": "左侧"
+      },
+      "disease_ids": [
+        "acute_ischemic_stroke"
+      ]
+    },
+    {
+      "label": "脑出血 + 脑小血管病",
+      "protocol": "ct_plain_er",
+      "context": {
+        "side": "右侧"
+      },
+      "disease_ids": [
+        "intracerebral_hemorrhage",
+        "lacunar_csvd"
+      ]
+    },
+    {
+      "label": "颅骨骨折 + 硬膜下血肿",
+      "protocol": "ct_plain_er",
+      "context": {
+        "side": "右侧"
+      },
+      "disease_ids": [
+        "skull_fx_contusion",
+        "epidural_subdural_hematoma"
+      ]
+    }
+  ],
+  "conflict_rules": {
+    "pn_ais_hemorrhage": [
+      "intracerebral_hemorrhage",
+      "subarachnoid_hemorrhage",
+      "epidural_subdural_hematoma"
+    ],
+    "pn_ais_tumor_diff": [
+      "meningioma",
+      "glioma",
+      "brain_metastases"
+    ],
+    "pn_ais_cvst": [
+      "cvst"
+    ],
+    "pn_ich_sah": [
+      "subarachnoid_hemorrhage"
+    ],
+    "pn_ich_skull": [
+      "skull_fx_contusion",
+      "epidural_subdural_hematoma"
+    ],
+    "pn_ich_secondary": [
+      "glioma",
+      "brain_metastases",
+      "aneurysm_avm"
+    ],
+    "pn_sah_hydro": [
+      "atrophy_hydrocephalus"
+    ],
+    "pn_sah_ich": [
+      "intracerebral_hemorrhage",
+      "acute_ischemic_stroke"
+    ],
+    "pn_sah_trauma": [
+      "skull_fx_contusion",
+      "epidural_subdural_hematoma"
+    ],
+    "pn_sah_aneurysm": [
+      "aneurysm_avm"
+    ],
+    "pn_sdh_contusion": [
+      "skull_fx_contusion",
+      "intracerebral_hemorrhage"
+    ],
+    "pn_sdh_sah": [
+      "subarachnoid_hemorrhage"
+    ],
+    "pn_sdh_skull": [
+      "skull_fx_contusion"
+    ],
+    "pn_cvst_venous_infarct": [
+      "acute_ischemic_stroke",
+      "intracerebral_hemorrhage"
+    ],
+    "pn_cvst_sah": [
+      "subarachnoid_hemorrhage"
+    ],
+    "pn_csvd_acute": [
+      "acute_ischemic_stroke"
+    ],
+    "pn_csvd_bleed": [
+      "intracerebral_hemorrhage",
+      "meningioma",
+      "glioma",
+      "brain_metastases"
+    ],
+    "pn_csvd_hydro": [
+      "atrophy_hydrocephalus"
+    ],
+    "pn_hyd_sdh": [
+      "epidural_subdural_hematoma"
+    ],
+    "pn_hyd_acute_stroke": [
+      "acute_ischemic_stroke",
+      "intracerebral_hemorrhage"
+    ],
+    "pn_an_sah": [
+      "subarachnoid_hemorrhage",
+      "intracerebral_hemorrhage"
+    ],
+    "pn_gli_abscess_diff": [
+      "brain_abscess"
+    ],
+    "pn_gli_met_diff": [
+      "brain_metastases"
+    ],
+    "pn_bmet_abscess": [
+      "brain_abscess"
+    ],
+    "pn_tbi_edh_sdh": [
+      "epidural_subdural_hematoma"
+    ],
+    "pn_tbi_sah": [
+      "subarachnoid_hemorrhage"
+    ],
+    "pn_ac_hydro": [
+      "atrophy_hydrocephalus"
+    ],
+    "pn_ac_bleed": [
+      "epidural_subdural_hematoma",
+      "intracerebral_hemorrhage"
+    ]
+  },
+  "dedupe_topics": {
+    "pn_ais_herniation": "midline_herniation",
+    "pn_ich_herniation": "midline_herniation",
+    "pn_sah_herniation": "midline_herniation",
+    "pn_sdh_herniation": "midline_herniation",
+    "pn_cvst_herniation": "midline_herniation",
+    "pn_gli_herniation": "midline_herniation",
+    "pn_bmet_herniation": "midline_herniation",
+    "pn_ba_herniation": "midline_herniation",
+    "pn_tbi_herniation": "midline_herniation",
+    "pn_ich_sah": "no_sah",
+    "pn_sdh_sah": "no_sah",
+    "pn_cvst_sah": "no_sah",
+    "pn_an_sah": "no_sah",
+    "pn_tbi_sah": "no_sah",
+    "pn_pit_hydro": "no_hydrocephalus",
+    "pn_ac_hydro": "no_hydrocephalus",
+    "pn_csvd_hydro": "no_hydrocephalus"
+  },
+  "diseases": [
+    {
+      "id": "acute_ischemic_stroke",
+      "name": "急性脑梗死（CT 早期 / MRI DWI）",
+      "short_name": "急性脑梗死",
+      "category": "急诊卒中与出血",
+      "modality_hint": "MRI DWI / CT",
+      "keywords": [
+        "脑梗死",
+        "急性梗死",
+        "脑梗",
+        "dwi",
+        "弥散受限",
+        "大脑中动脉",
+        "基底节梗死",
+        "卒中"
+      ],
+      "demo_input": "左侧基底节区及放射冠见片状 DWI 明显高信号、ADC 低信号，最大径约 28mm，考虑急性期脑梗死",
+      "demo_slots": {
+        "location": "左侧基底节区及放射冠",
+        "size_mm": "28mm",
+        "imaging_signs": "片状 DWI 明显高信号、ADC 低信号，FLAIR 呈轻度高信号",
+        "prelim_dx": "急性期脑梗死"
+      },
+      "primary_module": "brain_parenchyma",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "责任血管区/解剖部位",
+          "placeholder": "如：左侧基底节区及放射冠 / 右侧大脑中动脉供血区",
+          "required": true,
+          "default_empty": "{side}[__脑区]"
+        },
+        {
+          "key": "size_mm",
+          "label": "梗死灶范围 (mm)",
+          "placeholder": "如：28mm",
+          "required": true,
+          "default_empty": "[__]mm"
+        },
+        {
+          "key": "imaging_signs",
+          "label": "CT/MRI 信号特征",
+          "placeholder": "如：DWI 明显高信号、ADC 低信号 / CT 灰白质分界模糊",
+          "required": true,
+          "default_empty": "DWI 弥散受限高信号、ADC 低信号"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：急性期脑梗死",
+          "required": true,
+          "default_empty": "急性期脑梗死"
+        }
+      ],
+      "findings_template": "{location}见{imaging_signs}，最大范围约{size_mm}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_ais_hemorrhage",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "静脉溶栓绝对红线：排除急性颅内出血及梗死后出血转化",
+          "label": "梗死区内及颅内其余部位未见明确出血征象",
+          "negative_text_standard": "梗死灶内部及颅内其余脑实质、蛛网膜下腔未见明确急性出血及出血转化征象（无溶栓影像禁忌）。",
+          "negative_text_concise": "颅内未见明确出血及出血转化。",
+          "positive_override_template": "梗死区内见斑片状高密度/T1高信号或SWI低信号，提示合并梗死后出血转化。",
+          "positive_impression_addition": "合并梗死后出血转化"
+        },
+        {
+          "id": "pn_ais_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "恶性大面积脑水肿预警：排除占位效应、中线移位及脑疝",
+          "label": "中线结构居中，无明显脑组织受压移位及脑疝征象",
+          "negative_text_standard": "患侧脑室及基底脑池未见明显受压闭塞，中线结构居中，未见大脑镰下疝或小脑幕切迹疝征象。",
+          "negative_text_concise": "中线居中，无脑疝征象。",
+          "positive_override_template": "伴明显占位效应，患侧侧脑室受压、中线向对侧移位约 [__]mm，警惕脑疝形成！",
+          "positive_impression_addition": "伴明显占位效应及中线移位（警惕脑疝！）"
+        },
+        {
+          "id": "pn_ais_vessel",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "排查大血管急性闭塞征象（MCA 高密度征/血管流空消失）",
+          "label": "大脑中动脉及基底动脉未见明确血栓高密度征/流空消失",
+          "negative_text_standard": "颅底主要大动脉走行区未见明确高密度动脉征及明显血管流空消失。",
+          "negative_text_concise": "大动脉走行区未见明显急性血栓征象。",
+          "positive_override_template": "同侧大脑中动脉 M1 段见高密度征/流空消失，高度提示大血管急性闭塞，建议急行 CTA/MRA 评估取栓！",
+          "positive_impression_addition": "提示同侧大动脉急性闭塞可能，建议急行 CTA/MRA 评估取栓"
+        },
+        {
+          "id": "pn_ais_tumor_diff",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "鉴别低级别胶质瘤或脑炎（非血管供血区分布）",
+          "label": "病变符合血管供血区分布，无明显肿瘤占位及环形强化",
+          "negative_text_standard": "病灶形态分布符合动脉供血区，未见明显肿块样占位效应及脑膜异常增厚。",
+          "negative_text_concise": "符合血管分布，不支持占位肿瘤。",
+          "positive_override_template": "病变跨血管供血区伴显著占位水肿，需鉴别脑胶质瘤或病毒性脑炎。",
+          "positive_impression_addition": "病变跨血管区，注意鉴别占位或脑炎"
+        },
+        {
+          "id": "pn_ais_cvst",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "鉴别脑静脉窦血栓致静脉性梗死",
+          "label": "颅内主要静脉窦未见明确血栓充盈缺损或高信号",
+          "negative_text_standard": "上矢状窦、横窦及乙状窦流空信号尚存，未见明确静脉窦血栓征象。",
+          "negative_text_concise": "主要静脉窦未见血栓征象。",
+          "positive_override_template": "相应静脉窦内见血栓高信号/高密度，考虑静脉性脑梗死。",
+          "positive_impression_addition": "警惕脑静脉窦血栓致静脉性梗死"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "中国急性缺血性脑卒中诊治指南 / ASPECTS 评分规范",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}{prelim_dx}。",
+        "recommendation": "请神经内科/卒中中心结合发病时间窗及 NIHSS 评分评估静脉溶栓或血管内治疗指征，必要时完善头颈部 CTA/MRA。"
+      }
+    },
+    {
+      "id": "intracerebral_hemorrhage",
+      "name": "急性脑实质出血（基底节 / 脑叶 / 脑干）",
+      "short_name": "急性脑出血",
+      "category": "急诊卒中与出血",
+      "modality_hint": "CT 急诊",
+      "keywords": [
+        "脑出血",
+        "脑实质出血",
+        "基底节出血",
+        "丘脑出血",
+        "脑干出血",
+        "高密度血肿",
+        "ich"
+      ],
+      "demo_input": "右侧基底节区见类圆形高密度血肿影，大小约 32×24×20mm（血肿量约 8mL），周围见少许低密度水肿带，考虑右侧基底节区急性脑出血",
+      "demo_slots": {
+        "location": "右侧基底节区",
+        "size_mm": "32×24×20mm（约8mL）",
+        "edema_signs": "类圆形均匀高密度血肿，周围见窄带状低密度水肿",
+        "prelim_dx": "急性脑出血（高血压性可能）"
+      },
+      "primary_module": "brain_parenchyma",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "出血部位",
+          "placeholder": "如：右侧基底节区 / 左侧丘脑 / 脑桥",
+          "required": true,
+          "default_empty": "{side}[__区]"
+        },
+        {
+          "key": "size_mm",
+          "label": "血肿三径及估算体积 (ABC/2)",
+          "placeholder": "如：32×24×20mm（约8mL）",
+          "required": true,
+          "default_empty": "[__]×[__]×[__]mm（约[__]mL）"
+        },
+        {
+          "key": "edema_signs",
+          "label": "血肿密度与周围水肿",
+          "placeholder": "如：均匀高密度血肿，周围轻度水肿带",
+          "required": true,
+          "default_empty": "高密度血肿影，周围伴低密度水肿带"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：右侧基底节区急性脑出血",
+          "required": true,
+          "default_empty": "急性脑实质出血"
+        }
+      ],
+      "findings_template": "{location}见{edema_signs}，大小约{size_mm}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_ich_ivh",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "ventricles",
+          "clinical_intent": "危急并发症必排：破入脑室系统及急性梗阻性脑积水",
+          "label": "血肿未破入脑室，无急性梗阻性脑积水",
+          "negative_text_standard": "双侧侧脑室、第三及第四脑室内未见高密度积血影（血肿未破入脑室），脑室系统未见急性梗阻性扩张积水。",
+          "negative_text_concise": "未破入脑室，无急性脑积水。",
+          "positive_override_template": "血肿破入同侧/双侧侧脑室及第三、四脑室形成铸型，伴急性梗阻性脑积水！",
+          "positive_impression_addition": "血肿破入脑室系统并伴急性梗阻性脑积水（危急值！）"
+        },
+        {
+          "id": "pn_ich_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "外科手术指征红线：中线移位距离及脑疝征象",
+          "label": "中线结构居中或轻度受推，未见脑疝征象",
+          "negative_text_standard": "基底池及环池清晰开放，中线结构基本居中，未见小脑幕切迹疝或枕骨大孔疝征象。",
+          "negative_text_concise": "基底池清晰，中线无明显移位及脑疝。",
+          "positive_override_template": "中线明显向对侧移位约 [__]mm，环池受压变窄闭塞，提示脑疝形成（危急值！）。",
+          "positive_impression_addition": "伴明显中线移位及脑疝征象（危急值！）"
+        },
+        {
+          "id": "pn_ich_sah",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排除合并蛛网膜下腔出血（脑叶出血警惕淀粉样血管病/动脉瘤）",
+          "label": "蛛网膜下腔及脑池未见高密度出血",
+          "negative_text_standard": "各脑池、脑沟及外侧裂池未见明显高密度蛛网膜下腔出血影。",
+          "negative_text_concise": "未见合并蛛网膜下腔出血。",
+          "positive_override_template": "伴外侧裂池/脑沟高密度蛛网膜下腔出血（需警惕动脉瘤或 AVM 破裂）。",
+          "positive_impression_addition": "合并蛛网膜下腔出血，警惕动脉瘤/AVM"
+        },
+        {
+          "id": "pn_ich_secondary",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "鉴别肿瘤卒中/血管畸形出血（多发液液平、不成比例大片水肿、异常钙化）",
+          "label": "血肿密度尚均匀，无显著不成比例大片水肿及异常钙化血管团",
+          "negative_text_standard": "血肿密度尚均匀，周围水肿与血肿比例相符，未见异常钙化灶及明显瘤灶影（平扫初评）。",
+          "negative_text_concise": "未见明显异常钙化及不成比例大片水肿。",
+          "positive_override_template": "血肿形态不规则伴不成比例广泛水肿或异常钙化，需警惕肿瘤卒中或 AVM 出血，建议 CTA/增强 MRI。",
+          "positive_impression_addition": "警惕肿瘤卒中或血管畸形继发出血"
+        },
+        {
+          "id": "pn_ich_skull",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "外伤排查：排除颅骨骨折及硬膜外/下血肿",
+          "label": "颅骨连续无骨折，未见硬膜外/下血肿",
+          "negative_text_standard": "颅骨未见明确骨折线，双侧颅板下未见硬膜外或硬膜下血肿。",
+          "negative_text_concise": "无颅骨骨折及硬膜外/下血肿。",
+          "positive_override_template": "伴颅骨骨折及/或硬膜下血肿（考虑外伤性出血）。",
+          "positive_impression_addition": "伴颅骨骨折/硬膜下血肿（外伤性）"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "中国脑出血诊治指南 / 血肿 ABC/2 体积估算及危急值标准",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}{prelim_dx}（血肿量约{size_mm}）。",
+        "recommendation": "【急诊提示】请神经内/外科立即评估血压控制、脱水降颅压及手术指征；若为非典型部位或青壮年出血，建议病情稳定后行 CTA/MRI 排除血管畸形或肿瘤卒中。"
+      }
+    },
+    {
+      "id": "subarachnoid_hemorrhage",
+      "name": "蛛网膜下腔出血（SAH）",
+      "short_name": "蛛网膜下腔出血",
+      "category": "急诊卒中与出血",
+      "modality_hint": "CT / CTA 急诊",
+      "keywords": [
+        "蛛网膜下腔出血",
+        "蛛血",
+        "sah",
+        "脑池高密度",
+        "外侧裂高密度",
+        "基底池出血"
+      ],
+      "demo_input": "鞍上池、双侧外侧裂池及纵裂池见广泛铸型高密度出血影，考虑自发性蛛网膜下腔出血（改良 Fisher 3 级）",
+      "demo_slots": {
+        "distribution": "鞍上池、双侧外侧裂池及纵裂池",
+        "fisher_signs": "广泛铸型高密度影充填（厚 > 1mm）",
+        "prelim_dx": "蛛网膜下腔出血（SAH）"
+      },
+      "primary_module": "extra_axial_spaces",
+      "positive_slots": [
+        {
+          "key": "distribution",
+          "label": "出血分布脑池/脑沟",
+          "placeholder": "如：鞍上池、双侧外侧裂池、脚间池及环池",
+          "required": true,
+          "default_empty": "[__脑池/脑沟]"
+        },
+        {
+          "key": "fisher_signs",
+          "label": "高密度特征与厚度",
+          "placeholder": "如：铸型高密度影充填（厚 > 1mm）",
+          "required": true,
+          "default_empty": "线状/铸型高密度出血影"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：自发性蛛网膜下腔出血（SAH）",
+          "required": true,
+          "default_empty": "蛛网膜下腔出血（SAH）"
+        }
+      ],
+      "findings_template": "{distribution}见{fisher_signs}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_sah_hydro",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "ventricles",
+          "clinical_intent": "急诊致死并发症：排除急性梗阻性脑积水（颞角扩张！）",
+          "label": "脑室系统未见急性扩张积水（双侧侧脑室颞角无扩大）",
+          "negative_text_standard": "双侧侧脑室（含颞角）、第三及第四脑室大小正常，未见急性梗阻性脑积水及脑室内大量积血。",
+          "negative_text_concise": "未见急性脑积水及明显脑室积血。",
+          "positive_override_template": "双侧侧脑室颞角显著扩张伴脑室积血，提示并发急性脑积水，请急诊评估脑室外引流！",
+          "positive_impression_addition": "并发急性梗阻性脑积水/脑室积血（危急值！）"
+        },
+        {
+          "id": "pn_sah_ich",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "排除合并脑实质内血肿（定位破裂动脉瘤关键）",
+          "label": "脑实质内未见明确合并血肿及大片急性梗死",
+          "negative_text_standard": "双侧脑实质内未见明确局灶性血肿影及大片急性低密度梗死灶。",
+          "negative_text_concise": "脑实质未见合并血肿。",
+          "positive_override_template": "邻近 [__] 脑叶见合并脑实质血肿（高度提示邻近动脉瘤破裂）。",
+          "positive_impression_addition": "合并脑实质血肿"
+        },
+        {
+          "id": "pn_sah_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "评估中线移位及弥漫性脑肿胀",
+          "label": "中线结构居中，无明显弥漫性脑肿胀",
+          "negative_text_standard": "中线结构居中，未见显著弥漫性脑肿胀及脑疝征象。",
+          "negative_text_concise": "中线居中，无脑疝征象。",
+          "positive_override_template": "伴弥漫性脑肿胀、脑沟消失及中线移位。",
+          "positive_impression_addition": "伴弥漫性脑肿胀/中线移位"
+        },
+        {
+          "id": "pn_sah_trauma",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "鉴别外伤性 SAH vs 动脉瘤破裂自发性 SAH",
+          "label": "颅骨连续无骨折，头皮无明显血肿",
+          "negative_text_standard": "颅骨未见骨折线，头皮软组织未见明显挫裂肿胀及硬膜外/下血肿（不支持外伤性 SAH）。",
+          "negative_text_concise": "无颅骨骨折及头皮血肿（倾向自发性）。",
+          "positive_override_template": "伴颅骨骨折、头皮血肿或脑挫裂伤，提示外伤性蛛网膜下腔出血。",
+          "positive_impression_addition": "伴外伤征象，考虑外伤性 SAH"
+        },
+        {
+          "id": "pn_sah_aneurysm",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "平扫提示排查破裂动脉瘤",
+          "label": "平扫未见明确巨大动脉瘤钙化囊影（强烈建议急诊 CTA/DSA）",
+          "negative_text_standard": "颅底 Willis 环区平扫未见明确巨大钙化动脉瘤囊影（注：平扫不能排除动脉瘤，须急行 CTA/DSA 排查）。",
+          "negative_text_concise": "平扫 Willis 环未见巨大钙化动脉瘤（须 CTA 排查）。",
+          "positive_override_template": "Willis 环 [__] 区见类圆形囊状突起，高度提示颅内动脉瘤破裂！",
+          "positive_impression_addition": "提示颅内动脉瘤破裂可能"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "中国动脉瘤性蛛网膜下腔出血诊疗指南 / 改良 Fisher 分级",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{prelim_dx}（累及{distribution}）。",
+        "recommendation": "【危急值提示】请立即通知神经外科/急诊科，建议尽快行头颈部 CTA 或脑血管造影（DSA）明确是否动脉瘤破裂并急诊干预。"
+      }
+    },
+    {
+      "id": "epidural_subdural_hematoma",
+      "name": "硬膜外 / 硬膜下血肿（EDH / SDH）",
+      "short_name": "硬膜外/下血肿",
+      "category": "急诊卒中与出血",
+      "modality_hint": "CT 急诊",
+      "keywords": [
+        "硬膜外血肿",
+        "硬膜下血肿",
+        "edh",
+        "sdh",
+        "梭形高密度",
+        "新月形",
+        "慢性硬膜下"
+      ],
+      "demo_input": "右侧额颞顶部颅板下见新月形混杂低/等密度血肿影，最大厚度约 18mm，跨越颅缝，右侧侧脑室受压、中线轻度左移约 6mm，考虑右侧亚急性/慢性硬膜下血肿",
+      "demo_slots": {
+        "hematoma_type": "硬膜下血肿（新月形，跨越颅缝）",
+        "location": "右侧额颞顶部颅板下",
+        "size_mm": "最大厚约 18mm",
+        "prelim_dx": "右侧亚急性/慢性硬膜下血肿"
+      },
+      "primary_module": "extra_axial_spaces",
+      "positive_slots": [
+        {
+          "key": "hematoma_type",
+          "label": "血肿类型与形态",
+          "placeholder": "硬膜外血肿（双凸梭形）/ 硬膜下血肿（新月形）",
+          "options": [
+            "硬膜外血肿（双凸梭形，不跨颅缝）",
+            "急性硬膜下血肿（新月形高密度，跨越颅缝）",
+            "亚急性/慢性硬膜下血肿（新月形等/低/混杂密度）"
+          ],
+          "required": true,
+          "default_empty": "[__硬膜外/下血肿]"
+        },
+        {
+          "key": "location",
+          "label": "解剖部位",
+          "placeholder": "如：右侧额颞顶部颅板下",
+          "required": true,
+          "default_empty": "{side}[__部]颅板下"
+        },
+        {
+          "key": "size_mm",
+          "label": "最大厚度 (mm)",
+          "placeholder": "如：最大厚约 18mm",
+          "required": true,
+          "default_empty": "最大厚约[__]mm"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：右侧慢性硬膜下血肿",
+          "required": true,
+          "default_empty": "硬膜外/硬膜下血肿"
+        }
+      ],
+      "findings_template": "{location}见{hematoma_type}，{size_mm}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_sdh_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "外科开颅指征核心：中线移位及小脑幕切迹疝",
+          "label": "中线结构居中或移位 < 5mm，环池清晰无脑疝",
+          "negative_text_standard": "中线结构基本居中（移位 < 5mm），同侧环池及鞍上池清晰开放，未见小脑幕切迹疝征象。",
+          "negative_text_concise": "中线无显著移位，基底池开放无脑疝。",
+          "positive_override_template": "中线明显向对侧移位约 [__]mm（>5–10mm），同侧侧脑室及环池受压闭塞，提示脑疝形成（急诊手术指征！）。",
+          "positive_impression_addition": "伴明显中线移位（约 [__]mm）及脑疝征象（危急值！）"
+        },
+        {
+          "id": "pn_sdh_contusion",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "排除合并对冲性脑挫裂伤及脑内血肿",
+          "label": "双侧脑实质内未见明确脑挫裂伤及脑内血肿",
+          "negative_text_standard": "同侧及对侧额颞极脑实质内未见明确片状脑挫裂伤及脑实质血肿。",
+          "negative_text_concise": "脑实质未见合并挫裂伤及出血。",
+          "positive_override_template": "伴同侧/对冲部位额颞叶脑挫裂伤及脑实质血肿。",
+          "positive_impression_addition": "合并脑挫裂伤/脑内血肿"
+        },
+        {
+          "id": "pn_sdh_sah",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排除合并外伤性蛛网膜下腔出血",
+          "label": "脑沟及基底脑池未见合并蛛网膜下腔出血",
+          "negative_text_standard": "各脑沟及基底脑池未见明确高密度蛛网膜下腔出血影。",
+          "negative_text_concise": "未见合并蛛网膜下腔出血。",
+          "positive_override_template": "合并外伤性蛛网膜下腔出血。",
+          "positive_impression_addition": "合并蛛网膜下腔出血"
+        },
+        {
+          "id": "pn_sdh_skull",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "EDH 极常合并颅骨骨折（尤其颞骨跨脑膜中动脉沟）",
+          "label": "相邻颅骨未见明确凹陷性骨折及颅内积气",
+          "negative_text_standard": "颅骨未见明确凹陷性骨折、跨静脉窦骨折及颅内游离积气（气颅）。",
+          "negative_text_concise": "未见明显凹陷性颅骨骨折及气颅。",
+          "positive_override_template": "相邻 [__] 骨见线性/凹陷性骨折，或见颅内少量积气。",
+          "positive_impression_addition": "伴相邻颅骨骨折/气颅"
+        },
+        {
+          "id": "pn_sdh_bilateral",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "慢性 SDH 常见双侧对称性（易因中线居中而漏诊对侧）",
+          "label": "对侧颅板下未见对称性硬膜下血肿",
+          "negative_text_standard": "对侧颅板下脑外间隙清晰，未见合并对侧硬膜下血肿。",
+          "negative_text_concise": "对侧未见血肿。",
+          "positive_override_template": "对侧颅板下亦见等/低密度硬膜下血肿（双侧硬膜下血肿）。",
+          "positive_impression_addition": "双侧硬膜下血肿"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "中国颅脑创伤（TBI）外科手术指征及 CT 评估规范",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{prelim_dx}（{size_mm}）。",
+        "recommendation": "请神经外科结合意识状态（GCS 评分）及占位效应评估钻孔引流、开颅清除血肿或动态 CT 复查方案。"
+      }
+    },
+    {
+      "id": "cvst",
+      "name": "脑静脉窦血栓形成（CVST）",
+      "short_name": "脑静脉窦血栓",
+      "category": "急诊卒中与出血",
+      "modality_hint": "MRI MRV / CTV",
+      "keywords": [
+        "静脉窦血栓",
+        "cvst",
+        "上矢状窦",
+        "横窦",
+        "乙状窦",
+        "空三角征",
+        "条索征"
+      ],
+      "demo_input": "上矢状窦后段及右侧横窦、乙状窦内流空信号消失，T1WI/FLAIR 呈高信号，MRV 示相应静脉窦显影缺失，考虑脑静脉窦血栓形成",
+      "demo_slots": {
+        "location": "上矢状窦后段及右侧横窦、乙状窦",
+        "thrombus_signs": "静脉窦流空信号消失，腔内见血栓高信号/高密度充盈缺损（空三角征）",
+        "prelim_dx": "脑静脉窦血栓形成（CVST）"
+      },
+      "primary_module": "intracranial_vessels",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "受累静脉窦/皮层静脉",
+          "placeholder": "如：上矢状窦、右侧横窦及乙状窦",
+          "required": true,
+          "default_empty": "[__静脉窦]"
+        },
+        {
+          "key": "thrombus_signs",
+          "label": "血栓直接征象",
+          "placeholder": "如：流空信号消失、T1WI/FLAIR 高信号 / CTV 空三角征",
+          "required": true,
+          "default_empty": "静脉窦流空消失并见异常血栓充盈缺损"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：脑静脉窦血栓形成（CVST）",
+          "required": true,
+          "default_empty": "脑静脉窦血栓形成（CVST）"
+        }
+      ],
+      "findings_template": "{location}见{thrombus_signs}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_cvst_venous_infarct",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "核心并发症必排：静脉性脑梗死及脑实质出血转化",
+          "label": "双侧脑实质未见明确静脉性水肿、梗死及出血灶",
+          "negative_text_standard": "相应引流区皮层及皮层下白质、双侧丘脑未见明确静脉性脑水肿、梗死及出血灶。",
+          "negative_text_concise": "未见合并静脉性梗死及脑出血。",
+          "positive_override_template": "引流区脑实质见片状水肿梗死伴出血灶（典型静脉性出血性梗死）。",
+          "positive_impression_addition": "合并静脉性脑梗死/脑出血"
+        },
+        {
+          "id": "pn_cvst_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "排除颅高压所致中线移位及脑疝",
+          "label": "脑室无受压，中线结构居中无脑疝",
+          "negative_text_standard": "脑室系统形态正常，中线结构居中，未见显著弥漫性脑肿胀及脑疝征象。",
+          "negative_text_concise": "中线居中，无脑疝征象。",
+          "positive_override_template": "伴弥漫性脑肿胀及中线移位。",
+          "positive_impression_addition": "伴明显颅高压脑肿胀/中线移位"
+        },
+        {
+          "id": "pn_cvst_hypoplasia",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "经典陷阱鉴别：先天性横窦发育细小或蛛网膜颗粒压迹",
+          "label": "窦腔饱满伴异常血栓信号，不支持单纯先天发育细小或蛛网膜颗粒",
+          "negative_text_standard": "受累静脉窦窦腔饱满扩张伴腔内异常血栓信号，非单纯先天性横窦发育纤细或局限性圆形蛛网膜颗粒压迹。",
+          "negative_text_concise": "支持真性血栓，非单纯先天发育纤细。",
+          "positive_override_template": "形态纤细光整、管腔内无血栓高信号，需注意鉴别先天性横窦发育不良或蛛网膜颗粒。",
+          "positive_impression_addition": "注意鉴别先天性横窦发育不良/蛛网膜颗粒"
+        },
+        {
+          "id": "pn_cvst_infection",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "排查感染诱因：中耳乳突炎及副鼻窦炎",
+          "label": "双侧中耳乳突及副鼻窦含气良好，无明确感染灶",
+          "negative_text_standard": "双侧中耳乳突气房及各副鼻窦含气良好，未见明显化脓性乳突炎或鼻窦炎诱因。",
+          "negative_text_concise": "乳突及副鼻窦未见明显感染灶。",
+          "positive_override_template": "伴同侧乳突炎/中耳炎或鼻窦炎，提示感染源性静脉窦血栓可能。",
+          "positive_impression_addition": "伴同侧乳突炎/鼻窦炎（感染诱因待排）"
+        },
+        {
+          "id": "pn_cvst_sah",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排除皮层静脉血栓所致大脑凸面少量 SAH",
+          "label": "大脑凸面脑沟未见蛛网膜下腔出血",
+          "negative_text_standard": "大脑凸面蛛网膜下腔未见异常高信号/高密度出血影。",
+          "negative_text_concise": "未见凸面蛛网膜下腔出血。",
+          "positive_override_template": "伴大脑凸面局灶性蛛网膜下腔出血。",
+          "positive_impression_addition": "伴凸面局灶 SAH"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "ESO / 中国颅内静脉血栓形成诊断和治疗指南",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}{prelim_dx}。",
+        "recommendation": "请神经内科尽快评估抗凝治疗，必要时行 MRV/CTV 复查评估静脉窦再通并排查易栓症及感染诱因。"
+      }
+    },
+    {
+      "id": "lacunar_csvd",
+      "name": "腔隙性脑梗死与脑白质高信号（Fazekas 分级）",
+      "short_name": "腔梗 / 脑小血管病",
+      "category": "小血管病与血管病变",
+      "modality_hint": "MRI / CT",
+      "keywords": [
+        "腔隙性",
+        "腔梗",
+        "脑白质高信号",
+        "fazekas",
+        "缺血灶",
+        "脑小血管病",
+        "脱髓鞘",
+        "半卵圆中心"
+      ],
+      "demo_input": "双侧基底节区、半卵圆中心及侧脑室旁见多发点片状 FLAIR 高信号及少许陈旧腔隙灶，脑白质高信号符合 Fazekas 2 级，考虑脑小血管病改变",
+      "demo_slots": {
+        "location": "双侧基底节区、放射冠、半卵圆中心及侧脑室旁",
+        "fazekas_grade": "Fazekas 2 级（白质高信号开始融合）",
+        "prelim_dx": "多发腔隙灶及脑白质高信号（脑小血管病改变）"
+      },
+      "primary_module": "brain_parenchyma",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "分布部位",
+          "placeholder": "如：双侧基底节区、放射冠及侧脑室旁",
+          "required": true,
+          "default_empty": "双侧基底节区及脑室旁白质"
+        },
+        {
+          "key": "fazekas_grade",
+          "label": "脑白质高信号 Fazekas 分级",
+          "placeholder": "Fazekas 1级 / 2级 / 3级",
+          "options": [
+            "Fazekas 1 级（点状病灶）",
+            "Fazekas 2 级（病灶开始融合）",
+            "Fazekas 3 级（大片融合改变）"
+          ],
+          "required": true,
+          "default_empty": "Fazekas [__] 级"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：多发陈旧腔隙性脑梗死及脑白质高信号（CSVD）",
+          "required": true,
+          "default_empty": "脑小血管病改变（多发腔梗及脑白质高信号）"
+        }
+      ],
+      "findings_template": "{location}见多发点片状 T2WI/FLAIR 高信号（符合{fazekas_grade}），伴少许软化腔隙灶。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_csvd_acute",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "临床最重要核查：排除新发急性腔隙性梗死（DWI 高信号）",
+          "label": "DWI 序列未见明确新发急性弥散受限梗死灶",
+          "negative_text_standard": "DWI 序列上双侧脑实质均未见明确弥散受限高信号（排除新发急性期梗死）。",
+          "negative_text_concise": "DWI 未见新发急性期梗死灶。",
+          "positive_override_template": "其中 [__] 区一处腔隙灶 DWI 呈高信号、ADC 低信号，提示合并新发急性腔隙性脑梗死。",
+          "positive_impression_addition": "其中 [__] 区合并新发急性腔隙性脑梗死"
+        },
+        {
+          "id": "pn_csvd_bleed",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "排除合并脑实质出血及明显占位效应",
+          "label": "未见急性脑出血及占位病变",
+          "negative_text_standard": "双侧脑实质未见急性出血及明显占位性病变。",
+          "negative_text_concise": "未见出血及占位。",
+          "positive_override_template": "伴脑内局灶性出血/微出血灶。",
+          "positive_impression_addition": "伴脑出血/微出血"
+        },
+        {
+          "id": "pn_csvd_ms_diff",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "年轻患者必排：多发性硬化（MS，胼胝体垂直 Dawson 手指征）",
+          "label": "胼胝体及幕下脑干小脑未见典型垂直分布脱髓鞘斑块",
+          "negative_text_standard": "胼胝体体部及小脑中脚未见典型垂直于侧脑室分布之脱髓鞘斑块（不支持多发性硬化）。",
+          "negative_text_concise": "未见典型多发性硬化分布特征。",
+          "positive_override_template": "胼胝体及脑干见垂直分布脱髓鞘斑块，需重点鉴别多发性硬化（MS）等炎性脱髓鞘病变。",
+          "positive_impression_addition": "注意鉴别多发性硬化（MS）等脱髓鞘疾病"
+        },
+        {
+          "id": "pn_csvd_hydro",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "ventricles",
+          "clinical_intent": "排除合并显著脑积水",
+          "label": "脑室无明显梗阻性扩张，中线居中",
+          "negative_text_standard": "脑室系统无明显梗阻性脑积水表现，中线结构居中。",
+          "negative_text_concise": "无明显脑积水，中线居中。",
+          "positive_override_template": "伴脑室不成比例扩大（警惕合并脑积水）。",
+          "positive_impression_addition": "伴脑室扩大/脑积水"
+        },
+        {
+          "id": "pn_csvd_vessel",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "评估颅底大动脉流空信号",
+          "label": "颅底主要大动脉流空信号存在",
+          "negative_text_standard": "颅底大血管流空信号大致正常。",
+          "negative_text_concise": "颅底大血管流空存在。",
+          "positive_override_template": "颅底大动脉流空明显变细或消失，建议行 MRA/CTA 评估动脉狭窄。",
+          "positive_impression_addition": "提示颅底大血管狭窄可能"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "STRIVE-2 脑小血管病神经影像学报告标准 / Fazekas 分级",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{prelim_dx}（{fazekas_grade}）。",
+        "recommendation": "建议神经内科结合血压、血糖、血脂控制脑血管危险因素并定期随访。"
+      }
+    },
+    {
+      "id": "atrophy_hydrocephalus",
+      "name": "脑萎缩 / 脑积水（含 NPH 正常压力脑积水鉴别）",
+      "short_name": "脑萎缩 / 脑积水",
+      "category": "小血管病与血管病变",
+      "modality_hint": "MRI / CT",
+      "keywords": [
+        "脑萎缩",
+        "脑积水",
+        "nph",
+        "正常压力脑积水",
+        "evans",
+        "海马萎缩",
+        "脑室扩大"
+      ],
+      "demo_input": "双侧侧脑室及第三脑室明显对称性扩张（Evans 指数约 0.34），外侧裂增宽而高凸面脑沟变窄（DESH 征），考虑正常压力脑积水（iNPH）可能",
+      "demo_slots": {
+        "pattern": "侧脑室及第三脑室明显扩张（Evans 指数约 0.34），伴高凸面脑沟变窄（DESH 征）",
+        "evans_index": "Evans 指数约 0.34（>0.30）",
+        "prelim_dx": "正常压力脑积水（iNPH）可能"
+      },
+      "primary_module": "ventricles",
+      "positive_slots": [
+        {
+          "key": "pattern",
+          "label": "脑室与脑沟形态特征",
+          "placeholder": "如：双侧脑沟增宽、脑回变窄伴脑室代偿扩大（老年脑萎缩）/ Evans >0.30 伴 DESH 征（NPH）",
+          "options": [
+            "双侧脑沟脑裂弥漫增宽、脑回变窄，脑室呈代偿性扩大（脑萎缩）",
+            "侧脑室不成比例扩张（Evans > 0.30），外侧裂宽而高凸面脑沟紧窄（DESH 征，iNPH 倾向）",
+            "幕上脑室显著扩张伴室旁间质水肿（梗阻性脑积水）"
+          ],
+          "required": true,
+          "default_empty": "脑室系统扩张/脑沟增宽改变"
+        },
+        {
+          "key": "evans_index",
+          "label": "量化指标（Evans 指数 / MTA 评分）",
+          "placeholder": "如：Evans 指数约 0.34",
+          "required": false,
+          "default_empty": ""
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：正常压力脑积水（iNPH）可能 / 老年性脑萎缩",
+          "required": true,
+          "default_empty": "脑萎缩 / 脑积水"
+        }
+      ],
+      "findings_template": "{pattern}{evans_index_clause}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_hyd_obstruction",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "ventricles",
+          "clinical_intent": "核心鉴别：中脑导水管狭窄或第四脑室/松果体区肿瘤致梗阻性脑积水",
+          "label": "中脑导水管、第四脑室及松果体区未见明确占位梗阻",
+          "negative_text_standard": "中脑导水管及第四脑室通畅，松果体区、鞍区及后颅窝未见明确占位性病变致脑脊液循环梗阻。",
+          "negative_text_concise": "脑脊液通路未见明确占位性梗阻。",
+          "positive_override_template": "中脑导水管/第四脑室见占位压迫狭窄，伴显著室旁间质水肿，考虑梗阻性脑积水！",
+          "positive_impression_addition": "提示梗阻性脑积水（见通路占位/狭窄）"
+        },
+        {
+          "id": "pn_hyd_edema",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "评估脑室旁经室管膜脑脊液外渗水肿（提示颅高压/失代偿）",
+          "label": "双侧脑室前后角旁未见明显对称性间质水肿带",
+          "negative_text_standard": "双侧侧脑室前后角旁未见显著大片状经室管膜渗出性间质水肿。",
+          "negative_text_concise": "室旁未见显著急性间质水肿。",
+          "positive_override_template": "双侧侧脑室旁见明显帽状高信号经室管膜渗出性水肿，提示急性颅高压失代偿。",
+          "positive_impression_addition": "伴室旁经室管膜间质水肿（急性颅高压提示）"
+        },
+        {
+          "id": "pn_hyd_sdh",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "老年步态/认知异常必排：慢性硬膜下血肿",
+          "label": "双侧颅板下未见慢性硬膜下血肿及积液",
+          "negative_text_standard": "双侧颅板下未见明确硬膜下血肿，中线居中。",
+          "negative_text_concise": "未见慢性硬膜下血肿。",
+          "positive_override_template": "伴单侧/双侧慢性硬膜下血肿。",
+          "positive_impression_addition": "合并慢性硬膜下血肿"
+        },
+        {
+          "id": "pn_hyd_acute_stroke",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "排除急性脑梗死及颅内出血",
+          "label": "脑实质未见急性梗死及出血",
+          "negative_text_standard": "脑实质内未见急性梗死（DWI 阴性）及出血灶。",
+          "negative_text_concise": "未见急性梗死及出血。",
+          "positive_override_template": "合并急性期脑梗死。",
+          "positive_impression_addition": "合并急性脑梗死"
+        },
+        {
+          "id": "pn_hyd_hippocampus",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "认知障碍评估：内侧颞叶/海马萎缩（MTA 评分，排查阿尔茨海默病）",
+          "label": "双侧海马及内侧颞叶未见不成比例显著萎缩",
+          "negative_text_standard": "双侧海马形态体积尚可，颞角未见显著局限性扩大（无典型重度海马萎缩 MTA ≥ 3 级）。",
+          "negative_text_concise": "双侧海马未见显著局灶性萎缩。",
+          "positive_override_template": "双侧海马及内侧颞叶显著萎缩（MTA 3–4 级），需结合临床评估阿尔茨海默病（AD）。",
+          "positive_impression_addition": "伴双侧海马显著萎缩，注意结合认知评估 AD"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "特发性正常压力脑积水（iNPH）指南 / Evans 指数与 DESH 征标准",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{prelim_dx}。",
+        "recommendation": "建议神经内/外科结合步态障碍、认知及排尿症状评估，必要时行脑脊液放液试验（Tap Test）或认知量表检查。"
+      }
+    },
+    {
+      "id": "aneurysm_avm",
+      "name": "颅内动脉瘤 / 血管畸形（AVM / 海绵状血管瘤）",
+      "short_name": "动脉瘤 / 血管畸形",
+      "category": "小血管病与血管病变",
+      "modality_hint": "CTA / MRA / MRI",
+      "keywords": [
+        "动脉瘤",
+        "avm",
+        "动静脉畸形",
+        "海绵状血管瘤",
+        "血管畸形",
+        "willis",
+        "前交通",
+        "后交通",
+        "爆米花"
+      ],
+      "demo_input": "右侧颈内动脉后交通段见一囊状突起，大小约 6×5mm，瘤颈约 3mm，指向后外下方，考虑右侧后交通动脉未破裂动脉瘤",
+      "demo_slots": {
+        "location": "右侧颈内动脉后交通段",
+        "size_mm": "6×5mm（瘤颈约3mm）",
+        "morphology": "囊状突起，边缘尚规整，指向后外下方",
+        "prelim_dx": "右侧颈内动脉后交通段动脉瘤（未破裂）"
+      },
+      "primary_module": "intracranial_vessels",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "载瘤动脉/病变部位",
+          "placeholder": "如：右侧颈内动脉后交通段 / 前交通动脉 / 右颞叶",
+          "required": true,
+          "default_empty": "{side}[__动脉/脑区]"
+        },
+        {
+          "key": "size_mm",
+          "label": "瘤体大小与瘤颈 (mm)",
+          "placeholder": "如：6×5mm（瘤颈约3mm）",
+          "required": true,
+          "default_empty": "[__]×[__]mm"
+        },
+        {
+          "key": "morphology",
+          "label": "形态特征（囊状/子囊/畸形血管团/爆米花样）",
+          "placeholder": "如：囊状突起，边界光整 / 畸形血管团见供血动脉及引流静脉",
+          "required": true,
+          "default_empty": "囊状异常血管突起"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：颅内未破裂囊状动脉瘤 / AVM / 海绵状血管瘤",
+          "required": true,
+          "default_empty": "颅内动脉瘤/血管畸形"
+        }
+      ],
+      "findings_template": "{location}见{morphology}，大小约{size_mm}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_an_sah",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "急诊最高优先级：排除动脉瘤破裂致 SAH 或脑实质出血",
+          "label": "蛛网膜下腔及脑实质未见出血（倾向未破裂状态）",
+          "negative_text_standard": "各脑池、脑沟及脑实质内未见高密度/异常信号出血影（不支持急性破裂出血）。",
+          "negative_text_concise": "未见蛛网膜下腔及脑实质出血。",
+          "positive_override_template": "邻近脑池见蛛网膜下腔出血或脑内血肿，提示动脉瘤/AVM 破裂出血（危急值！）。",
+          "positive_impression_addition": "伴蛛网膜下腔/脑内出血，提示破裂出血（危急值！）"
+        },
+        {
+          "id": "pn_an_bleb",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "评估破裂高危形态学特征（子囊/乳头状突起/不规则分叶）",
+          "label": "瘤壁尚光滑，未见明显子囊（Bleb）及显著不规则分叶",
+          "negative_text_standard": "瘤体轮廓尚规整光滑，未见明确高危子囊（乳头状突起）及明显瘤内附壁血栓。",
+          "negative_text_concise": "瘤壁尚光整，未见明确子囊。",
+          "positive_override_template": "瘤顶见明确小乳头状子囊（Bleb）及不规则分叶，提示破裂风险增高。",
+          "positive_impression_addition": "瘤顶见高危子囊，破裂风险增高"
+        },
+        {
+          "id": "pn_an_multiple",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "20% 动脉瘤为多发：必排 Willis 环其余部位多发动脉瘤",
+          "label": "颅内其余 Willis 环血管未见明确多发动脉瘤",
+          "negative_text_standard": "其余前、后循环主要大动脉分支走行自然，未见明确其他多发动脉瘤。",
+          "negative_text_concise": "其余主要脑动脉未见明确多发动脉瘤。",
+          "positive_override_template": "另于 [__] 动脉见第 2 枚动脉瘤（约 [__]mm），提示颅内多发动脉瘤。",
+          "positive_impression_addition": "颅内多发动脉瘤"
+        },
+        {
+          "id": "pn_an_infundibulum",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "鉴别后交通动脉漏斗扩张（<3mm、圆锥形、分支自顶部发出）",
+          "label": "呈典型囊状瘤体，不支持良性动脉漏斗扩张",
+          "negative_text_standard": "病变呈类圆形囊状突起且径 > 3mm，不支持良性锥形动脉漏斗扩张（Infundibulum）。",
+          "negative_text_concise": "呈典型囊状，不支持动脉漏斗。",
+          "positive_override_template": "呈小于 3mm 锥形扩张且后交通动脉自其顶部发出，考虑动脉漏斗变异。",
+          "positive_impression_addition": "注意鉴别良性动脉漏斗变异"
+        },
+        {
+          "id": "pn_an_mass",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sella_pineal",
+          "clinical_intent": "排除巨大动脉瘤占位压迫视神经或动眼神经",
+          "label": "无明显占位效应及视交叉受压",
+          "negative_text_standard": "未见明显占位效应，中线居中，视交叉未见明显受压抬高。",
+          "negative_text_concise": "无明显占位效应及视交叉受压。",
+          "positive_override_template": "瘤体较大压迫视交叉/海绵窦或脑干。",
+          "positive_impression_addition": "伴明显占位压迫效应"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "中国未破裂颅内动脉瘤临床管理指南 / PHASES 风险评估",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}{prelim_dx}（约{size_mm}）。",
+        "recommendation": "建议神经外科/神经介入科结合部位、大小及危险因素评估定期 CTA/MRA 随访或 DSA 介入栓塞/夹闭治疗。"
+      }
+    },
+    {
+      "id": "meningioma",
+      "name": "脑膜瘤（脑外占位）",
+      "short_name": "脑膜瘤",
+      "category": "颅内肿瘤与占位",
+      "modality_hint": "MRI 增强 / CT",
+      "keywords": [
+        "脑膜瘤",
+        "脑外占位",
+        "脑膜尾征",
+        "广基底",
+        "大脑镰旁",
+        "凸面脑膜瘤",
+        "蝶骨嵴"
+      ],
+      "demo_input": "右侧额部大脑凸面颅板下见宽基底脑外占位，大小约 26×22mm，呈等 T1 等 T2 信号，增强扫描明显均匀强化并见“脑膜尾征”，考虑脑膜瘤",
+      "demo_slots": {
+        "location": "右侧额部大脑凸面颅板下",
+        "size_mm": "26×22mm",
+        "mass_signs": "类圆形宽基底脑外占位，边界清晰，明显均匀强化伴“脑膜尾征”",
+        "prelim_dx": "脑膜瘤可能"
+      },
+      "primary_module": "extra_axial_spaces",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "好发解剖部位",
+          "placeholder": "如：右侧额部凸面 / 大脑镰旁 / 蝶骨嵴 / 桥小脑角区",
+          "required": true,
+          "default_empty": "{side}[__区]"
+        },
+        {
+          "key": "size_mm",
+          "label": "病灶大小 (mm)",
+          "placeholder": "如：26×22mm",
+          "required": true,
+          "default_empty": "[__]×[__]mm"
+        },
+        {
+          "key": "mass_signs",
+          "label": "典型脑外与强化征象",
+          "placeholder": "如：宽基底与硬脑膜相连，可见脑脊液裂隙征，明显均匀强化伴脑膜尾征",
+          "required": true,
+          "default_empty": "宽基底类圆形脑外占位，边界清晰，明显均匀强化伴脑膜尾征"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：脑膜瘤可能",
+          "required": true,
+          "default_empty": "脑膜瘤可能"
+        }
+      ],
+      "findings_template": "{location}见一脑外占位性病变，大小约{size_mm}，表现为{mass_signs}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_mng_edema",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "评估瘤周脑实质水肿及占位中线移位（决定手术时机）",
+          "label": "邻近脑实质无明显大片水肿，中线结构居中",
+          "negative_text_standard": "邻近脑皮层轻度受压内移，脑实质内未见明显大片瘤周指状水肿，中线结构居中无移位。",
+          "negative_text_concise": "瘤周无明显脑水肿，中线居中。",
+          "positive_override_template": "伴邻近脑实质明显瘤周水肿及中线向对侧移位约 [__]mm（提示侵袭性或具手术指征）。",
+          "positive_impression_addition": "伴明显瘤周水肿及中线移位"
+        },
+        {
+          "id": "pn_mng_sinus",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "术前关键必排：邻近上矢状窦/海绵窦/大血管侵犯闭塞",
+          "label": "邻近静脉窦及颅底大血管通畅，未见明确包绕闭塞",
+          "negative_text_standard": "肿瘤与邻近上矢状窦/静脉窦及颅底大动脉分界尚清，静脉窦管腔通畅未见明确侵犯闭塞。",
+          "negative_text_concise": "邻近静脉窦通畅，未见明确侵犯。",
+          "positive_override_template": "肿瘤累及并部分/完全闭塞邻近上矢状窦或包绕颈内动脉（影响手术全切评估）。",
+          "positive_impression_addition": "伴邻近静脉窦/大血管受侵"
+        },
+        {
+          "id": "pn_mng_bone",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "排查邻近颅骨溶骨破坏（鉴别孤立性纤维瘤/硬膜转移瘤）",
+          "label": "邻近颅骨无明显溶骨性破坏及跨骨板软组织肿块",
+          "negative_text_standard": "邻近颅骨骨质结构尚完整（或仅轻度良性骨质增生硬化），未见侵袭性溶骨性骨质破坏。",
+          "negative_text_concise": "邻近颅骨未见侵袭性溶骨破坏。",
+          "positive_override_template": "邻近颅骨见明显溶骨性破坏伴骨外软组织肿块，需警惕非典型/间变型脑膜瘤或硬脑膜转移瘤。",
+          "positive_impression_addition": "伴邻近颅骨溶骨破坏，警惕恶性或转移瘤"
+        },
+        {
+          "id": "pn_mng_dwi",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "评估非典型/恶性脑膜瘤（DWI 显著受限、坏死囊变）",
+          "label": "肿瘤实质均匀，未见明显坏死囊变及显著 DWI 弥散受限",
+          "negative_text_standard": "肿瘤内部信号均匀，未见明显大片坏死囊变及显著 DWI 弥散受限（倾向 WHO I 级良性脑膜瘤）。",
+          "negative_text_concise": "内部均匀无明显坏死，倾向良性。",
+          "positive_override_template": "瘤内见坏死囊变伴显著 DWI 弥散受限，需警惕非典型（WHO II/III 级）脑膜瘤。",
+          "positive_impression_addition": "伴坏死及 DWI 受限，警惕高级别脑膜瘤"
+        },
+        {
+          "id": "pn_mng_multiple",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排除颅内多发脑膜瘤（NF2 神经纤维瘤病排查）",
+          "label": "颅内其余脑膜面及双侧听神经区未见多发占位",
+          "negative_text_standard": "颅内其余硬脑膜面及双侧桥小脑角区未见明确其他占位结节。",
+          "negative_text_concise": "颅内未见其他多发脑膜占位。",
+          "positive_override_template": "颅内另见多发硬膜基底结节，提示多发性脑膜瘤（注意排查 NF2）。",
+          "positive_impression_addition": "颅内多发脑膜瘤"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "EANO 脑膜瘤诊疗指南及神经外科术前 MRI 评估规范",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}脑外占位（约{size_mm}），考虑{prelim_dx}。",
+        "recommendation": "建议神经外科结合症状与肿瘤生长趋势评估定期增强 MRI 随访、手术切除或立体定向放射外科治疗。"
+      }
+    },
+    {
+      "id": "glioma",
+      "name": "脑胶质瘤（脑内浸润性占位）",
+      "short_name": "脑胶质瘤",
+      "category": "颅内肿瘤与占位",
+      "modality_hint": "MRI 增强",
+      "keywords": [
+        "胶质瘤",
+        "胶质母细胞瘤",
+        "gbm",
+        "星形细胞瘤",
+        "少突胶质",
+        "脑内占位",
+        "浸润性占位",
+        "不规则环形强化"
+      ],
+      "demo_input": "左侧额叶见约 46×38mm 不规则浸润性脑内占位，中央坏死、边缘不规则厚壁花环状强化，周围伴大片指状水肿，考虑高级别脑胶质瘤（胶质母细胞瘤可能）",
+      "demo_slots": {
+        "location": "左侧额叶",
+        "size_mm": "46×38mm",
+        "mass_signs": "境界不清之脑内浸润性占位，中央见坏死区，增强呈不规则厚壁花环状强化，周围伴大片指状水肿",
+        "prelim_dx": "高级别脑胶质瘤（胶质母细胞瘤可能）"
+      },
+      "primary_module": "brain_parenchyma",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "累及脑叶/功能区",
+          "placeholder": "如：左侧额叶 / 右侧颞顶叶 / 胼胝体",
+          "required": true,
+          "default_empty": "{side}[__脑叶]"
+        },
+        {
+          "key": "size_mm",
+          "label": "肿瘤范围 (mm)",
+          "placeholder": "如：46×38mm",
+          "required": true,
+          "default_empty": "[__]×[__]mm"
+        },
+        {
+          "key": "mass_signs",
+          "label": "信号与强化特征",
+          "placeholder": "如：边界不清浸润性占位，中央坏死伴不规则环形强化，周围大片水肿",
+          "required": true,
+          "default_empty": "边界不清浸润性脑内占位，伴不规则强化及瘤周水肿"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：高级别脑胶质瘤可能 / 低级别胶质瘤待排",
+          "required": true,
+          "default_empty": "脑胶质瘤可能"
+        }
+      ],
+      "findings_template": "{location}见一脑内占位性病变，大小约{size_mm}，表现为{mass_signs}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_gli_abscess_diff",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "核心鉴别：脑脓肿（脓腔中央 DWI 极高信号 + 光滑薄壁双环征）",
+          "label": "坏死中心 DWI 未呈显著弥散受限（不支持典型脑脓肿）",
+          "negative_text_standard": "肿瘤中央坏死区 DWI 呈低信号、ADC 高信号（未见脓腔典型中央弥散受限），且强化壁厚薄不均（不支持脑脓肿）。",
+          "negative_text_concise": "中心未见 DWI 显著受限，不支持典型脑脓肿。",
+          "positive_override_template": "中心囊腔 DWI 呈明显均匀高信号、ADC 低信号且壁薄光滑，高度警惕脑脓肿！",
+          "positive_impression_addition": "中心 DWI 显著受限，需高度鉴别脑脓肿"
+        },
+        {
+          "id": "pn_gli_met_diff",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "鉴别单发脑转移瘤及原发性中枢神经系统淋巴瘤（PCNSL）",
+          "label": "双侧脑实质未见其他多发皮髓交界转移结节",
+          "negative_text_standard": "双侧大脑及小脑其余皮髓交界区未见明确多发卫星转移结节，病变非均匀明显强化深部脑室旁肿块。",
+          "negative_text_concise": "其余脑实质未见明确多发转移灶。",
+          "positive_override_template": "颅内另见多发皮髓交界环形强化结节，优先考虑脑转移瘤。",
+          "positive_impression_addition": "颅内多发结节，优先考虑脑转移瘤"
+        },
+        {
+          "id": "pn_gli_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "评估急诊占位效应、中线移位及脑疝风险",
+          "label": "中线结构轻度受压但未见明确小脑幕切迹疝",
+          "negative_text_standard": "基底脑池及环池尚清晰，未见明确小脑幕切迹疝及急性梗阻性脑积水。",
+          "negative_text_concise": "基底池尚清，无明确脑疝及脑积水。",
+          "positive_override_template": "同侧侧脑室显著受压闭塞、中线向对侧移位约 [__]mm，伴大脑镰下疝/小脑幕切迹疝！",
+          "positive_impression_addition": "伴显著中线移位及脑疝征象（急诊提示！）"
+        },
+        {
+          "id": "pn_gli_cc",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "术前关键评估：是否跨胼胝体侵犯对侧半球（蝴蝶征）及室管膜播散",
+          "label": "未见跨胼胝体侵犯对侧半球及室管膜播散强化",
+          "negative_text_standard": "病变尚未见明确沿胼胝体跨越中线侵犯对侧大脑半球，脑室室管膜未见异常结节样播散强化。",
+          "negative_text_concise": "未见跨胼胝体侵犯及室管膜播散。",
+          "positive_override_template": "肿瘤沿胼胝体膝/压部跨越中线侵犯对侧半球（呈蝴蝶征）或伴室管膜播散强化。",
+          "positive_impression_addition": "伴跨胼胝体侵犯对侧/室管膜播散"
+        },
+        {
+          "id": "pn_gli_bleed",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "排除合并急性瘤内大出血（瘤卒中）",
+          "label": "瘤内未见明显急性大出血灶",
+          "negative_text_standard": "肿瘤内部未见明显大片急性出血灶及液液平面。",
+          "negative_text_concise": "瘤内未见明显急性大出血。",
+          "positive_override_template": "瘤内合并大片急性出血（瘤卒中）。",
+          "positive_impression_addition": "合并急性瘤卒中"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "WHO 第 5 版中枢神经系统肿瘤分类 / RANO 胶质瘤影像评估规范",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}脑内占位性病变（约{size_mm}），考虑{prelim_dx}。",
+        "recommendation": "建议神经外科结合波谱（MRS）、灌注（PWI）及功能磁共振（fMRI/DTI）评估手术切除范围与病理分子分型（IDH/1p19q/MGMT）。"
+      }
+    },
+    {
+      "id": "brain_metastases",
+      "name": "脑转移瘤（皮髓交界多发占位）",
+      "short_name": "脑转移瘤",
+      "category": "颅内肿瘤与占位",
+      "modality_hint": "MRI 增强",
+      "keywords": [
+        "脑转移",
+        "转移瘤",
+        "皮髓交界",
+        "小病灶大水肿",
+        "多发环形强化",
+        "脑膜转移"
+      ],
+      "demo_input": "双侧大脑半球皮髓交界区及右侧小脑半球见多发类圆形环形及结节状强化灶，较大者位于右顶叶约 18mm，呈“小病灶大水肿”表现，考虑脑转移瘤",
+      "demo_slots": {
+        "distribution": "双侧大脑皮髓交界区及右侧小脑半球",
+        "size_mm": "18mm",
+        "met_signs": "多发类圆形结节及环形强化灶，伴显著瘤周指状水肿（小病灶大水肿）",
+        "prelim_dx": "脑转移瘤可能"
+      },
+      "primary_module": "brain_parenchyma",
+      "suppress_remaining_normal": true,
+      "positive_slots": [
+        {
+          "key": "distribution",
+          "label": "受累部位与分布",
+          "placeholder": "如：双侧大脑半球皮髓交界区及小脑半球",
+          "required": true,
+          "default_empty": "幕上/幕下皮髓交界区"
+        },
+        {
+          "key": "size_mm",
+          "label": "较大病灶直径 (mm)",
+          "placeholder": "如：18mm",
+          "required": true,
+          "default_empty": "[__]mm"
+        },
+        {
+          "key": "met_signs",
+          "label": "强化与瘤周水肿特征",
+          "placeholder": "如：多发结节/环形强化灶，伴明显瘤周指状水肿",
+          "required": true,
+          "default_empty": "多发结节及环形强化灶，伴显著瘤周水肿"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：脑转移瘤可能",
+          "required": true,
+          "default_empty": "脑转移瘤可能"
+        }
+      ],
+      "findings_template": "{distribution}见{met_signs}，较大者最大径约{size_mm}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_bmet_abscess",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "核心鉴别：多发血源性脑脓肿（DWI 中心明显弥散受限）",
+          "label": "环形病灶中心 DWI 未见明显弥散受限（不支持多发脑脓肿）",
+          "negative_text_standard": "较大环形强化病灶中央坏死区 DWI 呈低信号、ADC 高信号，未见典型脑脓肿中央弥散受限征象。",
+          "negative_text_concise": "中心未见 DWI 显著受限，不支持脑脓肿。",
+          "positive_override_template": "病灶中央 DWI 呈明显高信号、ADC 低信号，需高度鉴别多发脑脓肿！",
+          "positive_impression_addition": "中心 DWI 受限，需高度鉴别多发脑脓肿"
+        },
+        {
+          "id": "pn_bmet_lepto",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排查合并软脑膜转移（脑沟/颅神经线样异常强化）",
+          "label": "脑沟及颅神经表面未见异常线样软脑膜强化",
+          "negative_text_standard": "增强 FLAIR/T1WI 示大脑凸面脑沟、基底脑池及颅神经未见异常结节或线样软脑膜转移强化。",
+          "negative_text_concise": "未见明显软脑膜转移强化。",
+          "positive_override_template": "伴脑沟、小脑叶间及基底池异常线样/结节状强化，提示合并软脑膜转移！",
+          "positive_impression_addition": "合并软脑膜转移可能"
+        },
+        {
+          "id": "pn_bmet_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "评估幕上/后颅窝水肿占位致脑疝及急性脑积水风险",
+          "label": "第四脑室通畅，中线基本居中，无脑疝及脑积水",
+          "negative_text_standard": "中线结构大致居中，第四脑室未见明显受压闭塞，未见急性脑积水及脑疝征象。",
+          "negative_text_concise": "中线居中，无脑疝及脑积水。",
+          "positive_override_template": "伴显著中线移位约 [__]mm 或后颅窝占位压迫第四脑室致急性梗阻性脑积水（危急！）。",
+          "positive_impression_addition": "伴脑疝或急性梗阻性脑积水（急诊提示！）"
+        },
+        {
+          "id": "pn_bmet_bleed",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "评估出血性转移（黑色素瘤/肾癌/肺癌/绒癌倾向）",
+          "label": "转移灶内未见明确急性大出血",
+          "negative_text_standard": "各转移结节内部未见明显大片急性出血灶。",
+          "negative_text_concise": "病灶未见明显急性出血。",
+          "positive_override_template": "部分转移灶内见 T1 高信号/CT 高密度出血（提示出血性脑转移倾向）。",
+          "positive_impression_addition": "伴瘤内出血（出血性转移倾向）"
+        },
+        {
+          "id": "pn_bmet_skull",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "排查合并颅骨骨质破坏转移",
+          "label": "颅骨骨髓及骨皮质未见明确转移性骨质破坏",
+          "negative_text_standard": "扫描野颅骨未见明确多发异常信号或溶骨性骨质破坏。",
+          "negative_text_concise": "颅骨未见明确骨转移。",
+          "positive_override_template": "伴颅骨多发骨转移灶。",
+          "positive_impression_addition": "合并颅骨骨转移"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "RANO-BM 脑转移瘤疗效评估与放疗靶区基线规范",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{distribution}多发占位性病变（较大者约{size_mm}），考虑{prelim_dx}。",
+        "recommendation": "建议肿瘤科/神经外科结合原发肿瘤病史（如肺癌、乳腺癌等）评估立体定向放疗（SRS）、靶向治疗或脱水降颅压方案。"
+      }
+    },
+    {
+      "id": "pituitary_adenoma",
+      "name": "垂体瘤 / 鞍区占位（微腺瘤 / 大腺瘤）",
+      "short_name": "垂体瘤 / 鞍区占位",
+      "category": "颅内肿瘤与占位",
+      "modality_hint": "MRI 增强",
+      "keywords": [
+        "垂体瘤",
+        "垂体腺瘤",
+        "微腺瘤",
+        "大腺瘤",
+        "鞍区占位",
+        "束腰征",
+        "雪人征",
+        "knosp"
+      ],
+      "demo_input": "鞍区及鞍上池见约 22×18mm 类圆形占位，呈“雪人征”向鞍上生长，轻度上抬视交叉，增强呈较均匀强化，考虑垂体大腺瘤",
+      "demo_slots": {
+        "size_mm": "22×18mm",
+        "growth_signs": "呈“雪人征”向鞍上池生长，蝶鞍扩大，增强呈中等度强化",
+        "prelim_dx": "垂体大腺瘤可能"
+      },
+      "primary_module": "sella_pineal",
+      "positive_slots": [
+        {
+          "key": "size_mm",
+          "label": "肿瘤大小（<10mm微腺瘤 / ≥10mm大腺瘤）",
+          "placeholder": "如：22×18mm",
+          "required": true,
+          "default_empty": "[__]×[__]mm"
+        },
+        {
+          "key": "growth_signs",
+          "label": "形态与生长特征",
+          "placeholder": "如：蝶鞍扩大，向鞍上生长呈雪人征，动态增强较正常垂体延迟强化",
+          "required": true,
+          "default_empty": "鞍内异常占位，边界尚清"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：垂体大腺瘤可能 / 垂体微腺瘤",
+          "required": true,
+          "default_empty": "垂体腺瘤可能"
+        }
+      ],
+      "findings_template": "鞍区见一占位性病变，大小约{size_mm}，表现为{growth_signs}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_pit_chiasm",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sella_pineal",
+          "clinical_intent": "眼科与手术指征关键：明确视交叉是否受压变薄移位",
+          "label": "视交叉清晰在位，未见明显受压变薄及上抬",
+          "negative_text_standard": "鞍上池清晰，视交叉形态自然，未见明确受压变薄及向上移位。",
+          "negative_text_concise": "视交叉未见明显受压。",
+          "positive_override_template": "肿瘤向鞍上生长明显压迫、上抬视交叉致其变薄（请结合视野检查）。",
+          "positive_impression_addition": "伴视交叉明显受压上抬"
+        },
+        {
+          "id": "pn_pit_knosp",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "intracranial_vessels",
+          "clinical_intent": "经鼻蝶手术全切核心预测指标（Knosp 分级）：海绵窦及颈内动脉包绕",
+          "label": "双侧海绵窦及颈内动脉海绵窦段未见明确包绕侵犯（Knosp 0–1 级）",
+          "negative_text_standard": "双侧海绵窦对称，双侧颈内动脉海绵窦段流空信号正常，肿瘤未超越颈内动脉中线（Knosp 0–1 级，无明确海绵窦侵犯）。",
+          "negative_text_concise": "双侧海绵窦及颈内动脉未见明确包绕侵犯。",
+          "positive_override_template": "肿瘤向 [__] 侧侵犯海绵窦并包绕颈内动脉 >270°（Knosp 3–4 级，提示海绵窦受侵）。",
+          "positive_impression_addition": "伴海绵窦侵犯及颈内动脉包绕（Knosp 3–4 级）"
+        },
+        {
+          "id": "pn_pit_apoplexy",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sella_pineal",
+          "clinical_intent": "急诊红线：排除垂体瘤卒中（瘤内急性出血/坏死液平）",
+          "label": "瘤内未见明显急性出血及液液平面（排除垂体卒中）",
+          "negative_text_standard": "病灶内部未见明确急性 T1 高信号出血及液液平面，蝶窦黏膜无急性显著增厚（不支持垂体卒中）。",
+          "negative_text_concise": "未见垂体卒中急性出血征象。",
+          "positive_override_template": "瘤内见大片急性出血及液液平面伴视交叉骤然受压，高度警惕垂体瘤卒中（急诊！）。",
+          "positive_impression_addition": "提示垂体瘤卒中（急诊！）"
+        },
+        {
+          "id": "pn_pit_cranio_diff",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "sella_pineal",
+          "clinical_intent": "鉴别鞍上颅咽管瘤（钙化+囊变）及鞍结节脑膜瘤（正常垂体分界清）",
+          "label": "未见鞍上典型蛋壳样钙化及鞍结节脑膜尾征",
+          "negative_text_standard": "病变与正常垂体分界不清（支持垂体起源），未见鞍上典型蛋壳样钙化及鞍结节脑膜尾征。",
+          "negative_text_concise": "不支持典型颅咽管瘤及鞍结节脑膜瘤。",
+          "positive_override_template": "见明显钙化囊变（颅咽管瘤待排）或见独立正常垂体受压及脑膜尾征（鞍结节脑膜瘤待排）。",
+          "positive_impression_addition": "注意鉴别颅咽管瘤或鞍结节脑膜瘤"
+        },
+        {
+          "id": "pn_pit_hydro",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "ventricles",
+          "clinical_intent": "排除巨大鞍上占位压迫孟氏孔致梗阻性脑积水",
+          "label": "第三脑室及侧脑室未见受压致梗阻性脑积水",
+          "negative_text_standard": "第三脑室及双侧侧脑室形态正常，未见梗阻性脑积水。",
+          "negative_text_concise": "无梗阻性脑积水。",
+          "positive_override_template": "肿瘤突入第三脑室致双侧侧脑室梗阻性扩张积水。",
+          "positive_impression_addition": "伴梗阻性脑积水"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "中国垂体腺瘤诊治专家共识 / Knosp 海绵窦侵犯分级",
+        "exclude_negative_in_impression": true,
+        "primary_template": "鞍区占位性病变（约{size_mm}），考虑{prelim_dx}。",
+        "recommendation": "建议内分泌科及神经外科完善垂体全套激素（PRL、GH、ACTH、皮质醇、甲功）及眼科视野检查，必要时行高分辨垂体动态增强 MRI。"
+      }
+    },
+    {
+      "id": "brain_abscess",
+      "name": "脑脓肿 / 颅内感染",
+      "short_name": "脑脓肿 / 感染",
+      "category": "感染、外伤与囊肿",
+      "modality_hint": "MRI DWI + 增强",
+      "keywords": [
+        "脑脓肿",
+        "脓肿",
+        "颅内感染",
+        "脑炎",
+        "脑膜炎",
+        "双环征",
+        "脓腔"
+      ],
+      "demo_input": "右侧颞叶见一约 30×25mm 光滑薄壁环形强化灶，脓腔中心 DWI 呈明显弥散受限高信号、ADC 低信号，周围大片水肿，考虑右侧颞叶脑脓肿",
+      "demo_slots": {
+        "location": "右侧颞叶",
+        "size_mm": "30×25mm",
+        "abscess_signs": "光滑薄壁环形强化灶（内壁光滑，呈典型双环征），腔内 DWI 显著高信号、ADC 低信号，周围伴明显水肿",
+        "prelim_dx": "脑脓肿形成"
+      },
+      "primary_module": "brain_parenchyma",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "解剖部位",
+          "placeholder": "如：右侧颞叶 / 额叶 / 小脑",
+          "required": true,
+          "default_empty": "{side}[__脑叶]"
+        },
+        {
+          "key": "size_mm",
+          "label": "脓腔大小 (mm)",
+          "placeholder": "如：30×25mm",
+          "required": true,
+          "default_empty": "[__]×[__]mm"
+        },
+        {
+          "key": "abscess_signs",
+          "label": "典型脓肿征象（DWI/囊壁）",
+          "placeholder": "如：光滑薄壁环形强化，腔内 DWI 极高信号、ADC 显著低信号",
+          "required": true,
+          "default_empty": "光滑薄壁环形强化灶，腔内 DWI 弥散显著受限"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：脑脓肿 / 化脓性脑炎",
+          "required": true,
+          "default_empty": "脑脓肿形成"
+        }
+      ],
+      "findings_template": "{location}见一约{size_mm}之{abscess_signs}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_ba_ventriculitis",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "ventricles",
+          "clinical_intent": "致死并发症红线：排除破入脑室致化脓性脑室炎",
+          "label": "脑室内未见积脓分层（DWI 高信号）及室管膜强化（未破入脑室）",
+          "negative_text_standard": "邻近侧脑室形态尚整，脑室内未见液性积脓分层（DWI 阴性）及室管膜弥漫线样强化（排除化脓性脑室炎）。",
+          "negative_text_concise": "未破入脑室，无脑室炎征象。",
+          "positive_override_template": "脓肿破入邻近侧脑室，脑室枕角见 DWI 高信号积脓分层伴室管膜广泛强化（化脓性脑室炎，危急值！）。",
+          "positive_impression_addition": "破入脑室并发化脓性脑室炎（危急值！）"
+        },
+        {
+          "id": "pn_ba_empyema",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排除合并硬膜下/硬膜外积脓",
+          "label": "颅板下硬膜外及硬膜下未见积脓征象",
+          "negative_text_standard": "双侧硬膜外及硬膜下间隙未见新月形 DWI 高信号积脓及硬膜明显增厚强化。",
+          "negative_text_concise": "未见合并硬膜外/下积脓。",
+          "positive_override_template": "伴同侧硬膜下新月形 DWI 高信号积脓及脑膜显著强化。",
+          "positive_impression_addition": "合并硬膜下积脓"
+        },
+        {
+          "id": "pn_ba_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "评估显著水肿占位致中线移位及脑疝",
+          "label": "中线结构大致居中，无明显脑疝征象",
+          "negative_text_standard": "基底脑池清晰，中线结构未见显著移位及小脑幕切迹疝征象。",
+          "negative_text_concise": "中线居中，无脑疝。",
+          "positive_override_template": "伴显著瘤周水肿致中线移位约 [__]mm 及脑疝风险。",
+          "positive_impression_addition": "伴明显中线移位/脑疝风险"
+        },
+        {
+          "id": "pn_ba_source",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "溯源必查：排查邻近中耳乳突炎、副鼻窦炎等耳源/鼻源性感染灶",
+          "label": "双侧副鼻窦及中耳乳突未见明确化脓感染灶",
+          "negative_text_standard": "双侧中耳乳突气房及各副鼻窦含气良好，未见明确耳源性或鼻源性原发感染灶及邻近颅骨骨质破坏。",
+          "negative_text_concise": "副鼻窦及中耳乳突未见明显感染灶。",
+          "positive_override_template": "同侧中耳乳突/副鼻窦见明显积液炎性改变，高度提示耳源性或鼻源性脑脓肿。",
+          "positive_impression_addition": "伴同侧中耳乳突炎/鼻窦炎（耳/鼻源性可能）"
+        },
+        {
+          "id": "pn_ba_tumor_diff",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "鉴别坏死性胶质瘤或转移瘤",
+          "label": "囊壁光滑均匀（近脑室侧略薄），不支持典型厚壁不规则恶性肿瘤",
+          "negative_text_standard": "强化包膜薄而光滑均匀，未见明显厚壁结节状突起（支持脑脓肿，不支持典型坏死性胶质瘤/转移瘤）。",
+          "negative_text_concise": "包膜光滑均匀，不支持典型坏死性肿瘤。",
+          "positive_override_template": "囊壁厚薄不均见壁结节，需高度鉴别坏死性胶质瘤或转移瘤。",
+          "positive_impression_addition": "囊壁不规则，需鉴别坏死性肿瘤"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "ESCMID 脑脓肿临床诊治指南 MRI-DWI 诊断标准",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}占位性病变（约{size_mm}），考虑{prelim_dx}。",
+        "recommendation": "请神经外科/感染科紧急评估广谱易透血脑屏障抗感染治疗或立体定向穿刺抽脓引流及病原学培养。"
+      }
+    },
+    {
+      "id": "skull_fx_contusion",
+      "name": "颅骨骨折与脑挫裂伤（创伤急诊）",
+      "short_name": "颅骨骨折 / 脑挫裂伤",
+      "category": "感染、外伤与囊肿",
+      "modality_hint": "CT 急诊",
+      "keywords": [
+        "颅骨骨折",
+        "脑挫裂伤",
+        "颅脑外伤",
+        "凹陷性骨折",
+        "气颅",
+        "颅底骨折",
+        "对冲伤"
+      ],
+      "demo_input": "左侧额极及颞极脑实质见斑片状高、低混杂密度影（脑挫裂伤），右侧枕骨见线性骨折线伴局部头皮血肿，考虑颅脑外伤：右枕骨骨折伴左额颞叶对冲性脑挫裂伤",
+      "demo_slots": {
+        "fracture_site": "右侧枕骨线性骨折（伴头皮软组织肿胀血肿）",
+        "contusion_site": "左侧额极及颞极脑实质斑片状混杂密度挫裂伤灶",
+        "prelim_dx": "颅骨骨折伴对冲性脑挫裂伤"
+      },
+      "primary_module": "brain_parenchyma",
+      "positive_slots": [
+        {
+          "key": "fracture_site",
+          "label": "颅骨骨折部位与类型",
+          "placeholder": "如：右侧枕骨线性骨折 / 左侧顶骨凹陷性骨折",
+          "required": true,
+          "default_empty": "[__颅骨]骨折"
+        },
+        {
+          "key": "contusion_site",
+          "label": "脑挫裂伤部位与密度",
+          "placeholder": "如：左侧额极及颞极斑片状高低混杂密度出血性挫裂伤",
+          "required": true,
+          "default_empty": "[__脑叶]斑片状高低混杂密度脑挫裂伤"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：颅骨骨折伴脑挫裂伤",
+          "required": true,
+          "default_empty": "颅骨骨折伴脑挫裂伤"
+        }
+      ],
+      "findings_template": "骨窗示{fracture_site}；脑窗示{contusion_site}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_tbi_edh_sdh",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "创伤急诊核心必排：合并硬膜外/硬膜下血肿",
+          "label": "双侧颅板下未见明确硬膜外及硬膜下血肿",
+          "negative_text_standard": "双侧颅板下未见明确梭形硬膜外血肿或新月形硬膜下血肿。",
+          "negative_text_concise": "未见合并硬膜外/下血肿。",
+          "positive_override_template": "合并 [__] 侧硬膜外/硬膜下血肿（厚约 [__]mm）。",
+          "positive_impression_addition": "合并硬膜外/硬膜下血肿"
+        },
+        {
+          "id": "pn_tbi_sah",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排除合并外伤性蛛网膜下腔出血",
+          "label": "脑沟及基底池未见明显外伤性蛛网膜下腔出血",
+          "negative_text_standard": "各脑沟及基底脑池未见明确高密度蛛网膜下腔出血影。",
+          "negative_text_concise": "未见蛛网膜下腔出血。",
+          "positive_override_template": "伴邻近脑沟及外侧裂外伤性蛛网膜下腔出血。",
+          "positive_impression_addition": "合并外伤性蛛网膜下腔出血"
+        },
+        {
+          "id": "pn_tbi_pneumo",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "skull_sinuses",
+          "clinical_intent": "开放性/颅底骨折必排：气颅及鼻窦/乳突积液积血",
+          "label": "颅内未见游离积气（无气颅），副鼻窦及乳突未见积液积血",
+          "negative_text_standard": "颅内未见游离积气影（排除开放性骨折/气颅），蝶窦及双侧乳突气房未见明确积血液平（不支持隐匿颅底骨折）。",
+          "negative_text_concise": "未见气颅及鼻窦/乳突积血。",
+          "positive_override_template": "颅内见游离积气影（气颅）及/或蝶窦、乳突积血液平，高度提示开放性颅骨骨折或颅底骨折！",
+          "positive_impression_addition": "伴气颅/鼻窦乳突积血（提示颅底或开放性骨折）"
+        },
+        {
+          "id": "pn_tbi_herniation",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "评估中线移位、弥漫性脑肿胀及脑疝",
+          "label": "中线结构居中，基底池开放无脑疝",
+          "negative_text_standard": "基底脑池及环池清晰开放，中线结构居中，未见脑疝征象。",
+          "negative_text_concise": "中线居中，无脑疝。",
+          "positive_override_template": "中线明显移位约 [__]mm，基底池受压，警惕脑疝！",
+          "positive_impression_addition": "伴中线移位及脑疝征象（危急值！）"
+        },
+        {
+          "id": "pn_tbi_orbit",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "orbits_skull_base",
+          "clinical_intent": "合并颌面外伤初筛：眼眶壁及眼球未见明显损伤",
+          "label": "扫描野眼眶壁连续，眼球形态完整",
+          "negative_text_standard": "扫描野内双侧眼眶壁骨质未见明确骨折，双侧眼球形态完整。",
+          "negative_text_concise": "眼眶壁及眼球未见明确外伤。",
+          "positive_override_template": "伴 [__] 侧眶壁骨折及眶内积气。",
+          "positive_impression_addition": "合并眼眶壁骨折"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "颅脑创伤（TBI）Marshall CT 分类及急诊复查规范",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{prelim_dx}。",
+        "recommendation": "请急诊/神经外科密切监测意识及瞳孔变化，建议 6–24 小时内（或症状加重时随时）复查头颅 CT 警惕迟发性颅内血肿进展。"
+      }
+    },
+    {
+      "id": "arachnoid_pineal_cyst",
+      "name": "颅内良性囊肿（蛛网膜囊肿 / 松果体囊肿 / 扩大 PVS）",
+      "short_name": "蛛网膜 / 良性囊肿",
+      "category": "感染、外伤与囊肿",
+      "modality_hint": "MRI / CT",
+      "keywords": [
+        "蛛网膜囊肿",
+        "松果体囊肿",
+        "血管周围间隙",
+        "pvs",
+        "良性囊肿",
+        "脑脊液信号"
+      ],
+      "demo_input": "左侧中颅窝（颞极前方）见一约 32×22mm 类圆形脑脊液样信号囊性影，FLAIR 完全抑制呈低信号、DWI 无弥散受限，考虑左侧中颅窝蛛网膜囊肿",
+      "demo_slots": {
+        "location": "左侧中颅窝（颞极前方）",
+        "size_mm": "32×22mm",
+        "cyst_signs": "边界锐利、与脑脊液各序列等信号之囊性影，FLAIR 完全抑制、DWI 低信号",
+        "prelim_dx": "蛛网膜囊肿（良性）"
+      },
+      "primary_module": "extra_axial_spaces",
+      "positive_slots": [
+        {
+          "key": "location",
+          "label": "好发部位",
+          "placeholder": "如：左侧中颅窝颞极前方 / 后颅窝 / 松果体区",
+          "options": [
+            "左侧中颅窝颞极前方",
+            "右侧中颅窝颞极前方",
+            "后颅窝枕大池区",
+            "松果体区"
+          ],
+          "required": true,
+          "default_empty": "{side}[__区]"
+        },
+        {
+          "key": "size_mm",
+          "label": "囊肿大小 (mm)",
+          "placeholder": "如：32×22mm",
+          "required": true,
+          "default_empty": "[__]×[__]mm"
+        },
+        {
+          "key": "cyst_signs",
+          "label": "信号与密度特征",
+          "placeholder": "如：与脑脊液各序列完全等信号，FLAIR 完全抑制、DWI 无弥散受限",
+          "required": true,
+          "default_empty": "边界清晰、与脑脊液等信号/等密度囊性影"
+        },
+        {
+          "key": "prelim_dx",
+          "label": "初步诊断倾向",
+          "placeholder": "如：蛛网膜囊肿 / 松果体囊肿",
+          "required": true,
+          "default_empty": "蛛网膜囊肿（良性）"
+        }
+      ],
+      "findings_template": "{location}见一约{size_mm}囊性病变，表现为{cyst_signs}。",
+      "pertinent_negatives": [
+        {
+          "id": "pn_ac_epidermoid",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "最核心鉴别：表皮样囊肿/胆脂瘤（DWI 显著弥散受限高信号！）",
+          "label": "DWI 序列呈低信号无弥散受限（明确排除表皮样囊肿）",
+          "negative_text_standard": "囊内信号在 FLAIR 上完全抑制呈低信号，DWI 序列呈低信号无弥散受限（明确排除表皮样囊肿/胆脂瘤）。",
+          "negative_text_concise": "FLAIR 抑制且 DWI 阴性，排除表皮样囊肿。",
+          "positive_override_template": "病灶 FLAIR 呈不均匀稍高信号且 DWI 显著高信号弥散受限，符合表皮样囊肿（胆脂瘤）！",
+          "positive_impression_addition": "DWI 显著受限，考虑表皮样囊肿（胆脂瘤）"
+        },
+        {
+          "id": "pn_ac_mass_effect",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "sulci_cisterns_midline",
+          "clinical_intent": "评估占位效应、中线移位及邻近脑实质水肿",
+          "label": "无明显占位效应及邻近脑实质水肿，中线居中",
+          "negative_text_standard": "邻近颞叶仅轻度顺应性受推（或无受压），脑实质未见水肿，中线结构居中。",
+          "negative_text_concise": "无明显占位水肿，中线居中。",
+          "positive_override_template": "囊肿张力较高，伴明显占位压迫及中线轻度移位约 [__]mm。",
+          "positive_impression_addition": "伴张力性占位压迫及中线移位"
+        },
+        {
+          "id": "pn_ac_hydro",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "ventricles",
+          "clinical_intent": "松果体/后颅窝囊肿必排：压迫中脑导水管致梗阻性脑积水",
+          "label": "脑室系统无扩张，无梗阻性脑积水",
+          "negative_text_standard": "中脑导水管及第四脑室通畅，幕上脑室未见梗阻性扩张积水。",
+          "negative_text_concise": "无梗阻性脑积水。",
+          "positive_override_template": "压迫中脑导水管/第四脑室致幕上脑室梗阻性积水。",
+          "positive_impression_addition": "伴梗阻性脑积水"
+        },
+        {
+          "id": "pn_ac_bleed",
+          "group": "staging",
+          "group_label": "急诊红线与并发症排除",
+          "target_module": "extra_axial_spaces",
+          "clinical_intent": "排除囊肿破裂出血或并发硬膜下积液/血肿",
+          "label": "囊内信号均匀，未见囊内出血及硬膜下血肿",
+          "negative_text_standard": "囊液信号均匀清亮，未见囊内出血征象及邻近硬膜下血肿。",
+          "negative_text_concise": "未见囊内出血及硬膜下血肿。",
+          "positive_override_template": "囊内见液液平面高信号出血或伴同侧硬膜下血肿（提示囊肿破裂出血）。",
+          "positive_impression_addition": "合并囊内出血/硬膜下血肿"
+        },
+        {
+          "id": "pn_ac_nodule",
+          "group": "differential",
+          "group_label": "鉴别诊断排除",
+          "target_module": "brain_parenchyma",
+          "clinical_intent": "排除囊性肿瘤（毛细胞星形细胞瘤/血管母细胞瘤壁结节）",
+          "label": "囊壁薄而光滑，未见实性壁结节及异常强化",
+          "negative_text_standard": "囊壁菲薄光滑，未见实性壁结节及异常强化（排除囊性肿瘤）。",
+          "negative_text_concise": "囊壁光滑，未见实性壁结节。",
+          "positive_override_template": "囊壁见异常强化实性壁结节，需鉴别囊性脑肿瘤（如血管母细胞瘤/星形细胞瘤）。",
+          "positive_impression_addition": "见实性壁结节，肿瘤性病变待排"
+        }
+      ],
+      "impression_rules": {
+        "guideline_ref": "颅内良性囊性病变 MRI-DWI/FLAIR 鉴别规范",
+        "exclude_negative_in_impression": true,
+        "primary_template": "{location}{prelim_dx}（约{size_mm}）。",
+        "recommendation": "多为良性先天发育变异，若无明显临床症状无需特殊处理，必要时定期影像随访即可。"
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RadDraft · 开源结构化影像报告与鉴别阴性核查工作台</title>
+  <title>RadDraft v2.0 · 开源全科放射科鉴别阴性核查与结构化报告工作台</title>
   <style>
     :root {
       --bg: #0b111b;
@@ -21,6 +21,8 @@
       --teal-soft: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.12);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
       --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
@@ -32,269 +34,166 @@
       line-height: 1.65;
       min-height: 100vh;
     }
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
-    .hero {
-      text-align: center;
-      margin-bottom: 36px;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 34px 20px 64px; }
+    .hero { text-align: center; margin-bottom: 26px; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
     }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(26px, 4vw, 38px);
-      line-height: 1.25;
-      letter-spacing: -0.3px;
-    }
-    .hero p {
-      margin: 0 auto;
-      max-width: 720px;
-      color: var(--text-sub);
-      font-size: 15.5px;
-    }
+    h1 { margin: 0 0 10px; font-size: clamp(25px, 3.8vw, 38px); line-height: 1.25; }
+    .hero p { margin: 0 auto 18px; max-width: 780px; color: var(--text-sub); font-size: 15px; }
+    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .disclaimer {
-      margin: 24px auto 34px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 13px;
-      color: #fde68a;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      margin: 22px auto 28px; background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 12px; padding: 11px 16px; font-size: 13px; color: #fde68a;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 18px;
-      margin-bottom: 34px;
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 26px;
+    }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .stat-lbl { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+    .section-title { font-size: 18px; margin: 26px 0 14px; display: flex; align-items: center; gap: 8px; }
+    .grid-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 30px;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px; transition: border-color 0.16s ease, transform 0.16s ease;
     }
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 12px;
-      background: linear-gradient(135deg, var(--accent-strong), #2563eb);
-      color: #fff;
-    }
-    .meta {
-      font-size: 12px;
-      color: var(--teal);
-      background: var(--teal-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .card h2 {
-      margin: 0;
-      font-size: 20px;
-    }
-    .card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-sub);
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
-      font-size: 12px;
-      color: var(--text-sub);
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .card-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 6px;
-      flex-wrap: wrap;
-    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .badge { padding: 3px 9px; border-radius: 7px; font-weight: 800; font-size: 11.5px; background: linear-gradient(135deg, var(--accent-strong), #2563eb); color: #fff; }
+    .meta { font-size: 11.5px; color: var(--teal); background: var(--teal-soft); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .card h3 { margin: 0; font-size: 18px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--text-sub); }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { font-size: 11.5px; color: var(--text-sub); background: var(--elevated); border: 1px solid var(--border); padding: 2px 7px; border-radius: 5px; }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: filter 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px;
+      border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 600;
     }
-    .btn-primary {
-      background: var(--accent-strong);
-      color: #fff;
-      flex: 1;
-    }
+    .btn-primary { background: var(--accent-strong); color: #fff; flex: 1; }
     .btn-primary:hover { filter: brightness(1.1); }
-    .btn-ghost {
-      background: var(--elevated);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-    }
+    .btn-violet { background: var(--violet); color: #111; }
+    .btn-ghost { background: var(--elevated); color: var(--text); border: 1px solid var(--border-strong); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 36px;
+    .roadmap-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 28px;
     }
-    .p-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .p-item h3 {
-      margin: 0 0 6px;
-      font-size: 14.5px;
-      color: var(--accent);
-    }
-    .p-item p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-    footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      padding-top: 22px;
-    }
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    footer a:hover { text-decoration: underline; }
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .rm-col h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--accent); }
+    .rm-col p { margin: 0; font-size: 12.5px; color: var(--text-sub); }
+    footer { text-align: center; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 20px; }
   </style>
 </head>
 <body>
   <main class="container">
     <section class="hero">
-      <div class="pill">Open-Source Clinical Informatics Prototype · 纯浏览器离线运行</div>
-      <h1>RadDraft · 放射科鉴别阴性核查与结构化报告工作台</h1>
+      <div class="pill">RadDraft v2.0 · Open-Source Clinical Informatics &amp; Structured Reporting</div>
+      <h1>RadDraft · 全科放射科鉴别阴性核查与结构化报告工作台</h1>
       <p>
-        面向影像医师与规培医师的开源原型：基于 <strong>L1 解剖模块底板 × L2 病种鉴别阴性知识库 Schema</strong>，
-        实现「初步诊断 → 详尽鉴别阴性核查 → 跨病种防冲突融合 → 纯阳性诊断印象」闭环，缓解 AI 报告的阴性幻觉与漏诊风险。
+        基于 <strong>L1 解剖模块底板 × L2 病种鉴别阴性知识库 Schema</strong>，覆盖 5 大高频部位 × Top 15 病种（共 75 病种、375 条临床鉴别阴性），支持多病种防冲突融合、纯阳性诊断印象与内置科研对照评测采集。
       </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" style="flex:0 1 auto;padding:11px 22px;" href="./all-in-one.html">▶ 打开全科 5 合 1 工作台（75 病种）</a>
+        <a class="btn btn-ghost" href="./all-in-one.html" download="RadDraft_AllInOne_Demo.html">⬇ 下载全科单文件离线版</a>
+      </div>
     </section>
 
     <div class="disclaimer" role="note">
-      <strong>⚠️ 合规与隐私声明：</strong>
-      <span>本工具为纯前端本地运行的开源原型，<strong>不向任何服务器上传数据</strong>；请勿输入任何患者个人身份信息（姓名、住院号等）。生成内容仅供医学专业人员结构化排版、教学及科研参考，不构成医疗诊断建议，所有报告须由执业医师独立审核签发。</span>
+      <strong>⚠️ 合规与隐私声明：</strong>本工具为纯前端浏览器本地运行的开源原型，<strong>零数据上传服务器</strong>；使用时切勿输入任何患者身份信息（姓名、住院号等）。生成文本仅供医学专业人员结构化排版、教学及临床信息学研究参考，不构成医疗诊断设备，临床报告须由执业医师独立审核签发。
     </div>
 
-    <section class="grid-2" aria-label="在线试玩入口">
+    <section class="stats-bar">
+      <div class="stat-box"><div class="stat-num">5 大部位</div><div class="stat-lbl">胸 / 膝 / 颅 / 腰 / 上腹（P0 就绪）</div></div>
+      <div class="stat-box"><div class="stat-num">75 个病种</div><div class="stat-lbl">每部位完整 Top 15 常见多发病</div></div>
+      <div class="stat-box"><div class="stat-num">375 条阴性</div><div class="stat-lbl">逐条支持核查与一键阴转阳联动</div></div>
+      <div class="stat-box"><div class="stat-num">150+ 规则</div><div class="stat-lbl">跨病种逻辑冲突自动屏蔽与去重</div></div>
+    </section>
+
+    <h2 class="section-title">核心 5 大部位独立试玩与离线下载（P0 已就绪）</h2>
+    <section class="grid-cards">
       <article class="card">
-        <div class="card-head">
-          <span class="badge">CHEST CT</span>
-          <span class="meta">L1 7模块 · Top 5 病种 · 25条鉴别阴性</span>
-        </div>
-        <h2>胸部 CT 辅助报告工作台</h2>
-        <p>
-          支持平扫 / 增强 / 低剂量筛查（LDCT）底板与「正常（未见明显异常）」模式，支持多病种组合（如高危肺结节 + COPD 肺气肿）并自动屏蔽跨病种冲突阴性。
-        </p>
-        <div class="tags">
-          <span class="tag">高危肺结节 / 肺癌</span>
-          <span class="tag">社区获得性肺炎</span>
-          <span class="tag">肺结核</span>
-          <span class="tag">支气管扩张</span>
-          <span class="tag">COPD / 肺大疱</span>
-        </div>
+        <div class="card-head"><span class="badge">CHEST CT</span><span class="meta">7 模块 · Top 15 · 75 条阴性</span></div>
+        <h3>胸部 CT 工作台</h3>
+        <p>覆盖平扫 / 增强 / LDCT / 肺动脉与主动脉 CTA，含肺结节分期、肺炎、结核、气胸、肺栓塞及主动脉夹层危急值排查。</p>
+        <div class="tags"><span class="tag">肺结节/中央型肺癌</span><span class="tag">肺炎/结核/脓肿/真菌</span><span class="tag">COPD/支扩/ILD</span><span class="tag">气胸/PE/主动脉夹层</span></div>
         <div class="card-actions">
-          <a class="btn btn-primary" href="./chest-ct.html">▶ 在线试玩胸部 CT Demo</a>
-          <a class="btn btn-ghost" href="./chest-ct.html" download="ChestCT_RadDraft_Demo.html">下载单文件离线版</a>
+          <a class="btn btn-primary" href="./chest-ct.html">▶ 在线试玩</a>
+          <a class="btn btn-ghost" href="./chest-ct.html" download="ChestCT_RadDraft_Demo.html">下载离线版</a>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-head">
-          <span class="badge">KNEE CT &amp; MRI</span>
-          <span class="meta">L1 8模块 · 15 常见病 · 75条鉴别阴性</span>
-        </div>
-        <h2>膝关节 CT / MRI 辅助报告工作台</h2>
-        <p>
-          内置左右侧别联动与 CT/MRI 术语自适应切换，支持 15 个骨肌高频病种多选合并（内置「不幸三联征」「OA+腘窝囊肿」「CT 胫骨平台骨折」一键试跑）与 38 条跨病种防冲突规则。
-        </p>
-        <div class="tags">
-          <span class="tag">半月板撕裂</span>
-          <span class="tag">ACL / PCL / MCL</span>
-          <span class="tag">骨关节炎 / 髌骨软化</span>
-          <span class="tag">胫骨平台 / 髌骨骨折</span>
-          <span class="tag">腘窝囊肿 / 滑膜炎 / OCD / 骨肿瘤</span>
-        </div>
+        <div class="card-head"><span class="badge">KNEE CT &amp; MRI</span><span class="meta">8 模块 · Top 15 · 75 条阴性</span></div>
+        <h3>膝关节 CT / MRI 工作台</h3>
+        <p>侧别联动与 CT/MRI 术语自适应，内置「不幸三联征」「OA+腘窝囊肿」「CT 胫骨平台骨折」一键试跑。</p>
+        <div class="tags"><span class="tag">半月板/ACL/PCL/MCL</span><span class="tag">髌骨脱位/Hoffa</span><span class="tag">OA/髌骨软化</span><span class="tag">平台骨折/Baker/OCD/骨肿瘤</span></div>
         <div class="card-actions">
-          <a class="btn btn-primary" href="./knee-ct-mri.html">▶ 在线试玩膝关节 Demo</a>
-          <a class="btn btn-ghost" href="./knee-ct-mri.html" download="Knee_CT_MRI_RadDraft_Demo.html">下载单文件离线版</a>
+          <a class="btn btn-primary" href="./knee-ct-mri.html">▶ 在线试玩</a>
+          <a class="btn btn-ghost" href="./knee-ct-mri.html" download="Knee_CT_MRI_RadDraft_Demo.html">下载离线版</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="badge">BRAIN CT &amp; MRI</span><span class="meta">8 模块 · Top 15 · 75 条阴性</span></div>
+        <h3>头颅 CT / MRI 工作台</h3>
+        <p>覆盖急诊 CT 平扫、MRI+DWI 与 CTA，严格落实脑梗死溶栓排出血、中线脑疝、脑积水与颅内占位鉴别。</p>
+        <div class="tags"><span class="tag">急性脑梗/脑出血/SAH</span><span class="tag">EDH/SDH/CVST</span><span class="tag">脑膜瘤/胶质瘤/转移/垂体</span><span class="tag">脑脓肿/外伤/蛛网膜囊肿</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./brain-ct-mri.html">▶ 在线试玩</a>
+          <a class="btn btn-ghost" href="./brain-ct-mri.html" download="Brain_CT_MRI_RadDraft_Demo.html">下载离线版</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="badge">LUMBAR MRI</span><span class="meta">7 模块 · Top 15 · 75 条阴性</span></div>
+        <h3>腰椎 MRI（含 CT）工作台</h3>
+        <p>支持 L1/2–L5/S1 节段快选，覆盖马尾综合征急诊红线、OVCF 良恶性骨折鉴别、Modic I vs 感染及脊柱结核。</p>
+        <div class="tags"><span class="tag">间盘突出/椎管狭窄/滑脱</span><span class="tag">Modic/HIZ</span><span class="tag">OVCF/爆裂骨折</span><span class="tag">脊柱炎/结核/转移/神经鞘瘤</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./lumbar-mri.html">▶ 在线试玩</a>
+          <a class="btn btn-ghost" href="./lumbar-mri.html" download="Lumbar_MRI_RadDraft_Demo.html">下载离线版</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="badge">UPPER ABDOMEN</span><span class="meta">8 模块 · Top 15 · 75 条阴性</span></div>
+        <h3>上腹部 CT / MRI 工作台</h3>
+        <p>覆盖 CT 三期增强与 MRI+MRCP，融入 LI-RADS、CTSI、NCCN 胰腺癌 SMA/SMV 血管可切除性与京都 IPMN 规范。</p>
+        <div class="tags"><span class="tag">HCC/血管瘤/转移/FNH</span><span class="tag">肝硬化/脂肪肝/肝脓肿</span><span class="tag">胆囊炎/胆总管结石/ICC</span><span class="tag">胰腺炎/胰腺癌/IPMN/肾上腺</span></div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="./upper-abdomen.html">▶ 在线试玩</a>
+          <a class="btn btn-ghost" href="./upper-abdomen.html" download="UpperAbdomen_CT_MRI_RadDraft_Demo.html">下载离线版</a>
+        </div>
+      </article>
+
+      <article class="card" style="border-color:rgba(167,139,250,0.4);">
+        <div class="card-head"><span class="badge" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);">RESEARCH EVAL</span><span class="meta" style="color:var(--violet);background:var(--violet-soft);">临床对照评测套件</span></div>
+        <h3>多中心对照研究评估脚本</h3>
+        <p>工作台内置「🔬 科研模式」一键计时并导出 JSONL；配套零依赖 Python 评测脚本自动计算耗时 Wilcoxon p 值、否定敏感阴性覆盖率、假阴性幻觉率、逻辑矛盾率与专家 Weighted Kappa。</p>
+        <div class="tags"><span class="tag">3 臂随机交叉对照</span><span class="tag">否定语境召回率</span><span class="tag">假阴性幻觉检出</span><span class="tag">论文 Table 1-4 直出</span></div>
+        <div class="card-actions">
+          <a class="btn btn-ghost" style="flex:1;" href="./all-in-one.html">在工作台体验「🔬 科研模式」</a>
         </div>
       </article>
     </section>
 
-    <section class="principles" aria-label="核心设计原则">
-      <div class="p-item">
-        <h3>1. 防阴性幻觉核查机制</h3>
-        <p>鉴别诊断与并发症阴性项默认标为「待核查」，需医师对照影像显性确认；任意一项可一键「改为阳性」联动改写所见与印象。</p>
-      </div>
-      <div class="p-item">
-        <h3>2. 诊断印象纯阳性规范</h3>
-        <p>详尽鉴别阴性严格写在【影像所见】中，【诊断印象】仅输出阳性诊断与临床建议；仅在完全正常时输出「未见明显异常」。</p>
-      </div>
-      <div class="p-item">
-        <h3>3. 多病种无冲突融合</h3>
-        <p>当患者多种疾病共存时，系统自动按解剖模块替换底板、屏蔽跨病种自相矛盾的阴性句，并对重复检查项自动合并去重。</p>
-      </div>
-      <div class="p-item">
-        <h3>4. 严禁编造测量数值</h3>
-        <p>凡未录入的病灶大小、塌陷深度或移位距离，一律输出红色高亮 <code>[__]mm</code> 占位符提醒，杜绝模型胡编尺寸。</p>
+    <section class="roadmap-box">
+      <h2 class="section-title" style="margin-top:0;">全身 7 大亚专业 / 25 个检查单元扩展注册表（已原生预留插槽）</h2>
+      <div class="roadmap-grid">
+        <div class="rm-col"><h4>P0 核心（已上线 5/5）</h4><p>胸部 CT · 膝关节 CT/MRI · 头颅 CT/MRI · 腰椎 MRI · 上腹部 CT/MRI</p></div>
+        <div class="rm-col"><h4>P1 高频规划（10 单元）</h4><p>心脏冠脉 CTA (CAD-RADS) · 下腹急腹症 CT · 肩关节 · 髋/骨盆 · 踝关节 · 颈部 · 颈椎 · 泌尿系 CTU · 女/男性盆腔 · 乳腺</p></div>
+        <div class="rm-col"><h4>P2 专科进阶（10 单元）</h4><p>肘/腕/手足小关节 · 五官（鼻窦/眼眶/颞骨） · 垂体鞍区 · 胸椎 · 心脏 CMR · 直肠/肛瘘 · 长骨占位 · 外周 CTA/DR</p></div>
       </div>
     </section>
 
-    <footer>
-      <p>
-        MIT Open Source · 欢迎影像科医师与开发者共同扩展更多部位（头颅 MRI、腰椎、上腹部 CT 等）知识库 Schema。
-      </p>
-    </footer>
+    <footer>MIT Open Source · RadDraft v2.0 · 欢迎放射科医师通过 GitHub Issue / PR 共建更多部位临床知识库 Schema</footer>
   </main>
 </body>
 </html>

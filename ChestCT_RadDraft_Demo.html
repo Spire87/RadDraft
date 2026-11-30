@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChestCT RadDraft · 胸部 CT 辅助报告与鉴别阴性工作台</title>
+  <title>RadDraft v2.0 · 放射科结构化报告与鉴别阴性核查工作台</title>
   <style>
 :root {
   --bg-canvas: #0b111b;
@@ -26,6 +26,8 @@
   --amber-soft: rgba(245, 158, 11, 0.14);
   --rose: #f43f5e;
   --rose-soft: rgba(244, 63, 94, 0.15);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.14);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -56,13 +58,13 @@
   --amber-soft: rgba(217, 119, 6, 0.12);
   --rose: #e11d48;
   --rose-soft: rgba(225, 29, 72, 0.1);
+  --violet: #7c3aed;
+  --violet-soft: rgba(124, 58, 237, 0.1);
 
   --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   margin: 0;
@@ -81,43 +83,44 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 18px;
+  gap: 12px;
+  padding: 9px 16px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 25;
   flex-wrap: wrap;
 }
 
 .topbar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .brand-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  min-width: 44px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
   background: linear-gradient(135deg, var(--accent-strong), #2563eb);
   color: #fff;
   font-weight: 800;
-  font-size: 14px;
+  font-size: 12px;
   display: grid;
   place-items: center;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   flex-shrink: 0;
 }
 
 .topbar-brand h1 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .tag-mvp {
@@ -131,21 +134,21 @@ html, body {
 
 .subtitle {
   margin: 0;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-secondary);
 }
 
 .topbar-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .control-group {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -153,15 +156,16 @@ html, body {
 }
 
 .control-label {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .select-compact {
   background: transparent;
   border: none;
   color: var(--text-primary);
-  font-size: 13px;
+  font-size: 12.5px;
   font-family: inherit;
   outline: none;
   cursor: pointer;
@@ -175,13 +179,13 @@ html, body {
 .toggle-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
   color: var(--text-secondary);
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 5px 10px;
+  padding: 4px 9px;
   cursor: pointer;
   user-select: none;
 }
@@ -191,30 +195,118 @@ html, body {
   margin: 0;
 }
 
+/* Anatomy Switcher Bar (for multi-anatomy / all-in-one builds) */
+.anatomy-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  flex-wrap: wrap;
+}
+
+.anatomy-tab {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.anatomy-tab:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.anatomy-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.anatomy-count {
+  font-size: 10.5px;
+  opacity: 0.8;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+/* Research Telemetry Strip */
+.research-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--violet-soft);
+  border-bottom: 1px solid rgba(167, 139, 250, 0.35);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.research-fields {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.research-fields input, .research-fields select {
+  width: auto;
+  padding: 3px 7px;
+  font-size: 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  color: var(--text-primary);
+}
+
+.timer-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--violet);
+  background: var(--bg-panel);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
 /* Main 3-Column Workbench */
 .workbench {
   display: grid;
   grid-template-columns: minmax(320px, 1.05fr) minmax(340px, 1.05fr) minmax(380px, 1.25fr);
   gap: 14px;
   padding: 14px;
-  height: calc(100vh - 61px);
-  min-height: 620px;
+  height: calc(100vh - 104px);
+  min-height: 600px;
+}
+
+.workbench.single-anatomy {
+  height: calc(100vh - 60px);
 }
 
 @media (max-width: 1200px) {
-  .workbench {
+  .workbench, .workbench.single-anatomy {
     grid-template-columns: 1fr 1fr;
     height: auto;
   }
-  .panel-preview {
-    grid-column: 1 / -1;
-  }
+  .panel-preview { grid-column: 1 / -1; }
 }
 
 @media (max-width: 820px) {
-  .workbench {
-    grid-template-columns: 1fr;
-  }
+  .workbench, .workbench.single-anatomy { grid-template-columns: 1fr; }
 }
 
 .panel {
@@ -232,7 +324,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   flex-shrink: 0;
@@ -260,7 +352,7 @@ html, body {
 }
 
 .panel-body {
-  padding: 14px;
+  padding: 13px 14px;
   overflow-y: auto;
   flex: 1;
 }
@@ -275,20 +367,15 @@ html, body {
 }
 
 /* Sections & Inputs */
-.section-block {
-  margin-bottom: 16px;
-}
-
-.section-block:last-child {
-  margin-bottom: 0;
-}
+.section-block { margin-bottom: 15px; }
+.section-block:last-child { margin-bottom: 0; }
 
 .block-label-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .block-label {
@@ -309,95 +396,59 @@ html, body {
   color: var(--accent);
 }
 
-.slot-disease-group {
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 10px;
-  background: rgba(56, 189, 248, 0.03);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.slot-disease-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px dashed var(--border-subtle);
-}
-
-.slot-disease-title {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.neg-disease-banner {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-primary);
-  background: var(--bg-input);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  margin-top: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.neg-card.state-auto_conflict {
-  opacity: 0.65;
-  border-left: 3px solid var(--border-strong);
-  background: rgba(148, 163, 184, 0.06);
-}
-
-.conflict-tag {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--amber);
-  background: var(--amber-soft);
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-top: 6px;
-}
-
-.dedupe-tag {
-  display: inline-block;
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-}
-
 .inline-actions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+.cat-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.cat-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-family: inherit;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cat-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.disease-search {
+  margin-bottom: 7px;
+  font-size: 12.5px !important;
+  padding: 6px 9px !important;
+}
+
 .pill-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .disease-pill {
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: var(--radius-sm);
-  font-size: 12.5px;
+  font-size: 12px;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.14s ease;
 }
 
 .disease-pill:hover {
@@ -412,6 +463,39 @@ html, body {
   font-weight: 600;
 }
 
+.mod-tag {
+  font-size: 10px;
+  opacity: 0.78;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.combo-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.combo-chip {
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.combo-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 textarea, input[type="text"], input[type="url"], input[type="password"] {
   width: 100%;
   background: var(--bg-input);
@@ -419,7 +503,7 @@ textarea, input[type="text"], input[type="url"], input[type="password"] {
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   padding: 8px 10px;
   line-height: 1.5;
   transition: border-color 0.15s ease;
@@ -448,11 +532,36 @@ textarea:focus, input:focus {
   gap: 10px;
 }
 
+.slot-disease-group {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: rgba(56, 189, 248, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-disease-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.slot-disease-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .slot-item {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 9px 10px;
+  padding: 8px 10px;
 }
 
 .slot-item.missing-required {
@@ -472,14 +581,8 @@ textarea:focus, input:focus {
   color: var(--text-secondary);
 }
 
-.req-badge {
-  font-size: 11px;
-  color: var(--rose);
-}
-
-.req-badge.ok {
-  color: var(--teal);
-}
+.req-badge { font-size: 11px; color: var(--rose); }
+.req-badge.ok { color: var(--teal); }
 
 .quick-options {
   display: flex;
@@ -520,7 +623,6 @@ textarea:focus, input:focus {
   color: var(--text-secondary);
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s ease;
 }
 
 .incidental-chip.active {
@@ -530,7 +632,7 @@ textarea:focus, input:focus {
   font-weight: 600;
 }
 
-/* Middle Column: Safety Banner & Negatives */
+/* Middle Column */
 .progress-badge {
   font-size: 12px;
   font-weight: 600;
@@ -550,7 +652,7 @@ textarea:focus, input:focus {
   padding: 10px 14px;
   background: var(--amber-soft);
   border-bottom: 1px solid rgba(245, 158, 11, 0.25);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-primary);
   flex-shrink: 0;
 }
@@ -558,26 +660,35 @@ textarea:focus, input:focus {
 .safety-actions {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 7px;
   flex-wrap: wrap;
 }
 
 .negatives-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+}
+
+.neg-disease-banner {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .neg-group-title {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  margin: 4px 0 2px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  margin: 4px 0 1px;
 }
 
 .neg-card {
@@ -585,36 +696,16 @@ textarea:focus, input:focus {
   background: var(--bg-elevated);
   border-radius: var(--radius-md);
   padding: 10px 12px;
-  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.neg-card.state-unverified_neg {
-  border-left: 3px solid var(--amber);
-}
-
-.neg-card.state-verified_neg {
-  border-left: 3px solid var(--teal);
-}
-
-.neg-card.state-flipped_pos {
-  border-left: 3px solid var(--rose);
-  background: rgba(244, 63, 94, 0.06);
-}
-
-.neg-card.state-skipped {
-  opacity: 0.52;
-  border-left: 3px solid var(--border-strong);
-}
-
-.neg-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
+.neg-card.state-unverified_neg { border-left: 3px solid var(--amber); }
+.neg-card.state-verified_neg { border-left: 3px solid var(--teal); }
+.neg-card.state-flipped_pos { border-left: 3px solid var(--rose); background: rgba(244, 63, 94, 0.06); }
+.neg-card.state-skipped { opacity: 0.52; border-left: 3px solid var(--border-strong); }
+.neg-card.state-auto_conflict { opacity: 0.65; border-left: 3px solid var(--border-strong); background: rgba(148, 163, 184, 0.06); }
 
 .neg-intent {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--accent);
   background: var(--accent-soft);
   padding: 1px 7px;
@@ -623,16 +714,38 @@ textarea:focus, input:focus {
   margin-bottom: 4px;
 }
 
+.dedupe-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+.conflict-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
 .neg-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   margin: 0;
   color: var(--text-primary);
 }
 
 .neg-desc {
-  margin: 5px 0 9px;
-  font-size: 12.5px;
+  margin: 4px 0 8px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
@@ -648,49 +761,23 @@ textarea:focus, input:focus {
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-family: inherit;
   padding: 5px 9px;
   cursor: pointer;
   border-right: 1px solid var(--border-subtle);
-  transition: all 0.12s ease;
 }
 
-.tri-btn:last-child {
-  border-right: none;
-}
-
-.tri-btn:hover {
-  color: var(--text-primary);
-}
-
-.tri-btn.active-verified {
-  background: var(--teal);
-  color: #fff;
-  font-weight: 600;
-}
-
-.tri-btn.active-unverified {
-  background: var(--amber);
-  color: #111;
-  font-weight: 600;
-}
-
-.tri-btn.active-positive {
-  background: var(--rose);
-  color: #fff;
-  font-weight: 600;
-}
-
-.tri-btn.active-skipped {
-  background: var(--border-strong);
-  color: var(--text-primary);
-  font-weight: 600;
-}
+.tri-btn:last-child { border-right: none; }
+.tri-btn:hover { color: var(--text-primary); }
+.tri-btn.active-verified { background: var(--teal); color: #fff; font-weight: 600; }
+.tri-btn.active-unverified { background: var(--amber); color: #111; font-weight: 600; }
+.tri-btn.active-positive { background: var(--rose); color: #fff; font-weight: 600; }
+.tri-btn.active-skipped { background: var(--border-strong); color: var(--text-primary); font-weight: 600; }
 
 .flip-editor {
-  margin-top: 9px;
-  padding-top: 9px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px dashed var(--border-strong);
 }
 
@@ -702,7 +789,7 @@ textarea:focus, input:focus {
   margin-bottom: 4px;
 }
 
-/* Right Column: Preview */
+/* Right Column */
 .view-tabs {
   display: inline-flex;
   background: var(--bg-input);
@@ -733,7 +820,7 @@ textarea:focus, input:focus {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 8px 14px;
+  padding: 7px 14px;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 12px;
   background: var(--bg-panel);
@@ -747,32 +834,21 @@ textarea:focus, input:focus {
   font-size: 11.5px;
 }
 
-.val-pill.ok {
-  background: var(--teal-soft);
-  color: var(--teal);
-}
-
-.val-pill.warn {
-  background: var(--amber-soft);
-  color: var(--amber);
-}
-
-.val-pill.danger {
-  background: var(--rose-soft);
-  color: var(--rose);
-}
+.val-pill.ok { background: var(--teal-soft); color: var(--teal); }
+.val-pill.warn { background: var(--amber-soft); color: var(--amber); }
+.val-pill.danger { background: var(--rose-soft); color: var(--rose); }
 
 .report-sheet {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .report-section {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 11px 13px;
 }
 
 .report-section-head {
@@ -780,7 +856,7 @@ textarea:focus, input:focus {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .report-section-head h3 {
@@ -790,22 +866,8 @@ textarea:focus, input:focus {
   color: var(--accent);
 }
 
-.mini-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.mini-check input {
-  margin: 0;
-  accent-color: var(--accent);
-}
-
 .report-text {
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.75;
   color: var(--text-primary);
   white-space: pre-wrap;
@@ -813,108 +875,45 @@ textarea:focus, input:focus {
 
 .guideline-note {
   margin-top: 8px;
-  padding-top: 8px;
+  padding-top: 7px;
   border-top: 1px dashed var(--border-subtle);
   font-size: 11.5px;
   color: var(--text-muted);
 }
 
-/* Semantic Highlight Spans */
-.hl-enabled .seg-pos {
-  background: var(--accent-soft);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.45);
-  border-radius: 3px;
-  padding: 0 2px;
-}
-
-.hl-enabled .seg-neg-verified {
-  background: var(--teal-soft);
-  border-bottom: 1px solid rgba(16, 185, 129, 0.45);
-  border-radius: 3px;
-  padding: 0 2px;
-}
-
-.hl-enabled .seg-neg-unverified {
-  background: var(--amber-soft);
-  border-bottom: 1px dashed var(--amber);
-  border-radius: 3px;
-  padding: 0 2px;
-}
-
-.hl-enabled .seg-flip-pos {
-  background: var(--rose-soft);
-  border-bottom: 1px solid rgba(244, 63, 94, 0.5);
-  border-radius: 3px;
-  padding: 0 2px;
-}
-
-.seg-placeholder {
-  background: var(--rose);
-  color: #fff;
-  font-weight: 700;
-  padding: 0 5px;
-  border-radius: 4px;
-  font-size: 12.5px;
-}
+.hl-enabled .seg-pos { background: var(--accent-soft); border-bottom: 1px solid rgba(56, 189, 248, 0.45); border-radius: 3px; padding: 0 2px; }
+.hl-enabled .seg-neg-verified { background: var(--teal-soft); border-bottom: 1px solid rgba(16, 185, 129, 0.45); border-radius: 3px; padding: 0 2px; }
+.hl-enabled .seg-neg-unverified { background: var(--amber-soft); border-bottom: 1px dashed var(--amber); border-radius: 3px; padding: 0 2px; }
+.hl-enabled .seg-flip-pos { background: var(--rose-soft); border-bottom: 1px solid rgba(244, 63, 94, 0.5); border-radius: 3px; padding: 0 2px; }
+.seg-placeholder { background: var(--rose); color: #fff; font-weight: 700; padding: 0 5px; border-radius: 4px; font-size: 12px; }
 
 .legend-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 11px;
   font-size: 11.5px;
   color: var(--text-muted);
-  padding: 2px 2px 6px;
 }
 
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .dot-pos { background: var(--accent); }
 .dot-neg { background: var(--teal); }
 .dot-unverified { background: var(--amber); }
 .dot-flip { background: var(--rose); }
 .dot-slot { background: var(--rose); border-radius: 2px; }
 
-.editable-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.edit-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.mono-edit {
-  font-size: 13.5px;
-  line-height: 1.65;
-}
-
-.edit-actions-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.editable-sheet { display: flex; flex-direction: column; gap: 9px; }
+.edit-label { font-size: 12px; font-weight: 700; color: var(--accent); }
+.mono-edit { font-size: 13px; line-height: 1.65; }
+.edit-actions-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
 .preview-footer {
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   display: flex;
-  gap: 10px;
+  gap: 9px;
   flex-shrink: 0;
 }
 
@@ -923,106 +922,37 @@ textarea:focus, input:focus {
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 6px 11px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.14s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
 }
 
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-primary {
-  background: var(--accent-strong);
-  color: #fff;
-}
-
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(1.1);
-}
-
-.btn-secondary {
-  background: var(--bg-elevated);
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-
-.btn-secondary:hover:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.btn-teal {
-  background: var(--teal);
-  color: #fff;
-}
-
-.btn-teal:hover:not(:disabled) {
-  filter: brightness(1.08);
-}
-
-.btn-ghost {
-  background: transparent;
-  border-color: var(--border-subtle);
-  color: var(--text-secondary);
-}
-
-.btn-ghost:hover:not(:disabled) {
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-
-.btn-icon {
-  padding: 6px 9px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-}
-
-.btn-lg {
-  flex: 1;
-  padding: 10px 14px;
-  font-size: 13.5px;
-}
-
-.btn-sm {
-  padding: 5px 10px;
-  font-size: 12px;
-}
-
-.btn-xs {
-  padding: 3px 8px;
-  font-size: 11.5px;
-}
-
-.btn-link {
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  font-size: 12px;
-  font-family: inherit;
-  padding: 0;
-  cursor: pointer;
-}
-
-.btn-link:hover {
-  text-decoration: underline;
-}
-
-.btn-link.muted {
-  color: var(--text-muted);
-}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--accent-strong); color: #fff; }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+.btn-secondary { background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-violet { background: var(--violet); color: #fff; }
+.btn-ghost { background: transparent; border-color: var(--border-subtle); color: var(--text-secondary); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text-primary); }
+.btn-icon { padding: 5px 8px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-primary); }
+.btn-lg { flex: 1; padding: 9px 14px; font-size: 13.5px; }
+.btn-sm { padding: 4px 9px; font-size: 12px; }
+.btn-xs { padding: 3px 8px; font-size: 11.5px; }
+.btn-link { border: none; background: transparent; color: var(--accent); font-size: 12px; font-family: inherit; padding: 0; cursor: pointer; }
+.btn-link:hover { text-decoration: underline; }
+.btn-link.muted { color: var(--text-muted); }
 
 /* Modals */
 dialog.modal {
-  width: min(760px, 92vw);
+  width: min(780px, 92vw);
   max-height: 86vh;
   background: var(--bg-panel);
   color: var(--text-primary);
@@ -1041,28 +971,14 @@ dialog.modal::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 13px 16px;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
 }
 
-.modal-header h3 {
-  margin: 0;
-  font-size: 15px;
-}
-
-.modal-body {
-  padding: 16px;
-  overflow-y: auto;
-  max-height: calc(86vh - 60px);
-}
-
-.modal-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
+.modal-header h3 { margin: 0; font-size: 15px; }
+.modal-body { padding: 15px 16px; overflow-y: auto; max-height: calc(86vh - 58px); }
+.modal-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 
 .code-viewer {
   background: var(--bg-input);
@@ -1077,36 +993,14 @@ dialog.modal::backdrop {
   color: var(--text-primary);
 }
 
-.form-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.form-stack { display: flex; flex-direction: column; gap: 11px; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 6px; }
+.hidden { display: none !important; }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding-top: 6px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* Toast */
 .toast {
   position: fixed;
-  bottom: 22px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: #0f172a;
@@ -1122,27 +1016,25 @@ dialog.modal::backdrop {
   z-index: 100;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
 }
-
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-brand">
-      <div class="brand-badge">CT</div>
+      <div id="brandBadge" class="brand-badge">RAD</div>
       <div>
-        <h1>ChestCT RadDraft <span class="tag-mvp">MVP</span></h1>
-        <p class="subtitle">初步诊断 → 结构化所见 + 鉴别阴性核查 + 规范诊断印象</p>
+        <h1><span id="brandTitle">RadDraft</span> <span id="brandTag" class="tag-mvp">v2.0</span></h1>
+        <p id="brandSubtitle" class="subtitle">初步诊断 → 结构化所见 + 鉴别阴性核查 + 纯阳性诊断印象</p>
       </div>
     </div>
 
     <div class="topbar-controls">
-      <label class="control-group" title="检查扫描方式">
-        <span class="control-label">扫描</span>
+      <div id="contextSelectors" class="topbar-controls"></div>
+
+      <label class="control-group" title="检查模态与扫描协议（自动切换 CT / MRI 底板术语）">
+        <span class="control-label">检查</span>
         <select id="protocolSelect" class="select-compact"></select>
       </label>
 
@@ -1151,64 +1043,93 @@ dialog.modal::backdrop {
         <select id="styleSelect" class="select-compact"></select>
       </label>
 
-      <label class="toggle-chip" title="在预览中高亮区分阳性描述、鉴别阴性与占位符">
+      <label class="toggle-chip" title="高亮区分阳性核心、鉴别阴性与占位符">
         <input type="checkbox" id="highlightToggle" checked />
         <span>语义高亮</span>
       </label>
 
-      <button type="button" id="schemaModalBtn" class="btn btn-ghost">查看 Schema</button>
-      <button type="button" id="settingsModalBtn" class="btn btn-ghost">风格 &amp; LLM</button>
+      <button type="button" id="researchModeBtn" class="btn btn-ghost" title="开启临床对照研究计时与 JSONL 评测日志采集">🔬 科研模式</button>
+      <button type="button" id="schemaModalBtn" class="btn btn-ghost">Schema</button>
+      <button type="button" id="settingsModalBtn" class="btn btn-ghost">LLM</button>
       <button type="button" id="themeToggleBtn" class="btn btn-icon" aria-label="切换暗色/亮色阅片模式" title="切换阅片室暗色/亮色模式">☀</button>
     </div>
   </header>
 
-  <main class="workbench">
-    <!-- 左栏：初步诊断输入 & 阳性槽位 -->
+  <!-- 多部位切换条（单部位独立打包版自动隐藏） -->
+  <nav id="anatomyBar" class="anatomy-bar hidden" aria-label="切换解剖部位"></nav>
+
+  <!-- 科研评测计时条（默认隐藏，点击顶部「科研模式」展开） -->
+  <div id="researchBar" class="research-bar hidden">
+    <div class="research-fields">
+      <strong>🔬 临床对照评测采集</strong>
+      <input type="text" id="resCenterId" value="Center_01" placeholder="中心编号" style="width:90px" />
+      <input type="text" id="resReaderId" value="Reader_01" placeholder="医师编号" style="width:92px" />
+      <select id="resSeniority" title="医师年资分层">
+        <option value="resident">规培/住院医</option>
+        <option value="attending">主治医师</option>
+        <option value="senior">副高及以上</option>
+      </select>
+      <select id="resArm" title="研究分组">
+        <option value="C_RadDraft">实验组 C (RadDraft)</option>
+        <option value="A_Manual">对照组 A (传统手工)</option>
+        <option value="B_RawLLM">对照组 B (纯通用LLM)</option>
+      </select>
+      <input type="text" id="resCaseId" value="CASE_001" placeholder="脱敏病例号" style="width:96px" />
+      <span id="resTimerBadge" class="timer-badge">00:00</span>
+    </div>
+    <div class="inline-actions">
+      <button type="button" id="resStartCaseBtn" class="btn btn-xs btn-violet">▶ 开始/重置本例计时</button>
+      <button type="button" id="resRecordCaseBtn" class="btn btn-xs btn-teal">✓ 结束并记录本例 (<span id="resLoggedCount">0</span>)</button>
+      <button type="button" id="resExportJsonlBtn" class="btn btn-xs btn-secondary">⬇ 导出评测 JSONL</button>
+    </div>
+  </div>
+
+  <main id="workbenchMain" class="workbench">
+    <!-- 左栏：初步诊断与阳性征象 -->
     <section class="panel panel-input" aria-label="初步诊断与阳性征象">
       <div class="panel-header">
         <h2><span class="step-num">1</span> 初步诊断与阳性征象</h2>
-        <span class="privacy-pill" title="严禁输入患者姓名、住院号等个人隐私信息">零隐私脱敏模式</span>
+        <span class="privacy-pill" title="纯前端本地运行，严禁输入患者姓名、住院号等个人隐私">零隐私离线模式</span>
       </div>
 
       <div class="panel-body">
         <div class="section-block">
           <div class="block-label-row">
-            <span class="block-label">高频病种知识卡（Top 5 · 支持多选合并）<span id="selectedCountBadge" class="count-pill"></span></span>
+            <span class="block-label"><span id="diseaseListTitle">常见病知识卡（Top 15 · 多选合并）</span><span id="selectedCountBadge" class="count-pill"></span></span>
             <button type="button" id="loadDemoBtn" class="btn-link">填入已选病种示例</button>
           </div>
-          <div id="diseasePills" class="pill-grid" role="group" aria-label="多选胸部CT病种"></div>
+          <div id="categoryTabs" class="cat-filter-row" role="tablist" aria-label="按类别筛选病种"></div>
+          <input type="text" id="diseaseSearchInput" class="disease-search" placeholder="快速搜索病种名称或关键词..." />
+          <div id="diseasePills" class="pill-grid" role="group" aria-label="多选病种"></div>
+          <div id="comboPresets" class="combo-presets"></div>
         </div>
 
         <div class="section-block">
           <div class="block-label-row">
-            <label for="quickInput" class="block-label">一句话录入（自由短句 / 口述）</label>
+            <label for="quickInput" class="block-label">一句话录入（自由短句 / 支持多病种分句解析）</label>
             <div class="inline-actions">
-              <button type="button" id="voiceInputBtn" class="btn-link" title="使用浏览器语音输入">🎙 语音口述</button>
+              <button type="button" id="voiceInputBtn" class="btn-link" title="浏览器语音口述">🎙 语音口述</button>
               <button type="button" id="clearInputBtn" class="btn-link muted">清空</button>
             </div>
           </div>
-          <textarea
-            id="quickInput"
-            rows="3"
-            placeholder="例如：右肺上叶尖段 16mm 混杂磨玻璃结节，分叶、短毛刺、胸膜牵拉，初步考虑浸润性腺癌可能"
-          ></textarea>
+          <textarea id="quickInput" rows="3" placeholder="输入初步诊断与关键阳性征象，多病种可用分号隔开..."></textarea>
           <div class="input-action-row">
-            <button type="button" id="parseInputBtn" class="btn btn-primary">智能匹配病种并填充槽位</button>
-            <button type="button" id="customAiBtn" class="btn btn-secondary" title="面向Top 5以外病种，需配置本地Ollama或LLM API">自由病种 AI 生成</button>
+            <button type="button" id="parseInputBtn" class="btn btn-primary">智能匹配病种并提取槽位</button>
+            <button type="button" id="customAiBtn" class="btn btn-secondary">自由病种 AI 生成</button>
           </div>
-          <p id="parseHint" class="helper-text">输入后点击解析，自动识别病种、肺叶/段、毫米尺寸及征象；也可直接修改下方槽位实时联动。</p>
+          <p id="parseHint" class="helper-text">自动匹配病种、量化尺寸与上下文，跨病种冲突阴性自动屏蔽防矛盾。</p>
         </div>
 
         <div class="section-block">
           <div class="block-label-row">
-            <span class="block-label">核心阳性特征槽位（必填项未填将生成 [__] 占位符）</span>
+            <span class="block-label">核心阳性特征槽位（必填未填将自动生成 [__] 占位符）</span>
           </div>
           <div id="slotContainer" class="slot-list"></div>
         </div>
 
         <div class="section-block">
           <div class="block-label-row">
-            <span class="block-label">常见合并/附带征象（一键追加，无冲突）</span>
+            <span class="block-label">常见附带/伴随征象（一键追加，无冲突）</span>
           </div>
           <div id="incidentalChips" class="incidental-grid"></div>
         </div>
@@ -1219,11 +1140,11 @@ dialog.modal::backdrop {
     <section class="panel panel-negatives" aria-label="鉴别阴性核查清单">
       <div class="panel-header">
         <h2><span class="step-num">2</span> 鉴别阴性核查清单</h2>
-        <div id="verifyProgress" class="progress-badge">待核查 5/5</div>
+        <div id="verifyProgress" class="progress-badge">待核查</div>
       </div>
 
       <div class="safety-banner">
-        <strong>防漏诊核查机制：</strong>AI 不会静默编造未确认的阴性结果。请对照影像确认每条鉴别阴性，或一键切换为<strong>「改为阳性」</strong>联动改写结论。
+        <strong>防阴性幻觉核查机制：</strong>鉴别阴性详尽写入【影像所见】供鉴别排除，【诊断印象】严格不含阴性诊断。请逐项核阅确认，或一键<strong>「改为阳性」</strong>联动改写结论。
         <div class="safety-actions">
           <button type="button" id="confirmAllNegBtn" class="btn btn-sm btn-teal">✓ 我已核阅影像，全部确认阴性</button>
           <button type="button" id="resetNegBtn" class="btn btn-sm btn-ghost">重置核查状态</button>
@@ -1246,12 +1167,9 @@ dialog.modal::backdrop {
       <div id="validationBar" class="validation-bar"></div>
 
       <div class="panel-body preview-body">
-        <!-- 语义高亮视图 -->
         <div id="semanticView" class="report-sheet">
           <div class="report-section">
-            <div class="report-section-head">
-              <h3>【检查技术】</h3>
-            </div>
+            <div class="report-section-head"><h3>【检查技术】</h3></div>
             <div id="previewTechnique" class="report-text"></div>
           </div>
 
@@ -1281,15 +1199,14 @@ dialog.modal::backdrop {
           </div>
         </div>
 
-        <!-- 纯文本可编辑视图 -->
         <div id="editableView" class="editable-sheet hidden">
-          <p class="helper-text" id="editableHintText">可在此直接微调文字；点击底部「保存本次修改偏好」可记录修改意见，用于后续沉淀您的个人模板。</p>
+          <p class="helper-text" id="editableHintText">可在此直接微调文字；点击下方按钮保存或复制修改反馈。</p>
           <label class="edit-label" for="editFindings">【影像所见】（纯文本）</label>
           <textarea id="editFindings" rows="9" class="mono-edit"></textarea>
           <label class="edit-label" for="editImpression">【诊断印象】（纯文本）</label>
           <textarea id="editImpression" rows="5" class="mono-edit"></textarea>
-          <label class="edit-label" for="doctorComment">【给开发者的修改建议 / 漏掉的鉴别阴性】（选填）</label>
-          <textarea id="doctorComment" rows="2" placeholder="例如：肺结节这里建议补充胸膜凹陷的阴性描述；纵隔淋巴结短径阈值我们科室习惯写10mm..."></textarea>
+          <label class="edit-label" for="doctorComment">【修改建议 / 漏掉的鉴别阴性】（选填）</label>
+          <textarea id="doctorComment" rows="2" placeholder="写下你觉得需要增删的鉴别阴性或科室措辞习惯..."></textarea>
           <div class="edit-actions-row">
             <button type="button" id="syncFromAutoBtn" class="btn btn-xs btn-ghost">↺ 从左侧重新同步生成内容</button>
             <button type="button" id="saveFeedbackBtn" class="btn btn-xs btn-secondary">保存本次修改偏好</button>
@@ -1308,54 +1225,34 @@ dialog.modal::backdrop {
   <!-- Schema 查看弹窗 -->
   <dialog id="schemaDialog" class="modal">
     <div class="modal-header">
-      <h3>胸部 CT 知识库 Schema（L1 底板 &amp; L2 Top 5 病种）</h3>
+      <h3 id="schemaModalTitle">知识库 Schema 检视</h3>
       <button type="button" class="btn btn-icon close-modal" data-close="schemaDialog">✕</button>
     </div>
     <div class="modal-body">
       <div class="modal-tabs">
-        <button type="button" id="showL1Btn" class="btn btn-sm btn-primary">L1 正常底板 (chest_ct_l1_base.json)</button>
-        <button type="button" id="showL2Btn" class="btn btn-sm btn-ghost">L2 Top 5 病种 (chest_ct_top5_diseases.json)</button>
+        <button type="button" id="showL1Btn" class="btn btn-sm btn-primary">L1 标准底板</button>
+        <button type="button" id="showL2Btn" class="btn btn-sm btn-ghost">L2 Top 15 病种</button>
+        <button type="button" id="showRegBtn" class="btn btn-sm btn-ghost">全身 25 部位注册表</button>
       </div>
-      <p class="helper-text">直接修改项目目录 <code>schemas/</code> 下的 JSON 文件并刷新页面，即可实时扩充或定制病种与鉴别阴性库。</p>
       <pre id="schemaJsonView" class="code-viewer"></pre>
     </div>
   </dialog>
 
-  <!-- 个人风格与 LLM 设置弹窗 -->
+  <!-- LLM 设置弹窗 -->
   <dialog id="settingsDialog" class="modal">
     <div class="modal-header">
       <h3>个人报告风格 &amp; 可选 LLM 增强配置</h3>
       <button type="button" class="btn btn-icon close-modal" data-close="settingsDialog">✕</button>
     </div>
     <div class="modal-body form-stack">
-      <p class="helper-text">
-        <strong>说明：</strong>基础规则 + L1/L2 知识库模式<strong>完全离线、无需任何 API Key</strong> 即可使用。
-        若希望体验「AI 语境润色」或「Top 5 以外自由病种生成」，可配置本地 Ollama（如 <code>http://localhost:11434/v1</code>）或兼容 OpenAI 的模型接口。配置仅保存在当前浏览器本地。
-      </p>
-
-      <label class="field">
-        <span>API Base URL（支持本地 Ollama / DeepSeek / Qwen / OpenAI）</span>
-        <input type="url" id="llmBaseUrl" placeholder="http://localhost:11434/v1" />
-      </label>
-
-      <label class="field">
-        <span>Model 名称</span>
-        <input type="text" id="llmModel" placeholder="qwen2.5:14b / deepseek-chat / gpt-4o-mini" />
-      </label>
-
-      <label class="field">
-        <span>API Key（本地 Ollama 可留空）</span>
-        <input type="password" id="llmApiKey" placeholder="sk-...（本地模型可留空）" />
-      </label>
-
-      <label class="field">
-        <span>医生个人历史报告风格样本（Few-shot 参考，脱敏）</span>
-        <textarea id="personalStyleSample" rows="4" placeholder="粘贴 1-2 份医生本人平时最满意的脱敏报告片段，用于 AI 润色时对齐措辞习惯（如‘欠规整’、序号风格等）。"></textarea>
-      </label>
-
+      <p class="helper-text">基础 75 病种知识库模式<strong>完全离线、无需 API Key</strong>；如需 AI 语境润色或自由病种扩写，可配置本地 Ollama 或 OpenAI 兼容接口。</p>
+      <label class="field"><span>API Base URL</span><input type="url" id="llmBaseUrl" placeholder="http://localhost:11434/v1" /></label>
+      <label class="field"><span>Model 名称</span><input type="text" id="llmModel" placeholder="qwen2.5:14b / deepseek-chat" /></label>
+      <label class="field"><span>API Key（本地 Ollama 可留空）</span><input type="password" id="llmApiKey" placeholder="sk-..." /></label>
+      <label class="field"><span>医生个人历史报告风格样本（脱敏）</span><textarea id="personalStyleSample" rows="4" placeholder="粘贴脱敏历史报告片段以对齐措辞风格。"></textarea></label>
       <div class="modal-footer">
         <button type="button" id="saveSettingsBtn" class="btn btn-primary">保存设置</button>
-        <button type="button" class="btn btn-ghost close-modal" data-close="settingsDialog">取消</button>
+        <button type="button" id="closeSettingsBtn" class="btn btn-ghost close-modal" data-close="settingsDialog">取消</button>
       </div>
     </div>
   </dialog>
@@ -1363,118 +1260,54 @@ dialog.modal::backdrop {
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-window.__STANDALONE_SCHEMAS__ = {"l1_base": {"schema_version": "1.0.0", "modality": "CT", "anatomy": "Chest", "display_name": "胸部 CT 标准结构化底板 (L1)", "description": "按标准解剖模块拆分的胸部 CT 正常底板。阳性病变与鉴别阴性将按 module_id 进行定向替换或追加，避免与正常描述产生逻辑冲突。", "scan_protocols": {"plain": {"label": "胸部 CT 平扫", "technique_text": "行胸部多层螺旋 CT 容积平扫及薄层高分辨率重建（层厚 1.0–1.25mm）。", "normal_impression": "胸部 CT 平扫未见明显异常。"}, "enhanced": {"label": "胸部 CT 平扫 + 增强", "technique_text": "行胸部多层螺旋 CT 容积平扫及静脉团注碘对比剂多期增强扫描，并行薄层多平面重组（MPR）。", "normal_impression": "胸部 CT 平扫及增强扫描未见明显异常。"}, "low_dose": {"label": "胸部低剂量 CT 筛查 (LDCT)", "technique_text": "行胸部低剂量多层螺旋 CT 容积平扫及薄层重建，用于肺部病变筛查评估。", "normal_impression": "胸部低剂量 CT 筛查未见明显异常。"}}, "style_presets": {"standard": {"label": "标准规范版（推荐）", "description": "结构完整，鉴别阴性充分展开，适合日常质控与教学医院标准"}, "concise": {"label": "精炼高年资版", "description": "措辞凝练紧凑，重点突出阳性与核心排除项，适合高通量阅片"}}, "modules": [{"id": "lung_parenchyma", "order": 1, "title": "肺实质与纹理", "default_normal_standard": "双肺纹理清晰，走行自然，肺野透亮度正常，双肺实质内未见明显异常密度影。", "default_normal_concise": "双肺纹理清晰，实质内未见明确异常密度影。", "abnormal_prefix_note": "当存在肺部阳性病变时，替换此模块默认正常句，保留对“其余肺野”的阴性兜底描述。", "remaining_lung_normal": "其余肺野透亮度正常，未见明显异常密度影。"}, {"id": "trachea_bronchi", "order": 2, "title": "气管及支气管", "default_normal_standard": "气管及主、叶、段支气管居中通畅，管壁未见明显增厚，管腔内未见明显异常密度影。", "default_normal_concise": "气管及主要支气管通畅，管壁未见明显增厚。"}, {"id": "hilum_mediastinum", "order": 3, "title": "肺门及纵隔", "default_normal_standard": "双侧肺门形态、大小正常；纵隔居中，纵隔及双侧肺门未见明显肿大淋巴结。", "default_normal_concise": "纵隔居中，纵隔及双肺门未见明显肿大淋巴结。"}, {"id": "heart_great_vessels", "order": 4, "title": "心脏及大血管", "default_normal_standard": "心影形态、大小未见明显异常，主动脉及肺动脉走行、管径正常，心包未见明显增厚及积液。", "default_normal_concise": "心影及大血管形态、管径未见明显异常，心包无积液。"}, {"id": "pleura", "order": 5, "title": "胸膜及胸膜腔", "default_normal_standard": "双侧胸膜无明显增厚，双侧胸膜腔未见明显积液及游离气体影。", "default_normal_concise": "双侧胸膜无增厚，胸膜腔未见积液及气胸。"}, {"id": "thoracic_cage", "order": 6, "title": "胸廓及骨质", "default_normal_standard": "胸廓对称，胸壁软组织及扫描野内胸廓骨质未见明显骨质破坏或异常密度影。", "default_normal_concise": "胸廓对称，所见软组织及骨质未见明显异常。"}, {"id": "upper_abdomen", "order": 7, "title": "扫描野内上腹部", "default_normal_standard": "扫描野内所见上腹部实质脏器未见明显异常密度影。", "default_normal_concise": "扫描野内上腹部未见明确异常。"}], "normal_impression_default": "胸部 CT 平扫未见明显异常。"}, "l2_diseases": {"schema_version": "1.0.0", "modality": "CT", "anatomy": "Chest", "description": "胸部 CT Top 5 高频病种结构化知识库：包含阳性槽位、鉴别诊断阴性描述（仅写入【影像所见】）、阴转阳联动模板与纯阳性【诊断印象】规则。", "diseases": [{"id": "lung_nodule_suspicious_ca", "name": "孤立性肺结节 / 拟诊早期肺癌", "short_name": "高危肺结节 / 肺癌", "category": "肿瘤与结节", "keywords": ["结节", "磨玻璃", "ggn", "pggn", "mggn", "实性结节", "腺癌", "肺癌", "原位癌", "微浸润", "浸润性", "分叶", "毛刺", "占位", "肿块"], "demo_input": "右肺上叶尖段 16mm 混杂磨玻璃结节，分叶、短毛刺、胸膜牵拉，内见小空泡征，初步考虑浸润性腺癌可能", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "解剖部位（肺叶/肺段）", "placeholder": "如：右肺上叶尖段", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "size_mm", "label": "病灶大小（长径×短径/mm）", "placeholder": "如：16mm（实性成分约7mm）", "required": true, "default_empty": "[__]mm"}, {"key": "density_type", "label": "密度类型", "placeholder": "纯磨玻璃 / 混杂磨玻璃 / 实性", "options": ["混杂磨玻璃密度", "纯磨玻璃密度", "实性密度"], "required": true, "default_empty": "[__密度]"}, {"key": "margin_signs", "label": "边缘与邻近征象", "placeholder": "如：浅分叶、短毛刺、邻近胸膜牵拉凹陷", "required": false, "default_empty": "边界尚清，边缘欠光整"}, {"key": "internal_signs", "label": "内部征象/强化特征", "placeholder": "如：内见小空泡征、血管穿行/集束", "required": false, "default_empty": ""}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：浸润性腺癌可能 / 微浸润腺癌待排", "required": true, "default_empty": "恶性肿瘤性病变（早期肺癌）可能"}], "findings_template": "{location}见一{density_type}结节影，最大径约{size_mm}，{margin_signs}{internal_clause}。", "pertinent_negatives": [{"id": "pn_ca_tb_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别肺结核 / 炎性肉芽肿 / 机化性肺炎", "label": "周围无卫星灶/树芽征/片状渗出", "negative_text_standard": "病灶周围肺野清晰，未见明显卫星灶、树芽征及大片炎性渗出影。", "negative_text_concise": "周围未见卫星灶及炎性渗出。", "positive_override_template": "病灶周围可见多发细小卫星灶/树芽征及少许渗出影（提示炎性肉芽肿或结核需纳入重点鉴别）。", "positive_impression_addition": "周围伴卫星灶/渗出，炎性肉芽肿或结核不能完全除外"}, {"id": "pn_ca_hamartoma_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别肺错构瘤 / 陈旧良性钙化结节", "label": "病灶内无良性钙化及脂肪密度", "negative_text_standard": "病灶内部未见明确爆米花样、层状或弥漫性良性钙化，亦未见明确脂肪密度影。", "negative_text_concise": "病灶内未见良性钙化及脂肪密度影。", "positive_override_template": "病灶内可见爆米花样钙化及/或负 CT 值脂肪密度影（倾向良性错构瘤表现）。", "positive_impression_addition": "病灶内含良性钙化/脂肪成分，优先考虑良性病变（错构瘤可能）"}, {"id": "pn_ca_cavity_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "排除阻塞性肺不张及坏死空洞", "label": "无明显远端阻塞性肺炎及空洞液平", "negative_text_standard": "病灶内未见明显坏死空洞及气液平面，远端未见明确阻塞性肺炎或肺不张。", "negative_text_concise": "未见明显坏死空洞及远端阻塞性改变。", "positive_override_template": "病灶内可见偏心性不规则空洞形成，或伴远端阻塞性肺炎/肺不张。", "positive_impression_addition": "伴病灶内空洞/远端阻塞性改变"}, {"id": "pn_ca_lymph_nodes", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "N 分期初筛（排除肺门/纵隔淋巴结转移）", "label": "纵隔及肺门未见明显肿大淋巴结", "negative_text_standard": "双侧肺门及纵隔各区未见明显肿大淋巴结（短径均 < 10mm）。", "negative_text_concise": "纵隔及双肺门未见明显肿大淋巴结。", "positive_override_template": "纵隔 [__] 区及/或同侧肺门可见肿大淋巴结，较大者短径约 [__]mm，淋巴结转移待排。", "positive_impression_addition": "伴纵隔/肺门淋巴结肿大，转移待排"}, {"id": "pn_ca_pleura_bone", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "M 分期初筛（排除胸膜转移、胸水及骨/肾上腺转移）", "label": "无胸膜结节状增厚、胸腔积液及骨质破坏", "negative_text_standard": "双侧胸膜未见明显结节状增厚，双侧胸膜腔未见明显积液；扫描野内胸廓骨质及双侧肾上腺区未见明确转移征象。", "negative_text_concise": "未见胸膜结节、胸腔积液及扫描野内明确骨/肾上腺转移征象。", "positive_override_template": "同侧胸膜可见多发结节状增厚伴 [__] 量胸腔积液，胸膜转移待排。", "positive_impression_addition": "伴胸膜结节增厚及胸腔积液，警惕胸膜转移"}], "impression_rules": {"guideline_ref": "中华医学会《肺结节诊治中国专家共识》 / Lung-RADS / Fleischner 指南", "primary_template": "{location}{density_type}结节（大小约{size_mm}），伴{margin_summary}，考虑{prelim_dx}。", "recommendation": "建议结合临床及既往影像对比，必要时行胸部薄层增强 CT、PET-CT 或胸外科/呼吸科多学科（MDT）评估。", "exclude_negative_in_impression": true}}, {"id": "pulmonary_infection_pneumonia", "name": "社区获得性肺炎 / 肺部感染", "short_name": "肺炎 / 肺部感染", "category": "感染性病变", "keywords": ["肺炎", "感染", "渗出", "实变", "斑片", "空气支气管征", "充气支气管", "支气管肺炎", "大叶性肺炎", "炎症"], "demo_input": "右肺下叶背段及后基底段大片状实变及磨玻璃渗出影，内见空气支气管征，初步考虑细菌性肺炎", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "累及肺叶/肺段", "placeholder": "如：右肺下叶背段及后基底段", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "morphology", "label": "病变形态与密度", "placeholder": "如：斑片状/大片状实变伴周围磨玻璃渗出影", "required": true, "default_empty": "斑片状高密度实变及磨玻璃影"}, {"key": "internal_signs", "label": "特征性征象", "placeholder": "如：边界模糊，其内可见空气支气管征", "required": false, "default_empty": "边界模糊"}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：细菌性肺炎 / 肺部感染性病变", "required": true, "default_empty": "肺部感染性病变（肺炎）可能"}], "findings_template": "{location}见{morphology}，{internal_signs}。", "pertinent_negatives": [{"id": "pn_pneu_obstructive_ca", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "trachea_bronchi", "clinical_intent": "鉴别中央型肺癌伴阻塞性肺炎", "label": "相应支气管通畅、无截断及管腔肿块", "negative_text_standard": "病变区域相应叶、段支气管管腔通畅，管壁未见明显不规则增厚，未见明确管腔截断或软组织肿块阻塞。", "negative_text_concise": "相应叶段支气管通畅，未见明确截断及腔内占位。", "positive_override_template": "相应 [__] 支气管管腔变窄/截断，伴软组织密度影，不除外中央型占位所致阻塞性肺炎。", "positive_impression_addition": "相应支气管狭窄/截断，阻塞性肺炎待排，建议抗炎后复查并行支气管镜检查"}, {"id": "pn_pneu_tb_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别继发性肺结核", "label": "好发部位无空洞、钙化及典型树芽征播散", "negative_text_standard": "双肺上叶尖后段及下叶背段未见明确厚壁空洞、陈旧钙化灶及典型沿气道分布之“树芽征”播散。", "negative_text_concise": "未见明确空洞、钙化及典型树芽征播散。", "positive_override_template": "双肺上叶/背段伴多发“树芽征”及空洞影，需重点鉴别肺结核。", "positive_impression_addition": "伴树芽征/空洞，肺结核待排"}, {"id": "pn_pneu_edema_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "heart_great_vessels", "clinical_intent": "鉴别心源性肺水肿", "label": "无心影增大、肺门蝶翼征及小叶间隔弥漫增厚", "negative_text_standard": "心影大小正常，双肺门血管无明显增粗模糊，未见对称性“蝶翼征”及小叶间隔弥漫性光滑增厚。", "negative_text_concise": "心影不大，未见心源性肺水肿典型征象。", "positive_override_template": "心影增大，双肺对称性肺门旁渗出伴小叶间隔光滑增厚，需鉴别或合并心源性肺水肿。", "positive_impression_addition": "伴心影增大及间质肺水肿征象，请结合心功能评估"}, {"id": "pn_pneu_abscess", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "排除坏死性肺炎 / 肺脓肿形成", "label": "实变区内无液化坏死、空洞及气液平面", "negative_text_standard": "实变区域内密度尚均匀，未见明确低密度液化坏死区、空洞及气液平面形成。", "negative_text_concise": "实变区内未见明显坏死空洞及气液平面。", "positive_override_template": "实变区内可见不规则低密度液化坏死区及空洞伴气液平面（大小约 [__]mm），提示合并肺脓肿形成。", "positive_impression_addition": "局部伴液化坏死/气液平面，合并肺脓肿形成可能"}, {"id": "pn_pneu_effusion", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "排除肺炎旁胸腔积液 / 脓胸", "label": "无明显肺炎旁胸腔积液及包裹性脓胸", "negative_text_standard": "双侧胸膜无明显增厚，双侧胸膜腔未见明显积液及包裹性积液征象。", "negative_text_concise": "双侧胸膜腔未见明显积液。", "positive_override_template": "[__] 侧胸膜腔见少量/中量液性密度影，邻近胸膜轻度增厚，考虑肺炎旁胸腔积液（必要时排除脓胸）。", "positive_impression_addition": "伴 [__] 侧胸腔积液"}], "impression_rules": {"guideline_ref": "中国成人社区获得性肺炎（CAP）诊断和治疗指南", "primary_template": "{location}感染性病变，考虑{prelim_dx}。", "recommendation": "建议结合临床症状、实验室病原学检查抗感染治疗，并于治疗后 4–6 周复查胸部 CT 观察病灶吸收情况（以彻底排除隐匿性基础病变）。", "exclude_negative_in_impression": true}}, {"id": "pulmonary_tuberculosis", "name": "肺结核（继发性 / 活动性待排）", "short_name": "肺结核", "category": "特殊感染", "keywords": ["结核", "树芽", "卫星灶", "干酪", "纤维条索", "空洞", "尖后段", "tb", "继发性"], "demo_input": "右肺上叶尖后段多发斑片、结节及条索影，伴小叶中心结节及树芽征，边缘欠清，初步考虑继发性肺结核（活动性待排）", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "好发及累及部位", "placeholder": "如：右肺上叶尖后段及下叶背段", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "polymorphism", "label": "多形性病变表现", "placeholder": "如：多发斑片状高密度影、小结节及纤维条索影", "required": true, "default_empty": "多发斑片、结节及条索状高密度影"}, {"key": "activity_signs", "label": "活动性评估征象", "placeholder": "如：周围见小叶中心结节及“树芽征”，部分边缘模糊", "required": false, "default_empty": "可见小叶中心结节及树芽征"}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：继发性肺结核（活动性待排）", "required": true, "default_empty": "继发性肺结核可能，活动性待排"}], "findings_template": "{location}见多形性异常密度影，表现为{polymorphism}，{activity_signs}。", "pertinent_negatives": [{"id": "pn_tb_ca_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别周围型肺癌 / 空洞型鳞癌", "label": "无孤立性分叶肿块及偏心壁结节空洞", "negative_text_standard": "病变区内未见明确孤立性分叶状软组织肿块，未见偏心性厚壁空洞伴内壁结节及典型胸膜凹陷征。", "negative_text_concise": "未见明确分叶状肿块及壁结节空洞。", "positive_override_template": "局部见孤立性分叶状实性肿块或厚壁空洞伴内壁结节，需高度警惕合并或误诊为肺癌。", "positive_impression_addition": "局部形态欠典型，需鉴别肺部恶性肿瘤"}, {"id": "pn_tb_fungus_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别合并曲霉菌球（真菌定植）", "label": "病灶/空洞内无软组织球影及空气半月征", "negative_text_standard": "病变内未见明确类圆形可移动软组织球影及典型“空气半月征”。", "negative_text_concise": "未见曲霉菌球及空气半月征。", "positive_override_template": "空洞内可见类圆形软组织球影及“空气半月征”，提示合并曲霉菌球定植可能。", "positive_impression_addition": "空洞内见空气半月征，提示合并曲霉菌球可能"}, {"id": "pn_tb_ntm_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别非结核分枝杆菌肺病 (NTM)", "label": "右肺中叶及左肺舌段无明显支扩伴多发结节", "negative_text_standard": "右肺中叶及左肺舌段支气管未见明显柱状/囊状扩张伴多发微结节（不支持典型 NTM 结节-支扩型表现）。", "negative_text_concise": "中叶及舌段未见明显支扩伴多发结节。", "positive_override_template": "右肺中叶及左肺舌段见明显支气管扩张伴多发结节及树芽征，需重点鉴别非结核分枝杆菌（NTM）肺病。", "positive_impression_addition": "中叶/舌段支扩结节明显，注意鉴别 NTM 肺病"}, {"id": "pn_tb_endobronchial", "group": "staging", "group_label": "分期与并发症排除", "target_module": "trachea_bronchi", "clinical_intent": "排除气管支气管结核 (EBTB) 及肺不张", "label": "主/叶支气管无不规则增厚狭窄及肺不张", "negative_text_standard": "气管及主、叶支气管管腔通畅，管壁未见明显不规则增厚或节段性狭窄，未见肺叶不张。", "negative_text_concise": "大气道通畅，未见支气管狭窄及肺不张。", "positive_override_template": "邻近 [__] 支气管管壁不规则增厚、管腔狭窄，提示合并支气管结核（EBTB）可能。", "positive_impression_addition": "伴邻近支气管狭窄，警惕合并支气管结核"}, {"id": "pn_tb_node_pleura", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "排除纵隔淋巴结坏死结核及结核性胸膜炎", "label": "无中央坏死肿大淋巴结及结核性胸腔积液", "negative_text_standard": "纵隔及双侧肺门未见明显肿大或伴中央低密度坏死淋巴结；双侧胸膜腔未见明显积液及气胸。", "negative_text_concise": "未见纵隔坏死肿大淋巴结及胸腔积液。", "positive_override_template": "纵隔/肺门见肿大伴中央低密度坏死淋巴结，并见 [__] 侧胸腔积液/胸膜增厚。", "positive_impression_addition": "伴纵隔淋巴结肿大及/或胸腔积液"}], "impression_rules": {"guideline_ref": "WS 288-2017《肺结核诊断》及胸部影像活动性评估规范", "primary_template": "{location}多形性病变，考虑{prelim_dx}。", "recommendation": "建议结合临床症状、痰抗酸染色/GeneXpert、T-SPOT 等病原学检查明确诊断及活动性评估，必要时专科诊治并动态复查。", "exclude_negative_in_impression": true}}, {"id": "bronchiectasis_infection", "name": "支气管扩张合并感染", "short_name": "支气管扩张", "category": "气道疾病", "keywords": ["支气管扩张", "支扩", "印戒征", "双轨征", "囊状扩张", "柱状扩张", "黏液栓", "粘液栓"], "demo_input": "双肺下叶及右肺中叶支气管呈柱状、囊状扩张，管壁增厚，局部见黏液栓及周围斑片渗出影，考虑支气管扩张伴感染", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "累及肺叶/肺段", "placeholder": "如：双肺下叶及右肺中叶", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "dilation_type", "label": "扩张类型与特征", "placeholder": "如：柱状及囊状扩张，可见双轨征、印戒征，管壁增厚", "required": true, "default_empty": "柱状/囊状扩张，管壁增厚"}, {"key": "infection_signs", "label": "合并感染征象", "placeholder": "如：部分管腔内见黏液栓充填，周围见斑片状渗出及树芽征", "required": false, "default_empty": "局部见黏液栓及周围少许斑片渗出影"}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：支气管扩张合并感染", "required": true, "default_empty": "支气管扩张合并感染"}], "findings_template": "{location}多发支气管呈{dilation_type}，{infection_signs}。", "pertinent_negatives": [{"id": "pn_bronch_ild_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别间质性肺纤维化（蜂窝肺）/ 肺囊肿", "label": "病变沿支气管走行，无典型胸膜下蜂窝肺", "negative_text_standard": "异常囊管状影沿支气管血管束分布并与近端支气管相延续，双肺胸膜下未见典型多层蜂窝状改变及弥漫网格纤维化。", "negative_text_concise": "未见胸膜下典型蜂窝肺及弥漫间质纤维化。", "positive_override_template": "双肺胸膜下见广泛网格影及多层蜂窝肺改变，提示牵拉性支气管扩张继发于间质性肺纤维化。", "positive_impression_addition": "伴间质性肺纤维化/蜂窝肺改变，考虑牵拉性支扩"}, {"id": "pn_bronch_abpa_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别变应性支气管肺曲霉病 (ABPA)", "label": "双肺上叶中央无高密度黏液栓（指套征）", "negative_text_standard": "双肺上叶中央型支气管未见明显囊状扩张伴高密度黏液栓充填（未见典型“指套征”）。", "negative_text_concise": "未见上叶中央高密度黏液栓（指套征）。", "positive_override_template": "双肺上叶中央支气管显著扩张并见高密度黏液栓呈“指套征”，高度提示 ABPA 可能。", "positive_impression_addition": "伴中央型支扩及高密度黏液栓（指套征），警惕 ABPA"}, {"id": "pn_bronch_obstruction", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "trachea_bronchi", "clinical_intent": "排除近端异物/肿瘤阻塞所致继发性支扩", "label": "近端大气道通畅、无腔内异物或占位", "negative_text_standard": "近端主、叶支气管管腔通畅，未见明确高密度异物、支气管结石或软组织占位性病变阻塞。", "negative_text_concise": "近端气道通畅，未见异物及腔内占位。", "positive_override_template": "近端 [__] 支气管腔内可见异常软组织/高密度异物阻塞，提示阻塞后继发性支气管扩张。", "positive_impression_addition": "近端气道见腔内占位/异物，阻塞性支扩待排"}, {"id": "pn_bronch_aspergilloma", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "排除囊腔内曲霉菌球定植及肺脓肿", "label": "扩张囊腔内无曲霉菌球及大片脓肿坏死", "negative_text_standard": "扩张支气管囊腔内未见明确软组织球影（曲霉菌球）及空气半月征，周围未见明确肺脓肿形成。", "negative_text_concise": "囊腔内未见曲霉菌球，未见肺脓肿形成。", "positive_override_template": "局部囊状扩张腔内见软组织结节及空气半月征，警惕继发曲霉菌球定植。", "positive_impression_addition": "扩张囊腔内警惕合并曲霉菌球"}, {"id": "pn_bronch_pah", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "排除慢性缺氧继发肺动脉高压", "label": "主肺动脉未见明显增宽及右心增大", "negative_text_standard": "主肺动脉及左右肺动脉管径正常（主肺动脉/升主动脉径比 < 1），右心未见明显增大。", "negative_text_concise": "肺动脉未见增宽，心影不大。", "positive_override_template": "主肺动脉明显增宽（约 [__]mm），主肺动脉/升主动脉径比 > 1，提示肺动脉高压可能。", "positive_impression_addition": "伴肺动脉增宽，提示肺动脉高压可能"}], "impression_rules": {"guideline_ref": "中国成人支气管扩张症诊断与治疗专家共识", "primary_template": "{location}{prelim_dx}。", "recommendation": "建议结合临床咳嗽、咳痰及咯血史抗感染、祛痰治疗；若反复咯血必要时行支气管动脉 CTA 评估。", "exclude_negative_in_impression": true}}, {"id": "copd_emphysema_bullae", "name": "COPD / 肺气肿合并肺大疱", "short_name": "肺气肿 / 肺大疱", "category": "慢性阻塞性肺病", "keywords": ["肺气肿", "肺大疱", "肺大泡", "copd", "慢阻肺", "小叶中心", "间隔旁", "透亮度增高", "桶状胸"], "demo_input": "双肺透亮度增高，双肺上叶多发小叶中心型及间隔旁型肺气肿，右肺上叶胸膜下见 32mm 肺大疱，考虑慢阻肺肺气肿改变", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "主要分布部位", "placeholder": "如：双肺弥漫分布，以双肺上叶为著", "required": true, "default_empty": "双肺（以[__]叶为著）"}, {"key": "subtype", "label": "肺气肿类型与气道表现", "placeholder": "如：小叶中心型及间隔旁型肺气肿，肺野透亮度增高，支气管壁轻度增厚", "required": true, "default_empty": "多发无壁低密度气囊影，呈小叶中心型/间隔旁型肺气肿改变"}, {"key": "bullae", "label": "肺大疱部位与大小", "placeholder": "如：右肺上叶胸膜下见肺大疱，最大径约32mm", "required": false, "default_empty": ""}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：慢性支气管炎、肺气肿（COPD影像表现）伴肺大疱", "required": true, "default_empty": "双肺肺气肿伴肺大疱（符合 COPD 影像学表现）"}], "findings_template": "胸廓呈轻度桶状改变，{location}见{subtype}{bullae_clause}。", "pertinent_negatives": [{"id": "pn_copd_pneumothorax", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "急诊必排：肺大疱破裂致自发性气胸", "label": "双侧胸膜腔未见游离气体及肺压缩（无气胸）", "negative_text_standard": "双侧胸膜腔未见明确游离气体影，紧邻胸膜下肺大疱区未见裂隙状气胸，肺组织未见压缩。", "negative_text_concise": "双侧胸膜腔未见气胸及肺压缩。", "positive_override_template": "[__] 侧胸膜腔见弧形无肺纹理透亮区，肺组织压缩约 [__]%，提示肺大疱破裂合并自发性气胸。", "positive_impression_addition": "合并 [__] 侧自发性气胸（肺压缩约 [__]%），请临床急诊处理"}, {"id": "pn_copd_pah", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "评估肺动脉高压与慢性肺源性心脏病", "label": "主肺动脉未见明显增宽，右心室未见增大", "negative_text_standard": "主肺动脉未见明显增宽（主肺动脉径/升主动脉径 < 1），右心室、右心房形态大小尚在正常范围，未见明确肺心病征象。", "negative_text_concise": "主肺动脉未见增宽，无明确肺心病征象。", "positive_override_template": "主肺动脉增宽（径约 [__]mm，大于同层面升主动脉径），伴右心房室增大，提示肺动脉高压及肺源性心脏病可能。", "positive_impression_addition": "伴主肺动脉增宽及右心增大，提示肺动脉高压/肺心病可能"}, {"id": "pn_copd_occult_ca", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "COPD 为肺癌高危人群：必排合并隐匿结节/感染", "label": "肺气肿背景内未见明确占位结节及急性渗出", "negative_text_standard": "双肺肺气肿背景内未见明确异常软组织结节、肿块影，亦未见明显急性片状渗出实变影。", "negative_text_concise": "肺气肿背景内未见明确结节占位及急性渗出。", "positive_override_template": "肺气肿背景内另见 [__] 肺 [__] mm 异常结节/实变影，警惕合并肺部肿瘤或急性感染。", "positive_impression_addition": "另见肺内异常结节/渗出影，需警惕合并肿瘤或急性加重期感染"}, {"id": "pn_copd_cystic_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别弥漫囊性肺疾病 (LAM / LCH)", "label": "低密度影无明确囊壁，不支持 LAM/LCH 等囊性肺病", "negative_text_standard": "肺内低密度区呈无壁肺气肿改变，未见双肺弥漫均匀分布、边界清晰的薄壁圆形真性囊腔（不支持 LAM/LCH 等囊性肺疾病）。", "negative_text_concise": "低密度区无明确囊壁，不支持弥漫薄壁囊性肺疾病。", "positive_override_template": "双肺见弥漫均匀分布的薄壁圆形真性囊腔，需重点鉴别淋巴管肌瘤病（LAM）或朗格汉斯细胞组织细胞增生症（LCH）。", "positive_impression_addition": "双肺见弥漫薄壁囊腔，注意鉴别 LAM/LCH 等囊性肺疾病"}, {"id": "pn_copd_cpfe_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别肺气肿合并肺纤维化综合征 (CPFE)", "label": "双肺下叶胸膜下无明显网格影及蜂窝肺", "negative_text_standard": "双肺下叶胸膜下未见明显网格状影、牵拉性支气管扩张及蜂窝状肺改变（未见典型 CPFE 征象）。", "negative_text_concise": "双肺下叶未见明显网格及蜂窝纤维化改变。", "positive_override_template": "双肺下叶胸膜下伴明显网格影及蜂窝肺纤维化改变，符合肺气肿合并肺纤维化综合征（CPFE）表现。", "positive_impression_addition": "双肺下叶伴间质纤维化，提示 CPFE 可能"}], "impression_rules": {"guideline_ref": "GOLD 慢阻肺指南 / Fleischner 肺气肿影像分类共识", "primary_template": "{prelim_dx}。", "recommendation": "建议结合肺功能检查（支气管舒张试验）明确气流受限程度及临床分级，戒烟并定期随访。", "exclude_negative_in_impression": true}}]}};
+window.__RADDRAFT_BUNDLE__ = {"registry": {"schema_version": "2.0.0", "project": "RadDraft", "description": "全身 7 大影像亚专业系统、25 个标准检查单元统一注册表（v2.0 完整落地 P0 核心 5 大部位 × Top 15 = 75 病种，P1/P2 原生预留即插即用插槽）。", "systems": [{"id": "neuro_head_neck", "name": "神经与头颈系统", "units": [{"id": "brain_ct_mri", "name": "头颅 CT / MRI", "badge": "BRAIN", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["CT", "MRI", "CTA", "DWI"], "schema_dir": "brain_ct_mri", "pages_file": "brain-ct-mri.html", "standalone_file": "Brain_CT_MRI_RadDraft_Demo.html"}, {"id": "neck_ct_mri", "name": "颈部（甲状腺/咽喉/淋巴结）", "badge": "NECK", "priority": "P1", "status": "planned", "modalities": ["CT", "MRI"]}, {"id": "ent_orbit_temporal", "name": "五官科（鼻窦/眼眶/颞骨乳突）", "badge": "ENT", "priority": "P1", "status": "planned", "modalities": ["HRCT", "MRI"]}, {"id": "pituitary_sella", "name": "鞍区 / 垂体专科", "badge": "SELLA", "priority": "P2", "status": "planned", "modalities": ["MRI"]}]}, {"id": "spine", "name": "脊柱系统", "units": [{"id": "lumbar_mri", "name": "腰椎 MRI（含 CT 骨质补充）", "badge": "L-SPINE", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["MRI", "CT"], "schema_dir": "lumbar_mri", "pages_file": "lumbar-mri.html", "standalone_file": "Lumbar_MRI_RadDraft_Demo.html"}, {"id": "cervical_spine", "name": "颈椎 MRI / CT", "badge": "C-SPINE", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"]}, {"id": "thoracic_spine", "name": "胸椎 MRI / CT", "badge": "T-SPINE", "priority": "P2", "status": "planned", "modalities": ["MRI", "CT"]}]}, {"id": "thoracic_cardiac_breast", "name": "胸部、心血管与乳腺系统", "units": [{"id": "chest_ct", "name": "胸部 CT", "badge": "CHEST", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["CT", "LDCT", "CTPA"], "schema_dir": "chest_ct", "pages_file": "chest-ct.html", "standalone_file": "ChestCT_RadDraft_Demo.html"}, {"id": "coronary_cta", "name": "心脏冠脉 CTA（CAD-RADS 2.0）", "badge": "CCTA", "priority": "P1", "status": "planned", "modalities": ["CTA"]}, {"id": "cardiac_mri_aorta", "name": "心脏 MRI（CMR）与大血管 CTA", "badge": "CMR", "priority": "P2", "status": "planned", "modalities": ["CMR", "CTA"]}, {"id": "breast_mri_mg", "name": "乳腺 MRI / 钼靶（BI-RADS）", "badge": "BREAST", "priority": "P1", "status": "planned", "modalities": ["MRI", "MG"]}]}, {"id": "abdomen_gi", "name": "消化与腹部系统", "units": [{"id": "upper_abdomen_ct_mri", "name": "上腹部 CT / MRI（肝胆胰脾肾上腺）", "badge": "U-ABD", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["CT", "MRI", "MRCP"], "schema_dir": "upper_abdomen_ct_mri", "pages_file": "upper-abdomen.html", "standalone_file": "UpperAbdomen_CT_MRI_RadDraft_Demo.html"}, {"id": "lower_abdomen_gi", "name": "下腹部与胃肠道（急腹症核心）", "badge": "GI-ABD", "priority": "P1", "status": "planned", "modalities": ["CT", "CTE", "MRE"]}]}, {"id": "gu_pelvis", "name": "泌尿与盆腔系统", "units": [{"id": "urinary_ctu_mri", "name": "泌尿系（双肾/输尿管/膀胱 CTU）", "badge": "GU", "priority": "P1", "status": "planned", "modalities": ["CTU", "MRI"]}, {"id": "female_pelvis", "name": "女性盆腔 MRI / CT（O-RADS）", "badge": "F-PELV", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"]}, {"id": "male_prostate", "name": "男性盆腔 / 前列腺 mpMRI（PI-RADS）", "badge": "M-PELV", "priority": "P1", "status": "planned", "modalities": ["mpMRI", "CT"]}, {"id": "rectum_anal_fistula", "name": "直肠癌分期与肛瘘高分辨 MRI", "badge": "RECTUM", "priority": "P2", "status": "planned", "modalities": ["MRI"]}]}, {"id": "msk_joints", "name": "骨肌与关节系统", "units": [{"id": "knee_ct_mri", "name": "膝关节 CT / MRI", "badge": "KNEE", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["MRI", "CT"], "schema_dir": "knee_ct_mri", "pages_file": "knee-ct-mri.html", "standalone_file": "Knee_CT_MRI_RadDraft_Demo.html"}, {"id": "shoulder_mri_ct", "name": "肩关节 MRI / CT", "badge": "SHLDR", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"]}, {"id": "hip_pelvis_si", "name": "髋关节 / 骨盆 / 骶髂关节", "badge": "HIP", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"]}, {"id": "ankle_foot", "name": "踝关节与足部小关节", "badge": "ANKLE", "priority": "P1", "status": "planned", "modalities": ["MRI", "CT"]}, {"id": "wrist_hand", "name": "腕关节与手部小关节", "badge": "WRIST", "priority": "P2", "status": "planned", "modalities": ["MRI", "CT"]}, {"id": "elbow_joint", "name": "肘关节 MRI / CT", "badge": "ELBOW", "priority": "P2", "status": "planned", "modalities": ["MRI", "CT"]}, {"id": "long_bone_soft_tissue", "name": "四肢长骨及软组织占位", "badge": "BONE", "priority": "P2", "status": "planned", "modalities": ["CT", "MRI"]}]}, {"id": "vascular_dr", "name": "专项血管与常规平片", "units": [{"id": "peripheral_cta_dr", "name": "外周血管 CTA 与常规 DR 平片", "badge": "VASC/DR", "priority": "P2", "status": "planned", "modalities": ["CTA", "DR"]}]}]}, "anatomies": {"chest_ct": {"l1_base": {"schema_version": "2.0.0", "modality": "CT", "anatomy": "Chest", "display_name": "胸部 CT 标准结构化底板 (L1)", "description": "按 7 大标准解剖模块拆分的胸部 CT 底板，支持平扫、增强、LDCT 与肺动脉/主动脉 CTA，自动与 15 大病种无冲突融合。", "default_protocol": "plain", "context_vars": [], "scan_protocols": {"plain": {"label": "胸部 CT 平扫", "modality_mode": "ct", "technique_text": "行胸部多层螺旋 CT 容积平扫及薄层高分辨率重建（层厚 1.0–1.25mm）。", "normal_impression": "胸部 CT 平扫未见明显异常。"}, "enhanced": {"label": "胸部 CT 平扫 + 增强", "modality_mode": "ct", "technique_text": "行胸部多层螺旋 CT 容积平扫及静脉团注碘对比剂增强扫描，并行薄层多平面重组（MPR）。", "normal_impression": "胸部 CT 平扫及增强扫描未见明显异常。"}, "ctpa": {"label": "肺动脉/胸主动脉 CTA（急诊）", "modality_mode": "ct", "technique_text": "经外周静脉高压团注碘对比剂行肺动脉/胸主动脉 CTA 容积扫描，并行 MPR 及三维血管重组。", "normal_impression": "胸部血管 CTA 未见明显异常。"}, "low_dose": {"label": "低剂量胸部 CT 筛查 (LDCT)", "modality_mode": "ct", "technique_text": "行低剂量胸部多层螺旋 CT 容积平扫及薄层重建，用于肺部病变筛查评估。", "normal_impression": "低剂量胸部 CT 筛查未见明显异常。"}}, "style_presets": {"standard": {"label": "标准规范版（推荐）", "description": "结构完整，鉴别阴性充分展开"}, "concise": {"label": "精炼高年资版", "description": "措辞紧凑精炼，突出核心阳性与关键排除项"}}, "modules": [{"id": "lung_parenchyma", "order": 1, "title": "肺实质与纹理", "default_normal_standard": "双肺纹理清晰，走行自然，肺野透亮度正常，双肺实质内未见明显异常密度影。", "default_normal_concise": "双肺纹理清晰，实质内未见明确异常密度影。", "remaining_normal": "其余肺野透亮度正常，未见明显异常密度影。"}, {"id": "trachea_bronchi", "order": 2, "title": "气管及支气管", "default_normal_standard": "气管及主、叶、段支气管居中通畅，管壁未见明显增厚，管腔内未见明显异常密度影。", "default_normal_concise": "气管及主要支气管通畅，管壁未见明显增厚。"}, {"id": "hilum_mediastinum", "order": 3, "title": "肺门及纵隔", "default_normal_standard": "双侧肺门形态、大小正常；纵隔居中，纵隔及双侧肺门未见明显肿大淋巴结。", "default_normal_concise": "纵隔居中，纵隔及双肺门未见明显肿大淋巴结。"}, {"id": "heart_great_vessels", "order": 4, "title": "心脏及大血管", "default_normal_standard": "心影形态、大小未见明显异常，主动脉及肺动脉走行、管径正常，心包未见明显增厚及积液。", "default_normal_concise": "心影及大血管形态、管径未见明显异常，心包无积液。"}, {"id": "pleura", "order": 5, "title": "胸膜及胸膜腔", "default_normal_standard": "双侧胸膜无明显增厚，双侧胸膜腔未见明显积液及游离气体影。", "default_normal_concise": "双侧胸膜无增厚，胸膜腔未见积液及气胸。"}, {"id": "thoracic_cage", "order": 6, "title": "胸廓及骨质", "default_normal_standard": "胸廓对称，胸壁软组织及扫描野内胸廓骨质未见明显骨质破坏或异常密度影。", "default_normal_concise": "胸廓对称，所见软组织及骨质未见明显异常。"}, {"id": "upper_abdomen", "order": 7, "title": "扫描野内上腹部", "default_normal_standard": "扫描野内所见上腹部实质脏器未见明显异常密度影。", "default_normal_concise": "扫描野内上腹部未见明确异常。"}], "normal_impression_default": "胸部 CT 平扫未见明显异常。"}, "l2_diseases": {"schema_version": "2.0.0", "modality": "CT", "anatomy": "Chest", "description": "胸部 CT Top 15 高频常见病与急诊病种结构化知识库（75 条鉴别阴性 + 跨病种防冲突/去重规则 + 纯阳性诊断印象）。", "categories": ["全部", "肿瘤与结节", "感染性病变", "气道与慢病", "胸膜与纵隔急诊"], "incidental_library": [{"id": "coronary_calc", "label": "冠脉钙化", "target_module": "heart_great_vessels", "finding": "冠状动脉走行区见点条状高密度钙化影。", "impression": "冠状动脉钙化，请结合临床心电图评估。"}, {"id": "aortic_athero", "label": "主动脉硬化", "target_module": "heart_great_vessels", "finding": "主动脉壁见散在点片状钙化影。", "impression": "主动脉粥样硬化改变。"}, {"id": "old_fibrosis", "label": "少许慢性纤维灶", "target_module": "lung_parenchyma", "finding": "另见双肺少许陈旧性纤维条索影。", "impression": "双肺少许慢性纤维条索灶。"}, {"id": "fatty_liver", "label": "扫描野脂肪肝提示", "target_module": "upper_abdomen", "finding": "扫描野内所见肝脏实质密度减低，提示脂肪肝可能。", "impression": "脂肪肝可能，建议腹部超声进一步评估。"}, {"id": "spine_degen", "label": "胸椎退行性变", "target_module": "thoracic_cage", "finding": "胸椎椎体边缘见轻度骨质增生，呈退行性改变。", "impression": "胸椎退行性变。"}], "preset_combos": [{"label": "高危肺结节 + COPD 肺气肿", "protocol": "plain", "disease_ids": ["lung_nodule_suspicious_ca", "copd_emphysema_bullae"]}, {"label": "肺炎 + 胸腔积液", "protocol": "plain", "disease_ids": ["pulmonary_infection_pneumonia", "pleural_effusion"]}, {"label": "急诊 CTPA：肺动脉栓塞", "protocol": "ctpa", "disease_ids": ["pulmonary_embolism"]}], "conflict_rules": {"pn_copd_occult_ca": ["lung_nodule_suspicious_ca", "central_lung_cancer", "pulmonary_metastases", "pulmonary_infection_pneumonia", "pulmonary_tuberculosis", "lung_abscess", "pulmonary_fungal"], "pn_copd_pneumothorax": ["pneumothorax"], "pn_copd_cpfe_diff": ["ild_uip"], "pn_ca_tb_diff": ["pulmonary_tuberculosis", "pulmonary_infection_pneumonia"], "pn_ca_pleura_bone": ["pleural_effusion", "pneumothorax"], "pn_clc_pleura": ["pleural_effusion"], "pn_met_pleura_bone": ["pleural_effusion"], "pn_pneu_tb_diff": ["pulmonary_tuberculosis"], "pn_pneu_obstructive_ca": ["central_lung_cancer"], "pn_pneu_abscess": ["lung_abscess"], "pn_pneu_effusion": ["pleural_effusion"], "pn_tb_ca_diff": ["lung_nodule_suspicious_ca", "central_lung_cancer"], "pn_tb_fungus_diff": ["pulmonary_fungal"], "pn_tb_ntm_diff": ["bronchiectasis_infection"], "pn_bronch_ild_diff": ["ild_uip"], "pn_bronch_obstruction": ["central_lung_cancer"], "pn_bronch_aspergilloma": ["pulmonary_fungal"], "pn_abs_ca_diff": ["lung_nodule_suspicious_ca", "central_lung_cancer"], "pn_abs_tb": ["pulmonary_tuberculosis"], "pn_fun_ca": ["lung_nodule_suspicious_ca", "central_lung_cancer", "pulmonary_metastases"], "pn_fun_tb": ["pulmonary_tuberculosis"], "pn_fun_pleura": ["pleural_effusion", "pneumothorax"], "pn_ild_ae": ["pulmonary_infection_pneumonia"], "pn_ild_ca": ["lung_nodule_suspicious_ca", "central_lung_cancer"], "pn_ptx_hemothorax": ["pleural_effusion"], "pn_eff_lung_ca": ["lung_nodule_suspicious_ca", "central_lung_cancer", "pulmonary_infection_pneumonia", "pulmonary_tuberculosis"], "pn_pe_dissection": ["aortic_dissection"], "pn_pe_pleura": ["pleural_effusion"], "pn_med_pleura_drop": ["pleural_effusion"], "pn_ad_pe": ["pulmonary_embolism"], "pn_ad_hemothorax": ["pleural_effusion"]}, "dedupe_topics": {"pn_ca_pleura_bone": "pleura_effusion", "pn_clc_pleura": "pleura_effusion", "pn_met_pleura_bone": "pleura_effusion", "pn_pneu_effusion": "pleura_effusion", "pn_fun_pleura": "pleura_effusion", "pn_pe_pleura": "pleura_effusion", "pn_med_pleura_drop": "pleura_effusion", "pn_ca_lymph_nodes": "mediastinal_nodes", "pn_clc_nodes": "mediastinal_nodes", "pn_met_nodes": "mediastinal_nodes", "pn_tb_node_pleura": "mediastinal_nodes", "pn_fun_nodes": "mediastinal_nodes", "pn_copd_pah": "pah_heart", "pn_bronch_pah": "pah_heart", "pn_ild_pah": "pah_heart", "pn_pneu_obstructive_ca": "trachea_airway", "pn_tb_endobronchial": "trachea_airway", "pn_bronch_obstruction": "trachea_airway", "pn_abs_bronchus": "trachea_airway", "pn_med_airway": "trachea_airway", "pn_tb_fungus_diff": "aspergilloma", "pn_bronch_aspergilloma": "aspergilloma"}, "diseases": [{"id": "lung_nodule_suspicious_ca", "name": "孤立性肺结节 / 拟诊早期肺癌", "short_name": "高危肺结节 / 肺癌", "category": "肿瘤与结节", "keywords": ["结节", "磨玻璃", "ggn", "pggn", "mggn", "实性结节", "腺癌", "肺癌", "原位癌", "微浸润", "浸润性", "分叶", "毛刺", "占位", "肿块"], "demo_input": "右肺上叶尖段 16mm 混杂磨玻璃结节，分叶、短毛刺、胸膜牵拉，内见小空泡征，初步考虑浸润性腺癌可能", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "解剖部位（肺叶/肺段）", "placeholder": "如：右肺上叶尖段", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "size_mm", "label": "病灶大小（长径×短径/mm）", "placeholder": "如：16mm（实性成分约7mm）", "required": true, "default_empty": "[__]mm"}, {"key": "density_type", "label": "密度类型", "placeholder": "纯磨玻璃 / 混杂磨玻璃 / 实性", "options": ["混杂磨玻璃密度", "纯磨玻璃密度", "实性密度"], "required": true, "default_empty": "[__密度]"}, {"key": "margin_signs", "label": "边缘与邻近征象", "placeholder": "如：浅分叶、短毛刺、邻近胸膜牵拉凹陷", "required": false, "default_empty": "边界尚清，边缘欠光整"}, {"key": "internal_signs", "label": "内部征象/强化特征", "placeholder": "如：内见小空泡征、血管穿行/集束", "required": false, "default_empty": ""}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：浸润性腺癌可能 / 微浸润腺癌待排", "required": true, "default_empty": "恶性肿瘤性病变（早期肺癌）可能"}], "findings_template": "{location}见一{density_type}结节影，最大径约{size_mm}，{margin_signs}{internal_signs_clause}。", "pertinent_negatives": [{"id": "pn_ca_tb_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别肺结核 / 炎性肉芽肿 / 机化性肺炎", "label": "周围无卫星灶/树芽征/片状渗出", "negative_text_standard": "病灶周围肺野清晰，未见明显卫星灶、树芽征及大片炎性渗出影。", "negative_text_concise": "周围未见卫星灶及炎性渗出。", "positive_override_template": "病灶周围可见多发细小卫星灶/树芽征及少许渗出影（提示炎性肉芽肿或结核需纳入重点鉴别）。", "positive_impression_addition": "周围伴卫星灶/渗出，炎性肉芽肿或结核不能完全除外"}, {"id": "pn_ca_hamartoma_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别肺错构瘤 / 陈旧良性钙化结节", "label": "病灶内无良性钙化及脂肪密度", "negative_text_standard": "病灶内部未见明确爆米花样、层状或弥漫性良性钙化，亦未见明确脂肪密度影。", "negative_text_concise": "病灶内未见良性钙化及脂肪密度影。", "positive_override_template": "病灶内可见爆米花样钙化及/或负 CT 值脂肪密度影（倾向良性错构瘤表现）。", "positive_impression_addition": "病灶内含良性钙化/脂肪成分，优先考虑良性病变（错构瘤可能）"}, {"id": "pn_ca_cavity_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "排除阻塞性肺不张及坏死空洞", "label": "无明显远端阻塞性肺炎及空洞液平", "negative_text_standard": "病灶内未见明显坏死空洞及气液平面，远端未见明确阻塞性肺炎或肺不张。", "negative_text_concise": "未见明显坏死空洞及远端阻塞性改变。", "positive_override_template": "病灶内可见偏心性不规则空洞形成，或伴远端阻塞性肺炎/肺不张。", "positive_impression_addition": "伴病灶内空洞/远端阻塞性改变"}, {"id": "pn_ca_lymph_nodes", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "N 分期初筛（排除肺门/纵隔淋巴结转移）", "label": "纵隔及肺门未见明显肿大淋巴结", "negative_text_standard": "双侧肺门及纵隔各区未见明显肿大淋巴结（短径均 < 10mm）。", "negative_text_concise": "纵隔及双肺门未见明显肿大淋巴结。", "positive_override_template": "纵隔 [__] 区及/或同侧肺门可见肿大淋巴结，较大者短径约 [__]mm，淋巴结转移待排。", "positive_impression_addition": "伴纵隔/肺门淋巴结肿大，转移待排"}, {"id": "pn_ca_pleura_bone", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "M 分期初筛（排除胸膜转移、胸水及骨/肾上腺转移）", "label": "无胸膜结节状增厚、胸腔积液及骨质破坏", "negative_text_standard": "双侧胸膜未见明显结节状增厚，双侧胸膜腔未见明显积液；扫描野内胸廓骨质及双侧肾上腺区未见明确转移征象。", "negative_text_concise": "未见胸膜结节、胸腔积液及扫描野内明确骨/肾上腺转移征象。", "positive_override_template": "同侧胸膜可见多发结节状增厚伴 [__] 量胸腔积液，胸膜转移待排。", "positive_impression_addition": "伴胸膜结节增厚及胸腔积液，警惕胸膜转移"}], "impression_rules": {"guideline_ref": "中华医学会《肺结节诊治中国专家共识》 / Lung-RADS / Fleischner 指南", "primary_template": "{location}{density_type}结节（大小约{size_mm}），伴{margin_summary}，考虑{prelim_dx}。", "recommendation": "建议结合临床及既往影像对比，必要时行胸部薄层增强 CT、PET-CT 或胸外科/呼吸科多学科（MDT）评估。", "exclude_negative_in_impression": true}, "modality_hint": "CT", "demo_slots": {"location": "右肺上叶尖段", "size_mm": "16mm", "density_type": "混杂磨玻璃密度", "margin_signs": "浅分叶状，边缘见短毛刺及胸膜牵拉", "internal_signs": "内见小空泡征", "prelim_dx": "浸润性腺癌可能"}}, {"id": "pulmonary_infection_pneumonia", "name": "社区获得性肺炎 / 肺部感染", "short_name": "肺炎 / 肺部感染", "category": "感染性病变", "keywords": ["肺炎", "感染", "渗出", "实变", "斑片", "空气支气管征", "充气支气管", "支气管肺炎", "大叶性肺炎", "炎症"], "demo_input": "右肺下叶背段及后基底段大片状实变及磨玻璃渗出影，内见空气支气管征，初步考虑细菌性肺炎", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "累及肺叶/肺段", "placeholder": "如：右肺下叶背段及后基底段", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "morphology", "label": "病变形态与密度", "placeholder": "如：斑片状/大片状实变伴周围磨玻璃渗出影", "required": true, "default_empty": "斑片状高密度实变及磨玻璃影"}, {"key": "internal_signs", "label": "特征性征象", "placeholder": "如：边界模糊，其内可见空气支气管征", "required": false, "default_empty": "边界模糊"}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：细菌性肺炎 / 肺部感染性病变", "required": true, "default_empty": "肺部感染性病变（肺炎）可能"}], "findings_template": "{location}见{morphology}，{internal_signs}。", "pertinent_negatives": [{"id": "pn_pneu_obstructive_ca", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "trachea_bronchi", "clinical_intent": "鉴别中央型肺癌伴阻塞性肺炎", "label": "相应支气管通畅、无截断及管腔肿块", "negative_text_standard": "病变区域相应叶、段支气管管腔通畅，管壁未见明显不规则增厚，未见明确管腔截断或软组织肿块阻塞。", "negative_text_concise": "相应叶段支气管通畅，未见明确截断及腔内占位。", "positive_override_template": "相应 [__] 支气管管腔变窄/截断，伴软组织密度影，不除外中央型占位所致阻塞性肺炎。", "positive_impression_addition": "相应支气管狭窄/截断，阻塞性肺炎待排，建议抗炎后复查并行支气管镜检查"}, {"id": "pn_pneu_tb_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别继发性肺结核", "label": "好发部位无空洞、钙化及典型树芽征播散", "negative_text_standard": "双肺上叶尖后段及下叶背段未见明确厚壁空洞、陈旧钙化灶及典型沿气道分布之“树芽征”播散。", "negative_text_concise": "未见明确空洞、钙化及典型树芽征播散。", "positive_override_template": "双肺上叶/背段伴多发“树芽征”及空洞影，需重点鉴别肺结核。", "positive_impression_addition": "伴树芽征/空洞，肺结核待排"}, {"id": "pn_pneu_edema_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "heart_great_vessels", "clinical_intent": "鉴别心源性肺水肿", "label": "无心影增大、肺门蝶翼征及小叶间隔弥漫增厚", "negative_text_standard": "心影大小正常，双肺门血管无明显增粗模糊，未见对称性“蝶翼征”及小叶间隔弥漫性光滑增厚。", "negative_text_concise": "心影不大，未见心源性肺水肿典型征象。", "positive_override_template": "心影增大，双肺对称性肺门旁渗出伴小叶间隔光滑增厚，需鉴别或合并心源性肺水肿。", "positive_impression_addition": "伴心影增大及间质肺水肿征象，请结合心功能评估"}, {"id": "pn_pneu_abscess", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "排除坏死性肺炎 / 肺脓肿形成", "label": "实变区内无液化坏死、空洞及气液平面", "negative_text_standard": "实变区域内密度尚均匀，未见明确低密度液化坏死区、空洞及气液平面形成。", "negative_text_concise": "实变区内未见明显坏死空洞及气液平面。", "positive_override_template": "实变区内可见不规则低密度液化坏死区及空洞伴气液平面（大小约 [__]mm），提示合并肺脓肿形成。", "positive_impression_addition": "局部伴液化坏死/气液平面，合并肺脓肿形成可能"}, {"id": "pn_pneu_effusion", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "排除肺炎旁胸腔积液 / 脓胸", "label": "无明显肺炎旁胸腔积液及包裹性脓胸", "negative_text_standard": "双侧胸膜无明显增厚，双侧胸膜腔未见明显积液及包裹性积液征象。", "negative_text_concise": "双侧胸膜腔未见明显积液。", "positive_override_template": "[__] 侧胸膜腔见少量/中量液性密度影，邻近胸膜轻度增厚，考虑肺炎旁胸腔积液（必要时排除脓胸）。", "positive_impression_addition": "伴 [__] 侧胸腔积液"}], "impression_rules": {"guideline_ref": "中国成人社区获得性肺炎（CAP）诊断和治疗指南", "primary_template": "{location}感染性病变，考虑{prelim_dx}。", "recommendation": "建议结合临床症状、实验室病原学检查抗感染治疗，并于治疗后 4–6 周复查胸部 CT 观察病灶吸收情况（以彻底排除隐匿性基础病变）。", "exclude_negative_in_impression": true}, "modality_hint": "CT", "demo_slots": {"location": "右肺下叶背段及后基底段", "morphology": "大片状实变及周围磨玻璃渗出影", "internal_signs": "内见空气支气管征", "prelim_dx": "细菌性肺炎"}}, {"id": "pulmonary_tuberculosis", "name": "肺结核（继发性 / 活动性待排）", "short_name": "肺结核", "category": "特殊感染", "keywords": ["结核", "树芽", "卫星灶", "干酪", "纤维条索", "空洞", "尖后段", "tb", "继发性"], "demo_input": "右肺上叶尖后段多发斑片、结节及条索影，伴小叶中心结节及树芽征，边缘欠清，初步考虑继发性肺结核（活动性待排）", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "好发及累及部位", "placeholder": "如：右肺上叶尖后段及下叶背段", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "polymorphism", "label": "多形性病变表现", "placeholder": "如：多发斑片状高密度影、小结节及纤维条索影", "required": true, "default_empty": "多发斑片、结节及条索状高密度影"}, {"key": "activity_signs", "label": "活动性评估征象", "placeholder": "如：周围见小叶中心结节及“树芽征”，部分边缘模糊", "required": false, "default_empty": "可见小叶中心结节及树芽征"}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：继发性肺结核（活动性待排）", "required": true, "default_empty": "继发性肺结核可能，活动性待排"}], "findings_template": "{location}见多形性异常密度影，表现为{polymorphism}，{activity_signs}。", "pertinent_negatives": [{"id": "pn_tb_ca_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别周围型肺癌 / 空洞型鳞癌", "label": "无孤立性分叶肿块及偏心壁结节空洞", "negative_text_standard": "病变区内未见明确孤立性分叶状软组织肿块，未见偏心性厚壁空洞伴内壁结节及典型胸膜凹陷征。", "negative_text_concise": "未见明确分叶状肿块及壁结节空洞。", "positive_override_template": "局部见孤立性分叶状实性肿块或厚壁空洞伴内壁结节，需高度警惕合并或误诊为肺癌。", "positive_impression_addition": "局部形态欠典型，需鉴别肺部恶性肿瘤"}, {"id": "pn_tb_fungus_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别合并曲霉菌球（真菌定植）", "label": "病灶/空洞内无软组织球影及空气半月征", "negative_text_standard": "病变内未见明确类圆形可移动软组织球影及典型“空气半月征”。", "negative_text_concise": "未见曲霉菌球及空气半月征。", "positive_override_template": "空洞内可见类圆形软组织球影及“空气半月征”，提示合并曲霉菌球定植可能。", "positive_impression_addition": "空洞内见空气半月征，提示合并曲霉菌球可能"}, {"id": "pn_tb_ntm_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别非结核分枝杆菌肺病 (NTM)", "label": "右肺中叶及左肺舌段无明显支扩伴多发结节", "negative_text_standard": "右肺中叶及左肺舌段支气管未见明显柱状/囊状扩张伴多发微结节（不支持典型 NTM 结节-支扩型表现）。", "negative_text_concise": "中叶及舌段未见明显支扩伴多发结节。", "positive_override_template": "右肺中叶及左肺舌段见明显支气管扩张伴多发结节及树芽征，需重点鉴别非结核分枝杆菌（NTM）肺病。", "positive_impression_addition": "中叶/舌段支扩结节明显，注意鉴别 NTM 肺病"}, {"id": "pn_tb_endobronchial", "group": "staging", "group_label": "分期与并发症排除", "target_module": "trachea_bronchi", "clinical_intent": "排除气管支气管结核 (EBTB) 及肺不张", "label": "主/叶支气管无不规则增厚狭窄及肺不张", "negative_text_standard": "气管及主、叶支气管管腔通畅，管壁未见明显不规则增厚或节段性狭窄，未见肺叶不张。", "negative_text_concise": "大气道通畅，未见支气管狭窄及肺不张。", "positive_override_template": "邻近 [__] 支气管管壁不规则增厚、管腔狭窄，提示合并支气管结核（EBTB）可能。", "positive_impression_addition": "伴邻近支气管狭窄，警惕合并支气管结核"}, {"id": "pn_tb_node_pleura", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "排除纵隔淋巴结坏死结核及结核性胸膜炎", "label": "无中央坏死肿大淋巴结及结核性胸腔积液", "negative_text_standard": "纵隔及双侧肺门未见明显肿大或伴中央低密度坏死淋巴结；双侧胸膜腔未见明显积液及气胸。", "negative_text_concise": "未见纵隔坏死肿大淋巴结及胸腔积液。", "positive_override_template": "纵隔/肺门见肿大伴中央低密度坏死淋巴结，并见 [__] 侧胸腔积液/胸膜增厚。", "positive_impression_addition": "伴纵隔淋巴结肿大及/或胸腔积液"}], "impression_rules": {"guideline_ref": "WS 288-2017《肺结核诊断》及胸部影像活动性评估规范", "primary_template": "{location}多形性病变，考虑{prelim_dx}。", "recommendation": "建议结合临床症状、痰抗酸染色/GeneXpert、T-SPOT 等病原学检查明确诊断及活动性评估，必要时专科诊治并动态复查。", "exclude_negative_in_impression": true}, "modality_hint": "CT", "demo_slots": {"location": "右肺上叶尖后段", "polymorphism": "多发斑片、结节及纤维条索影", "activity_signs": "伴小叶中心结节及“树芽征”，部分边缘模糊", "prelim_dx": "继发性肺结核（活动性待排）"}}, {"id": "bronchiectasis_infection", "name": "支气管扩张合并感染", "short_name": "支气管扩张", "category": "气道疾病", "keywords": ["支气管扩张", "支扩", "印戒征", "双轨征", "囊状扩张", "柱状扩张", "黏液栓", "粘液栓"], "demo_input": "双肺下叶及右肺中叶支气管呈柱状、囊状扩张，管壁增厚，局部见黏液栓及周围斑片渗出影，考虑支气管扩张伴感染", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "累及肺叶/肺段", "placeholder": "如：双肺下叶及右肺中叶", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "dilation_type", "label": "扩张类型与特征", "placeholder": "如：柱状及囊状扩张，可见双轨征、印戒征，管壁增厚", "required": true, "default_empty": "柱状/囊状扩张，管壁增厚"}, {"key": "infection_signs", "label": "合并感染征象", "placeholder": "如：部分管腔内见黏液栓充填，周围见斑片状渗出及树芽征", "required": false, "default_empty": "局部见黏液栓及周围少许斑片渗出影"}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：支气管扩张合并感染", "required": true, "default_empty": "支气管扩张合并感染"}], "findings_template": "{location}多发支气管呈{dilation_type}，{infection_signs}。", "pertinent_negatives": [{"id": "pn_bronch_ild_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别间质性肺纤维化（蜂窝肺）/ 肺囊肿", "label": "病变沿支气管走行，无典型胸膜下蜂窝肺", "negative_text_standard": "异常囊管状影沿支气管血管束分布并与近端支气管相延续，双肺胸膜下未见典型多层蜂窝状改变及弥漫网格纤维化。", "negative_text_concise": "未见胸膜下典型蜂窝肺及弥漫间质纤维化。", "positive_override_template": "双肺胸膜下见广泛网格影及多层蜂窝肺改变，提示牵拉性支气管扩张继发于间质性肺纤维化。", "positive_impression_addition": "伴间质性肺纤维化/蜂窝肺改变，考虑牵拉性支扩"}, {"id": "pn_bronch_abpa_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别变应性支气管肺曲霉病 (ABPA)", "label": "双肺上叶中央无高密度黏液栓（指套征）", "negative_text_standard": "双肺上叶中央型支气管未见明显囊状扩张伴高密度黏液栓充填（未见典型“指套征”）。", "negative_text_concise": "未见上叶中央高密度黏液栓（指套征）。", "positive_override_template": "双肺上叶中央支气管显著扩张并见高密度黏液栓呈“指套征”，高度提示 ABPA 可能。", "positive_impression_addition": "伴中央型支扩及高密度黏液栓（指套征），警惕 ABPA"}, {"id": "pn_bronch_obstruction", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "trachea_bronchi", "clinical_intent": "排除近端异物/肿瘤阻塞所致继发性支扩", "label": "近端大气道通畅、无腔内异物或占位", "negative_text_standard": "近端主、叶支气管管腔通畅，未见明确高密度异物、支气管结石或软组织占位性病变阻塞。", "negative_text_concise": "近端气道通畅，未见异物及腔内占位。", "positive_override_template": "近端 [__] 支气管腔内可见异常软组织/高密度异物阻塞，提示阻塞后继发性支气管扩张。", "positive_impression_addition": "近端气道见腔内占位/异物，阻塞性支扩待排"}, {"id": "pn_bronch_aspergilloma", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "排除囊腔内曲霉菌球定植及肺脓肿", "label": "扩张囊腔内无曲霉菌球及大片脓肿坏死", "negative_text_standard": "扩张支气管囊腔内未见明确软组织球影（曲霉菌球）及空气半月征，周围未见明确肺脓肿形成。", "negative_text_concise": "囊腔内未见曲霉菌球，未见肺脓肿形成。", "positive_override_template": "局部囊状扩张腔内见软组织结节及空气半月征，警惕继发曲霉菌球定植。", "positive_impression_addition": "扩张囊腔内警惕合并曲霉菌球"}, {"id": "pn_bronch_pah", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "排除慢性缺氧继发肺动脉高压", "label": "主肺动脉未见明显增宽及右心增大", "negative_text_standard": "主肺动脉及左右肺动脉管径正常（主肺动脉/升主动脉径比 < 1），右心未见明显增大。", "negative_text_concise": "肺动脉未见增宽，心影不大。", "positive_override_template": "主肺动脉明显增宽（约 [__]mm），主肺动脉/升主动脉径比 > 1，提示肺动脉高压可能。", "positive_impression_addition": "伴肺动脉增宽，提示肺动脉高压可能"}], "impression_rules": {"guideline_ref": "中国成人支气管扩张症诊断与治疗专家共识", "primary_template": "{location}{prelim_dx}。", "recommendation": "建议结合临床咳嗽、咳痰及咯血史抗感染、祛痰治疗；若反复咯血必要时行支气管动脉 CTA 评估。", "exclude_negative_in_impression": true}, "modality_hint": "CT", "demo_slots": {"location": "双肺下叶及右肺中叶", "dilation_type": "柱状、囊状扩张，管壁增厚", "infection_signs": "局部管腔内见黏液栓及周围斑片渗出影", "prelim_dx": "支气管扩张合并感染"}}, {"id": "copd_emphysema_bullae", "name": "COPD / 肺气肿合并肺大疱", "short_name": "肺气肿 / 肺大疱", "category": "慢性阻塞性肺病", "keywords": ["肺气肿", "肺大疱", "肺大泡", "copd", "慢阻肺", "小叶中心", "间隔旁", "透亮度增高", "桶状胸"], "demo_input": "双肺透亮度增高，双肺上叶多发小叶中心型及间隔旁型肺气肿，右肺上叶胸膜下见 32mm 肺大疱，考虑慢阻肺肺气肿改变", "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "主要分布部位", "placeholder": "如：双肺弥漫分布，以双肺上叶为著", "required": true, "default_empty": "双肺（以[__]叶为著）"}, {"key": "subtype", "label": "肺气肿类型与气道表现", "placeholder": "如：小叶中心型及间隔旁型肺气肿，肺野透亮度增高，支气管壁轻度增厚", "required": true, "default_empty": "多发无壁低密度气囊影，呈小叶中心型/间隔旁型肺气肿改变"}, {"key": "bullae", "label": "肺大疱部位与大小", "placeholder": "如：右肺上叶胸膜下见肺大疱，最大径约32mm", "required": false, "default_empty": ""}, {"key": "prelim_dx", "label": "医生初步诊断倾向", "placeholder": "如：慢性支气管炎、肺气肿（COPD影像表现）伴肺大疱", "required": true, "default_empty": "双肺肺气肿伴肺大疱（符合 COPD 影像学表现）"}], "findings_template": "胸廓呈轻度桶状改变，{location}见{subtype}{bullae_clause}。", "pertinent_negatives": [{"id": "pn_copd_pneumothorax", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "急诊必排：肺大疱破裂致自发性气胸", "label": "双侧胸膜腔未见游离气体及肺压缩（无气胸）", "negative_text_standard": "双侧胸膜腔未见明确游离气体影，紧邻胸膜下肺大疱区未见裂隙状气胸，肺组织未见压缩。", "negative_text_concise": "双侧胸膜腔未见气胸及肺压缩。", "positive_override_template": "[__] 侧胸膜腔见弧形无肺纹理透亮区，肺组织压缩约 [__]%，提示肺大疱破裂合并自发性气胸。", "positive_impression_addition": "合并 [__] 侧自发性气胸（肺压缩约 [__]%），请临床急诊处理"}, {"id": "pn_copd_pah", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "评估肺动脉高压与慢性肺源性心脏病", "label": "主肺动脉未见明显增宽，右心室未见增大", "negative_text_standard": "主肺动脉未见明显增宽（主肺动脉径/升主动脉径 < 1），右心室、右心房形态大小尚在正常范围，未见明确肺心病征象。", "negative_text_concise": "主肺动脉未见增宽，无明确肺心病征象。", "positive_override_template": "主肺动脉增宽（径约 [__]mm，大于同层面升主动脉径），伴右心房室增大，提示肺动脉高压及肺源性心脏病可能。", "positive_impression_addition": "伴主肺动脉增宽及右心增大，提示肺动脉高压/肺心病可能"}, {"id": "pn_copd_occult_ca", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "COPD 为肺癌高危人群：必排合并隐匿结节/感染", "label": "肺气肿背景内未见明确占位结节及急性渗出", "negative_text_standard": "双肺肺气肿背景内未见明确异常软组织结节、肿块影，亦未见明显急性片状渗出实变影。", "negative_text_concise": "肺气肿背景内未见明确结节占位及急性渗出。", "positive_override_template": "肺气肿背景内另见 [__] 肺 [__] mm 异常结节/实变影，警惕合并肺部肿瘤或急性感染。", "positive_impression_addition": "另见肺内异常结节/渗出影，需警惕合并肿瘤或急性加重期感染"}, {"id": "pn_copd_cystic_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别弥漫囊性肺疾病 (LAM / LCH)", "label": "低密度影无明确囊壁，不支持 LAM/LCH 等囊性肺病", "negative_text_standard": "肺内低密度区呈无壁肺气肿改变，未见双肺弥漫均匀分布、边界清晰的薄壁圆形真性囊腔（不支持 LAM/LCH 等囊性肺疾病）。", "negative_text_concise": "低密度区无明确囊壁，不支持弥漫薄壁囊性肺疾病。", "positive_override_template": "双肺见弥漫均匀分布的薄壁圆形真性囊腔，需重点鉴别淋巴管肌瘤病（LAM）或朗格汉斯细胞组织细胞增生症（LCH）。", "positive_impression_addition": "双肺见弥漫薄壁囊腔，注意鉴别 LAM/LCH 等囊性肺疾病"}, {"id": "pn_copd_cpfe_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别肺气肿合并肺纤维化综合征 (CPFE)", "label": "双肺下叶胸膜下无明显网格影及蜂窝肺", "negative_text_standard": "双肺下叶胸膜下未见明显网格状影、牵拉性支气管扩张及蜂窝状肺改变（未见典型 CPFE 征象）。", "negative_text_concise": "双肺下叶未见明显网格及蜂窝纤维化改变。", "positive_override_template": "双肺下叶胸膜下伴明显网格影及蜂窝肺纤维化改变，符合肺气肿合并肺纤维化综合征（CPFE）表现。", "positive_impression_addition": "双肺下叶伴间质纤维化，提示 CPFE 可能"}], "impression_rules": {"guideline_ref": "GOLD 慢阻肺指南 / Fleischner 肺气肿影像分类共识", "primary_template": "{prelim_dx}。", "recommendation": "建议结合肺功能检查（支气管舒张试验）明确气流受限程度及临床分级，戒烟并定期随访。", "exclude_negative_in_impression": true}, "modality_hint": "CT", "suppress_remaining_normal": true, "demo_slots": {"location": "双肺上叶为著", "subtype": "多发小叶中心型及间隔旁型肺气肿改变，双肺透亮度增高", "bullae": "右肺上叶胸膜下见肺大疱，最大径约32mm", "prelim_dx": "慢阻肺肺气肿改变伴肺大疱"}}, {"id": "central_lung_cancer", "name": "中央型肺癌（肺门肿块 / 阻塞性不张）", "short_name": "中央型肺癌", "category": "肿瘤与结节", "modality_hint": "CT 增强", "keywords": ["中央型肺癌", "肺门肿块", "支气管截断", "阻塞性肺不张", "阻塞性肺炎", "管壁增厚狭窄"], "demo_input": "右肺门区见约 42×35mm 不规则软组织肿块，右肺上叶支气管管腔截断并伴远端阻塞性肺不张，考虑中央型肺癌可能", "demo_slots": {"location": "右肺门区及右肺上叶支气管开口", "size_mm": "42×35mm", "bronchus_signs": "右肺上叶支气管管腔不规则狭窄、截断，伴远端阻塞性肺不张", "prelim_dx": "中央型肺癌可能"}, "primary_module": "trachea_bronchi", "positive_slots": [{"key": "location", "label": "肺门与支气管受累部位", "placeholder": "如：右肺门区及右肺上叶支气管", "required": true, "default_empty": "[__肺门/支气管]"}, {"key": "size_mm", "label": "肿块大小 (mm)", "placeholder": "如：42×35mm", "required": true, "default_empty": "[__]×[__]mm"}, {"key": "bronchus_signs", "label": "气道截断与阻塞改变", "placeholder": "如：支气管管腔狭窄截断，伴远端阻塞性肺炎/肺不张", "required": true, "default_empty": "支气管管腔狭窄截断，伴远端阻塞性改变"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：中央型肺癌可能", "required": true, "default_empty": "中央型肺癌可能"}], "findings_template": "{location}见一不规则软组织肿块影，大小约{size_mm}，{bronchus_signs}。", "pertinent_negatives": [{"id": "pn_clc_benign_obs", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "trachea_bronchi", "clinical_intent": "鉴别气道异物/黏液栓/支气管结核", "label": "腔内无高密度异物或游离黏液栓", "negative_text_standard": "病变呈浸润性软组织密度伴管壁不规则增厚，腔内未见明确高密度异物影及典型游离黏液栓。", "negative_text_concise": "未见高密度异物及单纯黏液栓。", "positive_override_template": "腔内见高密度异物影或塑形黏液栓，阻塞性改变待排。", "positive_impression_addition": "注意鉴别气道异物或黏液栓阻塞"}, {"id": "pn_clc_vessel", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "T4 手术可切除性必排：肺动脉主干/上腔静脉/心房侵犯", "label": "肺动脉主干、上腔静脉及左心房未见明确包绕侵犯", "negative_text_standard": "肺动脉主干、上腔静脉及左心房分界尚清，未见明确血管管腔包绕狭窄、癌栓及心包侵犯。", "negative_text_concise": "未见大血管及上腔静脉明确侵犯。", "positive_override_template": "肿块包绕压迫肺动脉主干/上腔静脉（伴或不伴癌栓），提示局部晚期（T4）征象。", "positive_impression_addition": "伴肺动脉/上腔静脉受侵（局部晚期征象）"}, {"id": "pn_clc_nodes", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "N2/N3 纵隔淋巴结分期排查", "label": "纵隔及对侧肺门未见明显肿大融合淋巴结", "negative_text_standard": "纵隔各区及对侧肺门未见明显肿大融合淋巴结。", "negative_text_concise": "纵隔及对侧肺门未见明显肿大淋巴结。", "positive_override_template": "纵隔 [__] 区及肺门见多发肿大融合淋巴结（短径约 [__]mm），转移待排。", "positive_impression_addition": "伴纵隔及肺门多发淋巴结转移待排"}, {"id": "pn_clc_pleura", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "M1a 胸膜转移及恶性胸水排查", "label": "双侧胸膜无结节增厚及胸腔积液", "negative_text_standard": "双侧胸膜未见结节状增厚，胸膜腔未见明显积液。", "negative_text_concise": "未见胸膜结节及胸腔积液。", "positive_override_template": "同侧胸膜见多发结节增厚伴 [__] 量胸腔积液，恶性胸膜转移待排。", "positive_impression_addition": "伴胸膜转移及胸腔积液待排"}, {"id": "pn_clc_distant", "group": "staging", "group_label": "分期与并发症排除", "target_module": "upper_abdomen", "clinical_intent": "M1 远隔转移初筛（肝、肾上腺、骨）", "label": "扫描野内胸廓骨质、肝脏及肾上腺未见明确转移", "negative_text_standard": "扫描野内胸廓骨质未见溶骨/成骨性破坏，所见肝脏及双侧肾上腺未见明确转移结节。", "negative_text_concise": "扫描野骨质及肾上腺/肝脏未见明确转移。", "positive_override_template": "扫描野内见 [__] 骨质破坏或肾上腺/肝内转移结节。", "positive_impression_addition": "伴扫描野骨/肾上腺/肝内疑似转移灶"}], "impression_rules": {"guideline_ref": "IASLC 第 9 版肺癌 TNM 分期 CT 评估规范", "exclude_negative_in_impression": true, "primary_template": "{location}占位性病变（约{size_mm}），伴远端阻塞性改变，考虑{prelim_dx}。", "recommendation": "建议行胸部增强 CT、纤维支气管镜活检明确病理，并完善全身分期（脑 MRI / 骨扫描 / PET-CT）。"}}, {"id": "pulmonary_metastases", "name": "肺转移瘤（双肺多发随机结节）", "short_name": "肺转移瘤", "category": "肿瘤与结节", "modality_hint": "CT", "keywords": ["肺转移", "转移瘤", "多发结节", "随机分布", "大小不等", "炮弹样", "血行转移"], "demo_input": "双肺多发随机分布类圆形实性结节影，边界光滑锐利，大小不等，较大者位于右肺下叶约 18mm，考虑肺转移瘤可能", "demo_slots": {"distribution": "双肺多发随机分布（中下肺野及胸膜下为著）", "size_mm": "18mm", "morphology": "多发大小不等类圆形实性结节，边界光滑锐利", "prelim_dx": "双肺多发转移瘤可能"}, "primary_module": "lung_parenchyma", "suppress_remaining_normal": true, "positive_slots": [{"key": "distribution", "label": "分布特征", "placeholder": "如：双肺弥漫随机分布，以中下肺及外带为著", "required": true, "default_empty": "双肺多发随机分布"}, {"key": "size_mm", "label": "较大结节直径 (mm)", "placeholder": "如：18mm", "required": true, "default_empty": "[__]mm"}, {"key": "morphology", "label": "形态与边界", "placeholder": "如：大小不等类圆形实性结节，边界清晰光整", "required": true, "default_empty": "大小不等类圆形实性结节，边界尚清"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：双肺多发转移瘤可能", "required": true, "default_empty": "双肺多发转移瘤可能"}], "findings_template": "{distribution}见{morphology}，较大者最大径约{size_mm}。", "pertinent_negatives": [{"id": "pn_met_septic", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别血源性肺脓肿/感染性多发结节（Septic Emboli）", "label": "结节内无明显厚壁空洞、气液平及周围大片磨玻璃晕征", "negative_text_standard": "多发结节密度尚均匀，未见明确厚壁空洞、液平及广泛周围出血性磨玻璃晕征（不支持典型血源性感染栓塞）。", "negative_text_concise": "结节未见明显空洞液平及广泛晕征。", "positive_override_template": "部分结节伴空洞液平及明显晕征，需鉴别血源性感染栓塞或肉芽肿性血管炎。", "positive_impression_addition": "部分结节伴空洞晕征，注意鉴别感染或血管炎"}, {"id": "pn_met_miliary_tb", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别血行播散型肺结核（粟粒大小均匀）", "label": "结节大小不等，不支持均匀粟粒样血播结核", "negative_text_standard": "病灶大小不一、边界锐利，非均匀一致 1–3mm 粟粒结节分布，未见树芽征。", "negative_text_concise": "结节大小不一，不支持典型粟粒型肺结核。", "positive_override_template": "双肺呈均匀一致粟粒状微结节，需重点鉴别急性血行播散型肺结核。", "positive_impression_addition": "注意鉴别血行播散型肺结核"}, {"id": "pn_met_lymphangitis", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "排查合并癌性淋巴管炎（小叶间隔结节样增厚）", "label": "双肺小叶间隔无明显结节状不规则增厚", "negative_text_standard": "双肺支气管血管束及小叶间隔未见明显串珠样/结节状增厚（未见典型癌性淋巴管炎征象）。", "negative_text_concise": "未见明显癌性淋巴管炎征象。", "positive_override_template": "伴双肺小叶间隔串珠样不规则增厚，提示合并癌性淋巴管炎。", "positive_impression_addition": "伴癌性淋巴管炎可能"}, {"id": "pn_met_nodes", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "评估肺门及纵隔淋巴结转移", "label": "纵隔及双侧肺门未见明显肿大淋巴结", "negative_text_standard": "纵隔及双侧肺门未见明显肿大淋巴结。", "negative_text_concise": "纵隔及肺门未见明显肿大淋巴结。", "positive_override_template": "伴纵隔及肺门多发肿大淋巴结，转移待排。", "positive_impression_addition": "伴纵隔/肺门淋巴结转移待排"}, {"id": "pn_met_pleura_bone", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "排除胸膜/胸水及胸廓骨转移", "label": "无胸腔积液及扫描野骨质破坏", "negative_text_standard": "双侧胸膜未见明显结节状增厚及胸腔积液；胸廓骨质未见明确转移性骨质破坏。", "negative_text_concise": "未见胸腔积液及骨转移征象。", "positive_override_template": "伴 [__] 侧胸腔积液及/或胸椎/肋骨转移性骨质破坏。", "positive_impression_addition": "伴胸腔积液/胸廓骨转移待排"}], "impression_rules": {"guideline_ref": "实体瘤疗效评价标准（RECIST 1.1）靶病灶基线评估规范", "exclude_negative_in_impression": true, "primary_template": "双肺多发实性结节（较大者约{size_mm}），考虑{prelim_dx}。", "recommendation": "建议结合原发肿瘤病史及既往胸部 CT 对比；若原发灶不明，建议行全身增强 CT 或 PET-CT 排查原发灶。"}}, {"id": "lung_abscess", "name": "肺脓肿 / 坏死性肺炎", "short_name": "肺脓肿", "category": "感染性病变", "modality_hint": "CT 增强", "keywords": ["肺脓肿", "脓腔", "气液平", "液气平", "坏死性肺炎", "厚壁空洞"], "demo_input": "右肺下叶背段见一约 45×38mm 厚壁空洞性病变，内壁尚光整，腔内见明显气液平面，周围见片状渗出影，考虑肺脓肿形成", "demo_slots": {"location": "右肺下叶背段", "size_mm": "45×38mm", "cavity_signs": "厚壁空洞性病灶，内壁尚光整，腔内见明确气液平面，周围伴大片磨玻璃渗出", "prelim_dx": "肺脓肿形成"}, "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "好发及受累肺段", "placeholder": "如：右肺下叶背段 / 右肺上叶后段", "required": true, "default_empty": "[__肺叶/肺段]"}, {"key": "size_mm", "label": "脓腔大小 (mm)", "placeholder": "如：45×38mm", "required": true, "default_empty": "[__]×[__]mm"}, {"key": "cavity_signs", "label": "空洞壁与气液平特征", "placeholder": "如：厚壁空洞，内壁尚光整，见气液平面，周围大片炎性渗出", "required": true, "default_empty": "厚壁空洞伴气液平面，周围伴炎性渗出"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：肺脓肿 / 坏死性肺炎", "required": true, "default_empty": "肺脓肿形成"}], "findings_template": "{location}见一约{size_mm}之{cavity_signs}。", "pertinent_negatives": [{"id": "pn_abs_ca_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "核心鉴别：空洞型肺鳞癌（偏心厚壁、内壁结节凹凸不平）", "label": "空洞内壁尚光整，无明显偏心壁结节及实性肿块", "negative_text_standard": "空洞内壁较光整，壁厚尚均匀，未见明确突向腔内之偏心性实性壁结节（不支持典型癌性空洞）。", "negative_text_concise": "洞壁尚光整，未见明显癌性壁结节。", "positive_override_template": "空洞壁厚薄不均呈偏心性，内壁见软组织壁结节，需高度警惕空洞型肺癌。", "positive_impression_addition": "洞壁不规则见壁结节，警惕空洞型肺癌"}, {"id": "pn_abs_empyema", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "pleura", "clinical_intent": "核心鉴别：包裹性脓胸（胸膜分裂征、与胸壁呈钝角）", "label": "病变与胸壁呈锐角且无典型“胸膜分裂征”", "negative_text_standard": "病灶主体位于肺实质内，与胸壁交角呈锐角，未见明显“胸膜分裂征”及大范围包裹性脓胸。", "negative_text_concise": "未见明显胸膜分裂征及包裹性脓胸。", "positive_override_template": "见典型“胸膜分裂征”及局部包裹性胸腔积液，考虑合并脓胸或以脓胸为主。", "positive_impression_addition": "合并包裹性脓胸可能"}, {"id": "pn_abs_bpf", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "急诊并发症必排：破入胸膜腔致液气胸 / 支气管胸膜瘘", "label": "胸膜腔未见液气胸及支气管胸膜瘘征象", "negative_text_standard": "病灶未见明确破溃至胸膜腔，双侧胸膜腔未见明确液气胸及气胸影。", "negative_text_concise": "未见破入胸膜腔及液气胸。", "positive_override_template": "同侧胸膜腔见明确液气胸影，提示脓肿破溃并发支气管胸膜瘘。", "positive_impression_addition": "并发液气胸/支气管胸膜瘘可能"}, {"id": "pn_abs_bronchus", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "trachea_bronchi", "clinical_intent": "排除近端支气管异物/占位阻塞继发脓肿", "label": "近端叶段支气管通畅无异物或占位截断", "negative_text_standard": "引流支气管及近端大气道通畅，未见明确高密度异物或软组织肿瘤截断。", "negative_text_concise": "近端支气管通畅，未见异物及占位阻塞。", "positive_override_template": "近端支气管见腔内占位/异物阻塞，考虑阻塞后继发肺脓肿。", "positive_impression_addition": "近端气道阻塞，阻塞性肺脓肿待排"}, {"id": "pn_abs_tb", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别干酪性肺结核空洞", "label": "其余肺野未见典型多形性结核播散树芽征及钙化", "negative_text_standard": "双肺其余区域未见典型多发树芽征、卫星灶及陈旧钙化灶。", "negative_text_concise": "余肺未见明显结核播散征象。", "positive_override_template": "双肺上叶伴多发树芽征及卫星灶，需鉴别干酪空洞型肺结核。", "positive_impression_addition": "注意鉴别空洞型肺结核"}], "impression_rules": {"guideline_ref": "中国成人肺脓肿及坏死性肺炎影像鉴别诊疗规范", "exclude_negative_in_impression": true, "primary_template": "{location}空洞性病变伴气液平（约{size_mm}），考虑{prelim_dx}。", "recommendation": "建议结合发热、脓臭痰及病原学培养强效抗感染治疗并体位引流，治疗后复查胸部 CT 排除隐匿性肿瘤基础。"}}, {"id": "pulmonary_fungal", "name": "肺真菌感染（侵袭性曲霉 / 曲霉菌球 / 隐球菌）", "short_name": "肺真菌感染", "category": "感染性病变", "modality_hint": "CT", "keywords": ["真菌", "曲霉", "曲霉菌球", "隐球菌", "晕征", "空气半月征", "反晕征"], "demo_input": "右肺上叶见一约 24mm 实性结节伴周围明显磨玻璃“晕征”，免疫功能低下背景下考虑侵袭性肺曲霉病可能", "demo_slots": {"location": "右肺上叶", "size_mm": "24mm", "fungal_signs": "实性结节伴周围磨玻璃“晕征”", "prelim_dx": "肺真菌感染（侵袭性曲霉病/隐球菌病）可能"}, "primary_module": "lung_parenchyma", "positive_slots": [{"key": "location", "label": "受累肺叶/肺段", "placeholder": "如：右肺上叶 / 双肺胸膜下", "required": true, "default_empty": "[__肺叶]"}, {"key": "size_mm", "label": "主要病灶大小 (mm)", "placeholder": "如：24mm", "required": true, "default_empty": "[__]mm"}, {"key": "fungal_signs", "label": "特征性真菌征象", "placeholder": "如：实性结节伴磨玻璃“晕征” / 空气半月征 / 反晕征", "options": ["实性结节伴周围磨玻璃“晕征”", "空洞内可移动软组织球影伴“空气半月征”", "多发胸膜下结节/实变伴空洞（隐球菌倾向）", "反晕征（毛霉/机化性肺炎鉴别）"], "required": true, "default_empty": "结节实变影伴周围磨玻璃晕征"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：侵袭性肺曲霉病可能 / 肺隐球菌病待排", "required": true, "default_empty": "肺真菌感染可能"}], "findings_template": "{location}见{fungal_signs}，较大者约{size_mm}。", "pertinent_negatives": [{"id": "pn_fun_ca", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别出血性肺转移瘤或周围型肺癌", "label": "病灶无显著分叶毛刺及胸膜凹陷", "negative_text_standard": "病灶未见典型深分叶、短毛刺及胸膜凹陷等典型周围型肺癌征象。", "negative_text_concise": "未见典型肺癌分叶毛刺征象。", "positive_override_template": "病灶呈显著深分叶、毛刺及胸膜凹陷，需高度鉴别原发性肺癌。", "positive_impression_addition": "形态欠典型，需鉴别肺部恶性肿瘤"}, {"id": "pn_fun_vessel", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "侵袭性曲霉/毛霉大咯血红线：排除大血管侵犯及假性动脉瘤", "label": "邻近肺动脉分支未见明显包绕侵蚀（平扫初评）", "negative_text_standard": "病灶未见紧贴并侵蚀肺门大血管及主动脉壁征象。", "negative_text_concise": "未见邻近肺门大血管明显受侵。", "positive_override_template": "病灶紧贴肺动脉分支，警惕血管侵袭致致命性大咯血，建议 CTA 评估。", "positive_impression_addition": "病灶紧邻肺动脉，警惕大咯血风险"}, {"id": "pn_fun_tb", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别继发性肺结核", "label": "未见典型上叶尖后段多形性纤维钙化及树芽播散", "negative_text_standard": "双肺未见典型纤维条索、钙化灶及沿气道分布树芽征。", "negative_text_concise": "未见典型肺结核多形性征象。", "positive_override_template": "伴多发纤维钙化及树芽征，需鉴别或合并肺结核。", "positive_impression_addition": "注意鉴别或合并肺结核"}, {"id": "pn_fun_nodes", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "评估纵隔/肺门坏死肿大淋巴结", "label": "纵隔及肺门未见明显肿大淋巴结", "negative_text_standard": "纵隔及双侧肺门未见明显肿大淋巴结。", "negative_text_concise": "纵隔及肺门未见明显肿大淋巴结。", "positive_override_template": "纵隔及肺门见多发肿大淋巴结，注意鉴别肉芽肿感染或肿瘤。", "positive_impression_addition": "伴纵隔/肺门淋巴结肿大"}, {"id": "pn_fun_pleura", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "排除合并真菌性胸膜炎/气胸", "label": "无胸腔积液及气胸", "negative_text_standard": "双侧胸膜无明显增厚，胸膜腔未见明显积液及气胸。", "negative_text_concise": "未见胸腔积液及气胸。", "positive_override_template": "伴 [__] 侧胸腔积液或气胸。", "positive_impression_addition": "伴胸腔积液/气胸"}], "impression_rules": {"guideline_ref": "EORTC/MSGERC 侵袭性真菌病影像诊断标准", "exclude_negative_in_impression": true, "primary_template": "{location}病变（约{size_mm}），考虑{prelim_dx}。", "recommendation": "建议结合免疫状态、血清 GM/G 试验、隐球菌荚膜抗原及支气管肺泡灌洗液（BALF）mNGS 明确病原学。"}}, {"id": "ild_uip", "name": "间质性肺疾病（ILD / UIP 型肺纤维化）", "short_name": "间质性肺病 (ILD)", "category": "气道与慢病", "modality_hint": "CT HRCT", "keywords": ["间质性肺病", "ild", "uip", "nsip", "肺纤维化", "蜂窝肺", "网格影", "牵拉性支扩", "ipf"], "demo_input": "双肺下叶胸膜下及基底段分布为主的网格状影、蜂窝肺改变及牵拉性支气管扩张，符合 UIP 型间质性肺疾病表现", "demo_slots": {"distribution": "双肺下叶胸膜下及基底段分布为著", "ild_signs": "弥漫性网格影、多层蜂窝状肺改变及牵拉性支气管扩张", "prelim_dx": "间质性肺疾病（UIP 型肺纤维化表现）"}, "primary_module": "lung_parenchyma", "suppress_remaining_normal": true, "positive_slots": [{"key": "distribution", "label": "分布梯度特征", "placeholder": "如：双肺下叶胸膜下及基底段分布为著", "options": ["双肺下叶胸膜下及基底段分布为著", "双肺中下野弥漫分布伴胸膜下豁免（NSIP倾向）", "双肺上中叶支气管血管束分布"], "required": true, "default_empty": "双肺胸膜下及双下肺为著"}, {"key": "ild_signs", "label": "间质纤维化征象", "placeholder": "如：网格影、蜂窝肺改变及牵拉性支气管扩张", "required": true, "default_empty": "网格影、小叶间隔增厚及牵拉性支气管扩张"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：UIP 型间质性肺疾病（IPF 可能）/ NSIP", "required": true, "default_empty": "间质性肺疾病（ILD）"}], "findings_template": "{distribution}见{ild_signs}。", "pertinent_negatives": [{"id": "pn_ild_ae", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "急诊必排：IPF 急性加重（AE-IPF）或合并机会性感染", "label": "背景纤维化外未见新发大片弥漫性磨玻璃渗出及实变", "negative_text_standard": "双肺纤维化区之外未见新发广泛大片磨玻璃影及实变渗出（不支持急性加重 AE-IPF 或合并重症肺炎）。", "negative_text_concise": "未见明显急性加重（AE-IPF）大片磨玻璃渗出。", "positive_override_template": "在慢性纤维化背景上新发双肺广泛磨玻璃影及实变，警惕 ILD 急性加重或合并感染。", "positive_impression_addition": "伴新发大片磨玻璃影，警惕 ILD 急性加重或合并感染"}, {"id": "pn_ild_ca", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "IPF 为肺癌极高危人群：必排纤维化背景隐匿肺癌", "label": "纤维化背景内未见明确孤立性实性结节或肿块", "negative_text_standard": "双肺纤维化区域及余肺内未见明确异常实性结节及占位肿块影。", "negative_text_concise": "未见合并肺内明确占位结节。", "positive_override_template": "在纤维化背景内见 [__] 叶 [__] mm 异常实性结节/肿块，高度警惕合并肺癌。", "positive_impression_addition": "纤维化背景内见异常结节/肿块，肺癌待排"}, {"id": "pn_ild_hp_diff", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "鉴别慢性过敏性肺炎（HP）及结节病", "label": "无明显空气潴留马赛克灌注及弥漫微结节", "negative_text_standard": "双肺未见显著马赛克衰减/三密度征及沿淋巴管分布之多发微结节。", "negative_text_concise": "未见显著马赛克灌注及淋巴管微结节。", "positive_override_template": "伴明显马赛克衰减及小叶中心磨玻璃结节，需鉴别纤维化型过敏性肺炎（HP）。", "positive_impression_addition": "注意鉴别纤维化型过敏性肺炎（HP）"}, {"id": "pn_ild_pah", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "评估肺纤维化继发肺动脉高压", "label": "主肺动脉未见明显增宽及右心增大", "negative_text_standard": "主肺动脉管径尚正常（主肺动脉/升主动脉径比 < 1），右心未见明显增大。", "negative_text_concise": "主肺动脉未见明显增宽。", "positive_override_template": "主肺动脉增宽伴右心增大，提示继发肺动脉高压。", "positive_impression_addition": "伴肺动脉高压可能"}, {"id": "pn_ild_ctd", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "hilum_mediastinum", "clinical_intent": "排查结缔组织病相关 ILD（如系统性硬化食管扩张）", "label": "食管未见显著扩张积液，无心包积液及胸腔积液", "negative_text_standard": "胸段食管未见明显扩张及液气平，心包及双侧胸膜腔未见明显积液。", "negative_text_concise": "食管无明显扩张，心包及胸腔无积液。", "positive_override_template": "伴胸段食管显著扩张积液/胸膜或心包积液，提示结缔组织病相关 ILD（CTD-ILD）可能。", "positive_impression_addition": "伴食管扩张/浆膜腔积液，提示 CTD-ILD 可能"}], "impression_rules": {"guideline_ref": "ATS/ERS/JRS/ALAT 特发性肺纤维化（IPF/UIP）HRCT 诊断指南", "exclude_negative_in_impression": true, "primary_template": "双肺{prelim_dx}。", "recommendation": "建议呼吸科结合肺功能（DLCO）、风湿免疫自身抗体谱及职业暴露史进行多学科（MDD）病因诊断。"}}, {"id": "pneumothorax", "name": "自发性 / 创伤性气胸", "short_name": "气胸", "category": "胸膜与纵隔急诊", "modality_hint": "CT 急诊", "keywords": ["气胸", "液气胸", "肺压缩", "张力性气胸", "胸膜腔积气", "游离气体"], "demo_input": "右侧胸膜腔见弧形无肺纹理透亮气体影，右肺组织受压压缩约 40%，右肺尖见少许胸膜下肺大疱，考虑右侧自发性气胸", "demo_slots": {"side_chest": "右侧", "compression": "约 40%", "cause_signs": "同侧肺尖部见胸膜下小肺大疱", "prelim_dx": "右侧自发性气胸"}, "primary_module": "pleura", "positive_slots": [{"key": "side_chest", "label": "患侧", "placeholder": "右侧 / 左侧 / 双侧", "options": ["右侧", "左侧", "双侧"], "required": true, "default_empty": "[__]侧"}, {"key": "compression", "label": "肺组织压缩比例 (%)", "placeholder": "如：约 40%", "required": true, "default_empty": "约[__]%"}, {"key": "cause_signs", "label": "病因线索（肺大疱/肋骨骨折等）", "placeholder": "如：肺尖部见胸膜下小肺大疱", "required": false, "default_empty": ""}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：右侧自发性气胸", "required": true, "default_empty": "气胸"}], "findings_template": "{side_chest}胸膜腔见弧形无肺纹理游离气体影，同侧肺组织压缩{compression}{cause_signs_clause}。", "pertinent_negatives": [{"id": "pn_ptx_tension", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "急诊致命红线：排除张力性气胸（纵隔向健侧显著移位、膈肌低平）", "label": "纵隔居中，未见向健侧显著移位（排除张力性气胸）", "negative_text_standard": "纵隔居中，未见向健侧显著移位，同侧膈肌未见明显下移压平（不支持典型张力性气胸）。", "negative_text_concise": "纵隔居中，不支持张力性气胸。", "positive_override_template": "纵隔明显向健侧移位，同侧膈肌压平下移，高度提示张力性气胸，请临床立即紧急减压！", "positive_impression_addition": "纵隔向健侧移位，高度提示张力性气胸（危急值！）"}, {"id": "pn_ptx_hemothorax", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "排除合并血气胸（高密度胸水/液气平）", "label": "胸膜腔未见明显高密度积血及液气平面", "negative_text_standard": "患侧胸膜腔内未见明显积液或高密度积血影及液气平面（排除血气胸）。", "negative_text_concise": "未见合并血气胸及胸腔积液。", "positive_override_template": "同侧胸膜腔见液气平面及较高密度积液，提示合并血气胸/液气胸。", "positive_impression_addition": "合并血气胸/液气胸"}, {"id": "pn_ptx_mediastinum", "group": "staging", "group_label": "分期与并发症排除", "target_module": "hilum_mediastinum", "clinical_intent": "排除合并纵隔气肿及胸壁皮下气肿", "label": "未见纵隔气肿及胸壁皮下气肿", "negative_text_standard": "纵隔内未见游离积气影，胸壁软组织未见明显皮下气肿。", "negative_text_concise": "未见纵隔气肿及皮下气肿。", "positive_override_template": "伴纵隔积气及/或胸壁广泛皮下气肿。", "positive_impression_addition": "合并纵隔气肿/皮下气肿"}, {"id": "pn_ptx_rib", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "thoracic_cage", "clinical_intent": "外伤排查：排除肋骨骨折（鉴别创伤性 vs 自发性）", "label": "双侧肋骨及胸廓骨质连续无明确骨折", "negative_text_standard": "双侧肋骨、胸骨及胸椎未见明确骨折线（不支持创伤性气胸）。", "negative_text_concise": "未见明确肋骨骨折。", "positive_override_template": "伴 [__] 侧第 [__] 肋骨骨折，考虑创伤性气胸。", "positive_impression_addition": "伴肋骨骨折（创伤性气胸）"}, {"id": "pn_ptx_cystic", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "排除 LAM/LCH 弥漫囊性肺病或恶性肺病变继发气胸", "label": "对侧及余肺实质未见弥漫薄壁囊腔及占位肿块", "negative_text_standard": "双肺实质未见弥漫均匀分布薄壁真性囊腔（不支持 LAM/LCH），未见明确实性占位肿块。", "negative_text_concise": "余肺未见弥漫囊性肺病及占位。", "positive_override_template": "双肺见弥漫薄壁囊腔（警惕 LAM/LCH 继发气胸）。", "positive_impression_addition": "双肺弥漫薄壁囊腔，注意鉴别 LAM/LCH"}], "impression_rules": {"guideline_ref": "BTS / 中国自发性气胸诊治专家共识", "exclude_negative_in_impression": true, "primary_template": "{prelim_dx}（同侧肺压缩{compression}）。", "recommendation": "建议胸外科/急诊科结合血氧及呼吸困难程度评估吸氧保守观察或胸腔闭式引流治疗。"}}, {"id": "pleural_effusion", "name": "胸腔积液（单/双侧，性质待查）", "short_name": "胸腔积液", "category": "胸膜与纵隔急诊", "modality_hint": "CT", "keywords": ["胸腔积液", "胸水", "包裹性积液", "血胸", "脓胸", "压迫性肺不张"], "demo_input": "右侧胸膜腔见中量弧形液性密度影，邻近右肺下叶受压膨胀不全，考虑右侧中量胸腔积液", "demo_slots": {"side_chest": "右侧", "amount": "中量", "atelectasis": "邻近肺下叶受压膨胀不全", "prelim_dx": "右侧中量胸腔积液"}, "primary_module": "pleura", "positive_slots": [{"key": "side_chest", "label": "侧别", "placeholder": "右侧 / 左侧 / 双侧", "options": ["右侧", "左侧", "双侧"], "required": true, "default_empty": "[__]侧"}, {"key": "amount", "label": "积液量", "placeholder": "少量 / 中量 / 大量", "options": ["少量", "中量", "大量"], "required": true, "default_empty": "[__]量"}, {"key": "atelectasis", "label": "邻近肺组织受压表现", "placeholder": "如：邻近肺下叶受压膨胀不全", "required": false, "default_empty": ""}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：右侧中量胸腔积液", "required": true, "default_empty": "胸腔积液"}], "findings_template": "{side_chest}胸膜腔见{amount}弧形液性密度影{atelectasis_clause}。", "pertinent_negatives": [{"id": "pn_eff_malignant", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "pleura", "clinical_intent": "核心鉴别：恶性胸膜转移/胸膜间皮瘤（胸膜结节状/环状增厚）", "label": "胸膜无不规则结节状增厚及纵隔胸膜受累", "negative_text_standard": "壁层及脏层胸膜光滑无明显结节状增厚（<10mm），纵隔胸膜未见明显增厚受累（不支持典型恶性胸膜病变）。", "negative_text_concise": "胸膜光滑，未见明显结节状恶性增厚。", "positive_override_template": "胸膜呈不规则结节状或环状增厚并累及纵隔胸膜，高度警惕恶性胸膜转移或胸膜间皮瘤。", "positive_impression_addition": "伴胸膜结节状增厚，恶性胸膜病变待排"}, {"id": "pn_eff_empyema", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "pleura", "clinical_intent": "鉴别包裹性脓胸（胸膜分裂征、腔内气体、胸膜外脂肪增厚）", "label": "积液呈游离分布，无明显分隔包裹及胸膜外脂肪渗出", "negative_text_standard": "积液呈游离重力分布，内部密度尚均匀，未见包裹分隔、胸膜分裂征及积气（不支持脓胸）。", "negative_text_concise": "积液游离均匀，未见包裹脓胸征象。", "positive_override_template": "呈包裹性积液伴“胸膜分裂征”及胸膜外脂肪增厚，考虑脓胸可能。", "positive_impression_addition": "提示包裹性脓胸可能"}, {"id": "pn_eff_heart", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "heart_great_vessels", "clinical_intent": "鉴别心衰漏出液（心影增大、心包积液、小叶间隔增厚）", "label": "心影大小正常，无心包积液及肺水肿征象", "negative_text_standard": "心影形态大小未见明显增大，心包无积液，肺野未见心源性肺水肿表现。", "negative_text_concise": "心影不大，未见心源性肺水肿及心包积液。", "positive_override_template": "伴心影增大、心包积液及小叶间隔光滑增厚，考虑心功能不全漏出性积液可能。", "positive_impression_addition": "伴心影增大/肺水肿，考虑心源性积液可能"}, {"id": "pn_eff_lung_ca", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "lung_parenchyma", "clinical_intent": "排查肺实质内隐匿原发肿瘤或肺炎", "label": "双肺实质内未见明确占位肿块及大片实变", "negative_text_standard": "双肺实质（除受压膨胀不全外）未见明确占位肿块及大片感染实变影。", "negative_text_concise": "双肺实质未见明确占位及大片炎症。", "positive_override_template": "肺实质内见异常占位肿块/实变影，考虑恶性或肺炎旁胸腔积液。", "positive_impression_addition": "肺内见异常占位/实变，注意排查病因"}, {"id": "pn_eff_abdomen", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "upper_abdomen", "clinical_intent": "排查肝硬化腹水/膈下病变所致肝性胸水", "label": "扫描野内肝脏及上腹部未见明确肝硬化腹水及脓肿", "negative_text_standard": "扫描野内肝脏形态密度未见明显异常，未见明显腹水及膈下脓肿。", "negative_text_concise": "扫描野上腹部未见明显腹水及膈下病变。", "positive_override_template": "伴肝硬化及腹水征象（肝性胸水待排）。", "positive_impression_addition": "伴肝硬化/腹水征象"}], "impression_rules": {"guideline_ref": "胸腔积液 CT 良恶性及渗出/漏出液鉴别规范", "exclude_negative_in_impression": true, "primary_template": "{prelim_dx}。", "recommendation": "建议结合临床病史、超声定位胸腔穿刺胸水生化/细胞学检查明确积液性质与病因。"}}, {"id": "pulmonary_embolism", "name": "肺动脉栓塞（CTPA 急诊）", "short_name": "肺动脉栓塞 (PE)", "category": "胸膜与纵隔急诊", "modality_hint": "CTPA 急诊", "keywords": ["肺栓塞", "肺动脉栓塞", "pe", "ctpa", "充盈缺损", "马鞍状栓子", "肺梗死"], "demo_input": "左右肺动脉主干及双肺下叶肺动脉分支腔内见多发条状低密度充盈缺损影，考虑急性肺动脉栓塞", "demo_slots": {"location": "左右肺动脉主干及双肺下叶肺动脉分支", "thrombus_signs": "多发类圆形及条状低密度充盈缺损，呈骑跨/附壁分布", "prelim_dx": "急性肺动脉栓塞"}, "primary_module": "heart_great_vessels", "positive_slots": [{"key": "location", "label": "累及肺动脉分支", "placeholder": "如：肺动脉主干分叉处（马鞍状）/ 右肺动脉及叶段分支", "required": true, "default_empty": "[__肺动脉分支]"}, {"key": "thrombus_signs", "label": "充盈缺损形态", "placeholder": "如：腔内多发低密度充盈缺损，局部管腔闭塞", "required": true, "default_empty": "腔内低密度充盈缺损影"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：急性肺动脉栓塞", "required": true, "default_empty": "急性肺动脉栓塞"}], "findings_template": "CTPA 示{location}腔内见{thrombus_signs}。", "pertinent_negatives": [{"id": "pn_pe_rv_strain", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "危险分层核心指标：排除右心室负荷过重（RV/LV > 1.0、室间隔变平/左移、对比剂反流下腔静脉）", "label": "右心室未见明显增大（RV/LV < 1.0），室间隔无平直左移", "negative_text_standard": "右心室形态大小尚在正常范围（轴位 RV/LV 径比 < 1.0），室间隔弧度正常无平直或向左心室膨隆，未见明显对比剂反流至下腔静脉及肝静脉。", "negative_text_concise": "RV/LV < 1.0，未见明显右心负荷增大征象。", "positive_override_template": "右心室明显增大（RV/LV > 1.0），室间隔平直/向左膨隆伴对比剂反流肝静脉，提示显著右心功能不全（中高危肺栓塞！）。", "positive_impression_addition": "伴右心室负荷增大征象（RV/LV>1.0，提示中高危 PE！）"}, {"id": "pn_pe_infarct", "group": "staging", "group_label": "分期与并发症排除", "target_module": "lung_parenchyma", "clinical_intent": "排除并发外周楔形肺梗死（Hampton 驼峰）", "label": "双肺外带未见明确楔形实变肺梗死灶", "negative_text_standard": "双肺外带胸膜下未见典型楔形实变伴中央透亮之肺梗死灶（Hampton 驼峰）。", "negative_text_concise": "未见明确肺梗死灶。", "positive_override_template": "双肺下叶胸膜下见楔形实变影，提示并发肺梗死。", "positive_impression_addition": "并发肺梗死可能"}, {"id": "pn_pe_dissection", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "heart_great_vessels", "clinical_intent": "胸痛三联排除：胸主动脉未见夹层及壁间血肿", "label": "胸主动脉强化均匀，未见主动脉夹层及壁间血肿", "negative_text_standard": "胸主动脉走行及管径正常，管腔对比剂充盈均匀，未见内膜片及主动脉夹层征象。", "negative_text_concise": "胸主动脉未见夹层征象。", "positive_override_template": "胸主动脉见内膜片撕裂，合并主动脉夹层（危急值！）。", "positive_impression_addition": "合并主动脉夹层（危急值！）"}, {"id": "pn_pe_tumor_embolus", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "hilum_mediastinum", "clinical_intent": "鉴别肺动脉肉瘤或纵隔占位外压", "label": "充盈缺损无明显血管膨胀及异常强化（排除肺动脉肉瘤）", "negative_text_standard": "肺动脉管腔未见局部膨胀性扩张及充盈缺损内异常强化，纵隔肺门未见软组织肿块压迫肺动脉。", "negative_text_concise": "未见肺动脉肉瘤及纵隔占位压迫。", "positive_override_template": "主肺动脉充盈缺损伴管腔膨胀及轻度强化，需鉴别肺动脉肉瘤。", "positive_impression_addition": "注意鉴别肺动脉肉瘤或纵隔占位"}, {"id": "pn_pe_pleura", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "排除合并反应性胸腔积液及心包积液", "label": "无明显胸腔积液及心包积液", "negative_text_standard": "双侧胸膜腔及心包腔未见明显积液。", "negative_text_concise": "无胸腔及心包积液。", "positive_override_template": "伴少量/中量胸腔积液或心包积液。", "positive_impression_addition": "伴胸腔/心包积液"}], "impression_rules": {"guideline_ref": "ESC / 中国急性肺血栓栓塞症诊治指南 CTPA 危险分层规范", "exclude_negative_in_impression": true, "primary_template": "{location}{prelim_dx}。", "recommendation": "请急诊/呼吸科立即结合血流动力学、肌钙蛋白及 BNP 行危险分层抗凝/溶栓治疗，并完善双下肢深静脉超声排查 DVT 来源。"}}, {"id": "mediastinal_mass", "name": "纵隔占位（胸腺瘤 / 畸胎瘤 / 淋巴瘤待排）", "short_name": "纵隔占位", "category": "胸膜与纵隔急诊", "modality_hint": "CT 增强", "keywords": ["纵隔占位", "纵隔肿块", "前纵隔", "胸腺瘤", "畸胎瘤", "淋巴瘤", "神经源性肿瘤"], "demo_input": "前纵隔（血管前区）见一约 48×36mm 类圆形软组织肿块，边界尚清，轻中度均匀强化，考虑胸腺瘤可能", "demo_slots": {"compartment": "前纵隔（血管前区）", "size_mm": "48×36mm", "mass_features": "类圆形软组织密度肿块，边界尚清，密度均匀", "prelim_dx": "胸腺瘤可能（纵隔占位）"}, "primary_module": "hilum_mediastinum", "positive_slots": [{"key": "compartment", "label": "纵隔分区（ITMIG）", "placeholder": "前纵隔（血管前区）/ 中纵隔（内脏区）/ 后纵隔（椎旁沟）", "options": ["前纵隔（血管前区）", "中纵隔（内脏区）", "后纵隔（椎旁沟）"], "required": true, "default_empty": "[__纵隔]"}, {"key": "size_mm", "label": "肿块大小 (mm)", "placeholder": "如：48×36mm", "required": true, "default_empty": "[__]×[__]mm"}, {"key": "mass_features", "label": "密度与强化特征", "placeholder": "如：边界尚清，均匀软组织密度，轻中度强化", "required": true, "default_empty": "类圆形软组织肿块，边界尚清"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：胸腺瘤可能 / 成熟畸胎瘤 / 淋巴瘤待排", "required": true, "default_empty": "纵隔占位性病变（胸腺瘤可能）"}], "findings_template": "{compartment}见一占位性病变，大小约{size_mm}，表现为{mass_features}。", "pertinent_negatives": [{"id": "pn_med_teratoma", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "hilum_mediastinum", "clinical_intent": "鉴别成熟畸胎瘤（脂肪/牙齿钙化）及胸骨后甲状腺肿", "label": "瘤内未见脂肪/牙齿样钙化，与颈部甲状腺无延续", "negative_text_standard": "肿块内部未见明确负 CT 值脂肪密度影及牙齿样钙化（不支持典型成熟畸胎瘤），上缘与颈部甲状腺分界清（排除胸骨后甲状腺肿）。", "negative_text_concise": "未见脂肪钙化及与甲状腺延续。", "positive_override_template": "肿块内见明确脂肪、液性及钙化混合成分（符合成熟畸胎瘤）/与甲状腺相连（胸骨后甲状腺肿）。", "positive_impression_addition": "提示成熟畸胎瘤/胸骨后甲状腺肿可能"}, {"id": "pn_med_vessel", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "手术可切除性必排：无名静脉/上腔静脉/主动脉弓及心包侵犯", "label": "与上腔静脉、无名静脉、主动脉弓及心包分界尚清", "negative_text_standard": "肿块与上腔静脉、左右头臂静脉、主动脉弓及心包间尚存脂肪间隙，未见明确血管包绕狭窄及癌栓。", "negative_text_concise": "与纵隔大血管及心包分界尚清。", "positive_override_template": "肿块与大血管/心包间脂肪间隙消失，包绕压迫上腔静脉或头臂静脉，提示侵袭性胸腺瘤/胸腺癌可能。", "positive_impression_addition": "伴纵隔大血管/心包受侵征象（侵袭性可能）"}, {"id": "pn_med_pleura_drop", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "胸腺瘤特征转移：排除胸膜种植结节（Drop Metastasis）", "label": "同侧胸膜未见种植结节及胸腔积液", "negative_text_standard": "双侧胸膜光滑，未见明确多发胸膜种植结节（排除胸腺瘤滴落转移）及胸腔积液。", "negative_text_concise": "未见胸膜种植结节及胸腔积液。", "positive_override_template": "同侧胸膜见多发结节状种植影，提示胸腺瘤胸膜转移（Masaoka IVa 期）。", "positive_impression_addition": "伴胸膜种植转移待排"}, {"id": "pn_med_lymphoma", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "hilum_mediastinum", "clinical_intent": "鉴别纵隔淋巴瘤（多区融合淋巴结）", "label": "纵隔其余分区及腋窝未见多发融合肿大淋巴结", "negative_text_standard": "纵隔其余分区、双肺门及扫描野腋窝未见多发融合肿大淋巴结（不支持典型多区淋巴瘤）。", "negative_text_concise": "余纵隔及腋窝未见多发肿大淋巴结。", "positive_override_template": "伴纵隔多区及双侧腋窝广泛融合肿大淋巴结，淋巴瘤待排。", "positive_impression_addition": "伴多区淋巴结肿大，淋巴瘤待排"}, {"id": "pn_med_airway", "group": "staging", "group_label": "分期与并发症排除", "target_module": "trachea_bronchi", "clinical_intent": "评估气管/主支气管受压狭窄风险", "label": "气管及主支气管无明显受压变窄", "negative_text_standard": "气管及主支气管居中通畅，未见明显外压性管腔狭窄。", "negative_text_concise": "大气道无明显受压狭窄。", "positive_override_template": "肿块明显压迫气管致管腔变窄，请注意气道梗阻风险。", "positive_impression_addition": "伴气管受压变窄"}], "impression_rules": {"guideline_ref": "ITMIG 纵隔分区及胸腺肿瘤 Masaoka-Koga / TNM 分期规范", "exclude_negative_in_impression": true, "primary_template": "{compartment}占位性病变（约{size_mm}），考虑{prelim_dx}。", "recommendation": "建议胸外科就诊，结合增强 CT/纵隔 MRI 及肿瘤标志物（AFP、β-HCG）、重症肌无力抗体评估手术或穿刺活检方案。"}}, {"id": "aortic_dissection", "name": "主动脉夹层 / 壁间血肿（CTA 急诊危急值）", "short_name": "主动脉夹层", "category": "胸膜与纵隔急诊", "modality_hint": "CTA 急诊", "keywords": ["主动脉夹层", "夹层", "内膜片", "真假腔", "壁间血肿", "stanford", "imh"], "demo_input": "降主动脉起始部（左锁骨下动脉以远）至胸主动脉下段见线状低密度内膜片影，将其分隔为真假两腔，考虑 Stanford B 型主动脉夹层", "demo_slots": {"stanford_type": "Stanford B 型（仅累及降主动脉）", "extent": "左锁骨下动脉开口以远至胸主动脉下段", "lumen_signs": "腔内见线状低密度撕裂内膜片，真腔受压变窄、假腔强化略延迟", "prelim_dx": "Stanford B 型主动脉夹层"}, "primary_module": "heart_great_vessels", "positive_slots": [{"key": "stanford_type", "label": "Stanford 分型（决定急诊开胸 vs 介入）", "placeholder": "Stanford A 型（累及升主动脉）/ Stanford B 型（未累及升主动脉）", "options": ["Stanford A 型（累及升主动脉）", "Stanford B 型（仅累及降主动脉）", "主动脉壁间血肿（IMH）"], "required": true, "default_empty": "Stanford [__] 型"}, {"key": "extent", "label": "撕裂累及范围与破口位置", "placeholder": "如：左锁骨下动脉以远至胸主动脉下段", "required": true, "default_empty": "[__主动脉段]"}, {"key": "lumen_signs", "label": "真假腔与内膜片征象", "placeholder": "如：腔内见撕裂内膜片分隔真假两腔，假腔部分血栓化", "required": true, "default_empty": "腔内见线状撕裂内膜片，呈双腔改变"}, {"key": "prelim_dx", "label": "初步诊断倾向", "placeholder": "如：Stanford B 型主动脉夹层", "required": true, "default_empty": "主动脉夹层"}], "findings_template": "胸主动脉{extent}见{lumen_signs}，符合{stanford_type}表现。", "pertinent_negatives": [{"id": "pn_ad_ascending", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "决定外科急诊开胸的最高红线：明确是否逆行累及升主动脉及冠脉开口", "label": "升主动脉及主动脉根部未见撕裂内膜片（确认非 A 型）", "negative_text_standard": "升主动脉管径正常，管腔强化均匀，未见逆行撕裂内膜片，主动脉瓣环及左右冠状动脉开口未见受累（明确排除 Stanford A 型）。", "negative_text_concise": "升主动脉及冠脉开口未见受累。", "positive_override_template": "撕裂累及升主动脉及/或主动脉根部/冠脉开口，属 Stanford A 型夹层（极高危急诊手术指征！）。", "positive_impression_addition": "累及升主动脉（Stanford A 型，极高危危急值！）"}, {"id": "pn_ad_tamponade", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "致命并发症必排：心包积血/心包填塞及纵隔血肿", "label": "心包腔未见高密度积血，纵隔未见破裂血肿", "negative_text_standard": "心包腔未见明显积液及高密度积血（排除心包填塞），纵隔内未见活动性对比剂外溢及破裂血肿。", "negative_text_concise": "无心包积血及纵隔破裂血肿。", "positive_override_template": "心包腔见高密度积血（警惕心包填塞）或纵隔内对比剂外溢（提示夹层先兆/破裂！）。", "positive_impression_addition": "伴心包积血/夹层破裂征象（危急值！）"}, {"id": "pn_ad_arch_branches", "group": "staging", "group_label": "分期与并发症排除", "target_module": "heart_great_vessels", "clinical_intent": "评估弓上三大分支（无名、左颈总、左锁骨下动脉）灌注", "label": "主动脉弓上三大分支开口起自真腔，血流通畅", "negative_text_standard": "头臂干、左颈总动脉及左锁骨下动脉均起自真腔，管腔显影良好，未见内膜片延伸累及及闭塞。", "negative_text_concise": "弓上三大分支显影通畅，未见受累。", "positive_override_template": "弓上 [__] 动脉受内膜片累及或起自假腔致管腔狭窄，警惕脑/上肢缺血。", "positive_impression_addition": "伴弓上分支受累（警惕灌注不良）"}, {"id": "pn_ad_hemothorax", "group": "staging", "group_label": "分期与并发症排除", "target_module": "pleura", "clinical_intent": "排除夹层外渗破入胸膜腔致血胸", "label": "双侧胸膜腔未见高密度积血", "negative_text_standard": "双侧胸膜腔未见明显高密度积血影。", "negative_text_concise": "双侧胸膜腔未见积血。", "positive_override_template": "左侧/双侧胸膜腔见较高密度积液（血胸），高度警惕夹层外渗破裂！", "positive_impression_addition": "伴高密度胸腔积液（警惕血胸/破裂）"}, {"id": "pn_ad_pe", "group": "differential", "group_label": "鉴别诊断排除", "target_module": "heart_great_vessels", "clinical_intent": "胸痛三联排除：肺动脉主干及分支未见充盈缺损", "label": "肺动脉主干及左右分支未见肺栓塞充盈缺损", "negative_text_standard": "肺动脉主干及左右主分支对比剂充盈均匀，未见明确充盈缺损影。", "negative_text_concise": "肺动脉未见明显栓塞。", "positive_override_template": "同时见肺动脉分支充盈缺损。", "positive_impression_addition": "合并肺动脉栓塞"}], "impression_rules": {"guideline_ref": "ACC/AHA & 中国主动脉夹层诊断与治疗规范（危急值报告标准）", "exclude_negative_in_impression": true, "primary_template": "{prelim_dx}（累及{extent}）。", "recommendation": "【危急值提示】请立即通知急诊科/心脏大血管外科绝对卧床、控制血压心率，并尽快完善全胸腹主动脉 CTA 评估腹腔内脏动脉灌注及手术/支架（TEVAR）方案。"}}]}, "meta": {"id": "chest_ct", "name": "胸部 CT", "badge": "CHEST", "priority": "P0", "status": "ready", "disease_count": 15, "modalities": ["CT", "LDCT", "CTPA"], "schema_dir": "chest_ct", "pages_file": "chest-ct.html", "standalone_file": "ChestCT_RadDraft_Demo.html", "system_name": "胸部、心血管与乳腺系统"}}}, "order": ["chest_ct"]};
 </script>
 <script>
 /**
- * ChestCT RadDraft MVP - 前端核心引擎（支持单/多病种合并 + 跨病种防冲突去重）
- * 1. 加载 L1 底板 + L2 Top 5 病种 Schema（兼容本地服务模式与单文件离线 HTML 模式）
- * 2. 支持「正常（未见明显异常）」与 Top 5 病种自由多选合并
- * 3. 短句关键词智能解析（支持一句话同时识别多病种并分句提取各自槽位）
- * 4. 跨病种逻辑防冲突（如合并肺结节时自动屏蔽肺气肿的“未见结节”阴性项）与同主题阴性去重
- * 5. 防漏诊核查机制（待核查阴性 / 已核查阴性 / 改为阳性 / 跳过）
- * 6. 诊断印象严格不含阴性诊断（正常模式除外），纯文本一键复制 + 反馈导出
+ * RadDraft v2.0 - Schema 驱动的通用放射科结构化报告与鉴别阴性工作台引擎
+ * 支持：
+ * - 单部位独立模式 & 全科多部位无缝切换模式（胸部 CT / 膝关节 / 头颅 / 腰椎 / 上腹部）
+ * - CT / MRI 术语自适应 L1 底板融合
+ * - 多病种自由合并 + 跨病种逻辑防冲突自动屏蔽 + 同主题去重
+ * - 鉴别阴性显性核查与一键“阴转阳”联动
+ * - 【诊断印象】严格不含阴性诊断（正常模式输出「未见明显异常」）
+ * - 科研评测计时与标准化 JSONL 日志导出（对接 evaluation/evaluate_reports.py）
  */
 
 const NORMAL_MODE_ID = "__normal__";
-
-const INCIDENTAL_LIBRARY = [
-  {
-    id: "coronary_calc",
-    label: "冠脉钙化",
-    target_module: "heart_great_vessels",
-    finding: "冠状动脉走行区见点条状高密度钙化影。",
-    impression: "冠状动脉钙化，请结合临床心电图评估。"
-  },
-  {
-    id: "aortic_athero",
-    label: "主动脉硬化",
-    target_module: "heart_great_vessels",
-    finding: "主动脉壁见散在点片状钙化影。",
-    impression: "主动脉粥样硬化改变。"
-  },
-  {
-    id: "old_fibrosis",
-    label: "少许慢性纤维灶",
-    target_module: "lung_parenchyma",
-    finding: "另见双肺少许陈旧性纤维条索影。",
-    impression: "双肺少许慢性纤维条索灶。"
-  },
-  {
-    id: "fatty_liver",
-    label: "扫描野脂肪肝提示",
-    target_module: "upper_abdomen",
-    finding: "扫描野内所见肝脏实质密度减低，提示脂肪肝可能。",
-    impression: "脂肪肝可能，建议腹部超声进一步评估。"
-  },
-  {
-    id: "spine_degen",
-    label: "胸椎退行性变",
-    target_module: "thoracic_cage",
-    finding: "胸椎椎体边缘见轻度骨质增生，呈退行性改变。",
-    impression: "胸椎退行性变。"
-  }
-];
-
-/**
- * 跨病种阴性冲突规则：当患者同时勾选了某些共病时，
- * 另一病种中与之矛盾的阴性描述应自动屏蔽，避免报告自相矛盾。
- */
-const PN_CONFLICT_RULES = {
-  pn_copd_occult_ca: ["lung_nodule_suspicious_ca", "pulmonary_infection_pneumonia", "pulmonary_tuberculosis"],
-  pn_ca_tb_diff: ["pulmonary_tuberculosis", "pulmonary_infection_pneumonia"],
-  pn_pneu_tb_diff: ["pulmonary_tuberculosis"],
-  pn_tb_ca_diff: ["lung_nodule_suspicious_ca"],
-  pn_tb_ntm_diff: ["bronchiectasis_infection"]
-};
-
-/**
- * 跨病种同主题阴性去重标签：同一解剖主题若在多个已选病种中均保持阴性，
- * 报告正文仅保留更全面/靠前的表述，防止重复啰嗦；若任一项被“改为阳性”则阳性优先。
- */
-const PN_DEDUPE_TOPICS = {
-  pn_ca_pleura_bone: "pleura_effusion",
-  pn_pneu_effusion: "pleura_effusion",
-  pn_copd_pah: "pah_heart",
-  pn_bronch_pah: "pah_heart",
-  pn_ca_lymph_nodes: "mediastinal_nodes",
-  pn_tb_node_pleura: "mediastinal_nodes",
-  pn_pneu_obstructive_ca: "trachea_airway",
-  pn_tb_endobronchial: "trachea_airway",
-  pn_bronch_obstruction: "trachea_airway",
-  pn_tb_fungus_diff: "aspergilloma",
-  pn_bronch_aspergilloma: "aspergilloma"
-};
-
-const STORAGE_KEY_SETTINGS = "chestct_raddraft_settings_v1";
-const IS_STANDALONE = Boolean(window.__STANDALONE_SCHEMAS__);
+const STORAGE_KEY_SETTINGS = "raddraft_v2_settings";
+const IS_STANDALONE = Boolean(window.__RADDRAFT_BUNDLE__);
 
 const state = {
-  l1Base: null,
-  l2Diseases: null,
-  protocolKey: "plain",
+  registry: null,
+  anatomies: {}, // anatomyId -> { l1_base, l2_diseases, meta }
+  anatomyOrder: [],
+  currentAnatomyId: null,
+
+  // Per-anatomy active runtime state
+  contextValues: {}, // varKey -> selected string (e.g., side, level)
+  protocolKey: "",
   styleKey: "standard",
+  activeCategory: "全部",
+  searchQuery: "",
   highlightEnabled: true,
-  activeView: "semantic", // semantic | editable
+  activeView: "semantic",
   isNormalMode: false,
-  selectedDiseaseIds: [], // ordered multi-select array
-  slotsByDisease: {}, // diseaseId -> { slotKey: value }
-  // pnId -> { status: 'unverified_neg' | 'verified_neg' | 'flipped_pos' | 'skipped', customPositiveText: '' }
+  selectedDiseaseIds: [],
+  slotsByDisease: {},
   negStates: {},
   selectedIncidentals: new Set(),
-  lastAutoReport: {
-    technique: "",
-    findingsPlain: "",
-    impressionPlain: ""
-  },
+  lastAutoReport: { technique: "", findingsPlain: "", impressionPlain: "" },
   manualEditsDirty: false,
   customAiOverride: null,
-  settings: {
-    baseUrl: "",
-    model: "",
-    apiKey: "",
-    styleSample: ""
-  }
+
+  // Research telemetry state
+  researchMode: false,
+  timerStartMs: null,
+  timerInterval: null,
+  loggedCases: [],
+
+  settings: { baseUrl: "", model: "", apiKey: "", styleSample: "" }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1499,38 +1332,88 @@ function highlightPlaceholders(escapedHtml) {
   return escapedHtml.replace(/(\[[^\]]*__[^\]]*\])/g, '<span class="seg-placeholder">$1</span>');
 }
 
-function loadSettings() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
-    if (raw) {
-      Object.assign(state.settings, JSON.parse(raw));
-    }
-  } catch {
-    // ignore storage errors
-  }
-  $("llmBaseUrl").value = state.settings.baseUrl || "";
-  $("llmModel").value = state.settings.model || "";
-  $("llmApiKey").value = state.settings.apiKey || "";
-  $("personalStyleSample").value = state.settings.styleSample || "";
+function currentPack() {
+  return state.anatomies[state.currentAnatomyId] || null;
 }
 
-function saveSettings() {
-  state.settings.baseUrl = $("llmBaseUrl").value.trim();
-  state.settings.model = $("llmModel").value.trim();
-  state.settings.apiKey = $("llmApiKey").value.trim();
-  state.settings.styleSample = $("personalStyleSample").value.trim();
-  localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(state.settings));
-  $("settingsDialog").close();
-  showToast("个人风格与 LLM 配置已保存");
+function getL1() { return currentPack()?.l1_base || null; }
+function getL2() { return currentPack()?.l2_diseases || null; }
+
+function applyContextVars(text) {
+  let out = String(text || "");
+  for (const [k, v] of Object.entries(state.contextValues)) {
+    out = out.replaceAll(`{${k}}`, v);
+  }
+  return out;
 }
 
 function getDiseaseById(id) {
-  return state.l2Diseases?.diseases.find((d) => d.id === id) || null;
+  return getL2()?.diseases.find((d) => d.id === id) || null;
 }
 
 function getSelectedDiseases() {
   if (state.isNormalMode) return [];
   return state.selectedDiseaseIds.map(getDiseaseById).filter(Boolean);
+}
+
+function getIncidentals() {
+  return getL2()?.incidental_library || [];
+}
+
+/* ==================== 1. 部位切换与初始化 ==================== */
+
+function switchAnatomy(anatomyId, autoLoadFirstDemo = true) {
+  if (!state.anatomies[anatomyId]) return;
+  state.currentAnatomyId = anatomyId;
+
+  const l1 = getL1();
+  const l2 = getL2();
+  const meta = currentPack().meta;
+
+  // Brand header update
+  $("brandBadge").textContent = meta?.badge || l1.anatomy.slice(0, 6).toUpperCase();
+  $("brandTitle").textContent = meta?.name || l1.display_name;
+  $("brandTag").textContent = `Top ${l2.diseases.length} 病种`;
+  $("brandSubtitle").textContent = `${l1.display_name} · 鉴别阴性核查 + 多病种无冲突融合 + 纯阳性印象`;
+  $("diseaseListTitle").textContent = `${meta?.name || l1.anatomy} 常见病（Top ${l2.diseases.length} · 多选合并）`;
+  document.title = `RadDraft · ${meta?.name || l1.display_name}`;
+
+  // Context vars reset
+  state.contextValues = {};
+  for (const cv of (l1.context_vars || [])) {
+    state.contextValues[cv.key] = cv.default || cv.options?.[0]?.key || "";
+  }
+
+  // Protocol & style defaults
+  const protoKeys = Object.keys(l1.scan_protocols || {});
+  state.protocolKey = l1.default_protocol || protoKeys[0] || "";
+  state.styleKey = "standard";
+  state.activeCategory = "全部";
+  state.searchQuery = "";
+  $("diseaseSearchInput").value = "";
+  state.selectedIncidentals = new Set();
+  state.slotsByDisease = {};
+  state.negStates = {};
+  state.customAiOverride = null;
+  state.manualEditsDirty = false;
+
+  renderAnatomyBar();
+  renderContextSelectors();
+  renderProtocolAndStyleSelects();
+  renderComboPresets();
+  renderIncidentalChips();
+
+  const first = l2.diseases[0];
+  if (first && autoLoadFirstDemo) {
+    setSelectedDiseases([first.id], true);
+    $("quickInput").value = first.demo_input;
+    extractSlotsForDisease(first, first.demo_input);
+    renderAllPanels();
+  } else if (first) {
+    setSelectedDiseases([first.id], true);
+  } else {
+    setNormalMode();
+  }
 }
 
 function ensureDiseaseInitialized(diseaseId, forceClearSlots = false) {
@@ -1539,9 +1422,7 @@ function ensureDiseaseInitialized(diseaseId, forceClearSlots = false) {
 
   if (!state.slotsByDisease[diseaseId] || forceClearSlots) {
     const map = {};
-    disease.positive_slots.forEach((s) => {
-      map[s.key] = "";
-    });
+    disease.positive_slots.forEach((s) => { map[s.key] = ""; });
     state.slotsByDisease[diseaseId] = map;
   }
 
@@ -1583,211 +1464,192 @@ function toggleDiseaseSelection(diseaseId) {
     setSelectedDiseases([diseaseId], false);
     return;
   }
-  const exists = state.selectedDiseaseIds.includes(diseaseId);
-  if (exists) {
+  if (state.selectedDiseaseIds.includes(diseaseId)) {
     const remaining = state.selectedDiseaseIds.filter((id) => id !== diseaseId);
-    if (remaining.length === 0) {
-      setNormalMode();
-    } else {
-      setSelectedDiseases(remaining, false);
-    }
+    if (remaining.length === 0) setNormalMode();
+    else setSelectedDiseases(remaining, false);
   } else {
     setSelectedDiseases([...state.selectedDiseaseIds, diseaseId], false);
   }
 }
 
 function renderAllPanels() {
+  renderCategoryTabs();
   renderDiseasePills();
   renderSlotEditors();
   renderNegativesChecklist();
   renderReport();
 }
 
-/* ==================== 1. 跨病种冲突与去重评估 ==================== */
+/* ==================== 2. 跨病种冲突与去重引擎 ==================== */
 
 function evaluateNegativesMeta(selectedDiseases) {
+  const l2 = getL2();
+  const conflictRules = l2?.conflict_rules || {};
+  const dedupeTopics = l2?.dedupe_topics || {};
   const selectedIdSet = new Set(selectedDiseases.map((d) => d.id));
-  const meta = {}; // pnId -> { conflictWith: Disease[], dedupedBy: string | null }
+  const meta = {};
 
-  // Pass 1: Detect cross-disease conflicts
   for (const d of selectedDiseases) {
     for (const pn of d.pertinent_negatives) {
-      const conflictIds = PN_CONFLICT_RULES[pn.id] || [];
+      const conflictIds = conflictRules[pn.id] || [];
       const conflictingDiseases = conflictIds
         .filter((cid) => cid !== d.id && selectedIdSet.has(cid))
         .map(getDiseaseById)
         .filter(Boolean);
-      meta[pn.id] = {
-        conflictWith: conflictingDiseases,
-        dedupedBy: null
-      };
+      meta[pn.id] = { conflictWith: conflictingDiseases, dedupedBy: null };
     }
   }
 
-  // Pass 2: Deduplicate overlapping negative topics across co-selected diseases
-  // (If an item is flipped to positive, it is NEVER deduped; positive always wins.)
-  const seenNegativeTopics = {}; // topic -> { pnId, diseaseName }
+  const seenTopics = {};
   for (const d of selectedDiseases) {
     for (const pn of d.pertinent_negatives) {
       if (meta[pn.id].conflictWith.length > 0) continue;
       const st = state.negStates[pn.id];
       if (!st || st.status === "skipped" || st.status === "flipped_pos") continue;
-
-      const topic = PN_DEDUPE_TOPICS[pn.id];
+      const topic = dedupeTopics[pn.id];
       if (!topic) continue;
-
-      if (seenNegativeTopics[topic]) {
-        meta[pn.id].dedupedBy = seenNegativeTopics[topic].diseaseName;
+      if (seenTopics[topic]) {
+        meta[pn.id].dedupedBy = seenTopics[topic].diseaseName;
       } else {
-        seenNegativeTopics[topic] = { pnId: pn.id, diseaseName: d.short_name };
+        seenTopics[topic] = { pnId: pn.id, diseaseName: d.short_name };
       }
     }
   }
-
   return meta;
 }
 
-/* ==================== 2. 短句智能解析（支持多病种同时提取） ==================== */
+/* ==================== 3. 通用 Schema 驱动短句解析器 ==================== */
 
 function detectDiseasesFromText(text) {
+  const l2 = getL2();
+  if (!l2) return [];
   const lower = text.toLowerCase();
   const scored = [];
 
-  for (const d of state.l2Diseases.diseases) {
+  for (const d of l2.diseases) {
     let score = 0;
-    for (const kw of d.keywords) {
+    for (const kw of (d.keywords || [])) {
       if (lower.includes(kw.toLowerCase())) {
         score += kw.length >= 3 ? 3 : 2;
       }
     }
-    if (score > 0) {
-      scored.push({ disease: d, score });
-    }
+    if (lower.includes(d.short_name.toLowerCase())) score += 4;
+    if (score > 0) scored.push({ disease: d, score });
   }
   scored.sort((a, b) => b.score - a.score);
   return scored.map((s) => s.disease);
-}
-
-function extractLocation(text) {
-  const patterns = [
-    /(?:双肺|右肺|左肺)[上下中]叶(?:[尖后前内外背基底舌]+段)?(?:及[双左右]?肺?[上下中]?叶?[尖后前内外背基底舌]+段)?/g,
-    /(?:双肺|右肺|左肺)(?:上|中|下)叶(?:胸膜下)?/g,
-    /(?:双肺|右肺|左肺)弥漫/g,
-    /双肺(?:野)?/g
-  ];
-  for (const regex of patterns) {
-    const matches = text.match(regex);
-    if (matches && matches.length > 0) {
-      return [...new Set(matches)].join("及");
-    }
-  }
-  return "";
 }
 
 function extractSize(text) {
   const match = text.match(/(\d+(?:\.\d+)?(?:\s*[×xX*]\s*\d+(?:\.\d+)?)?\s*(?:mm|cm|毫米|厘米))/i);
   if (!match) return "";
   let raw = match[1].replace(/\s+/g, "");
-  if (/cm|厘米/i.test(raw)) {
+  if (/cm|厘米/i.test(raw) && !/[×xX*]/.test(raw)) {
     const num = parseFloat(raw);
-    if (!Number.isNaN(num)) {
-      return `${Math.round(num * 10)}mm`;
-    }
+    if (!Number.isNaN(num)) return `${Math.round(num * 10)}mm`;
   }
   return raw.replace(/毫米/g, "mm");
 }
 
 function extractPrelimDx(text) {
   const match = text.match(/(?:初步)?(?:考虑|拟诊|提示|倾向于?|符合|诊断为?)([^，。；\n]+)/);
-  if (match && match[1]) {
-    return match[1].trim();
+  return match && match[1] ? match[1].trim() : "";
+}
+
+function extractContextVarsFromText(text) {
+  const l1 = getL1();
+  if (!l1?.context_vars) return;
+  let changed = false;
+  for (const cv of l1.context_vars) {
+    for (const opt of (cv.options || [])) {
+      if (text.includes(opt.key) || (opt.match && new RegExp(opt.match, "i").test(text))) {
+        state.contextValues[cv.key] = opt.key;
+        const sel = $(`ctx_${cv.key}`);
+        if (sel) sel.value = opt.key;
+        changed = true;
+        break;
+      }
+    }
   }
-  return "";
+  return changed;
 }
 
 function extractSlotsForDisease(disease, clauseText) {
   ensureDiseaseInitialized(disease.id, false);
   const slotMap = state.slotsByDisease[disease.id];
-
-  const loc = extractLocation(clauseText);
   const size = extractSize(clauseText);
   const prelim = extractPrelimDx(clauseText);
 
-  if (loc && "location" in slotMap) slotMap.location = loc;
-  if (prelim && "prelim_dx" in slotMap) slotMap.prelim_dx = prelim;
+  // Generic location patterns across Chest / Brain / Lumbar / Abdomen / Knee
+  const locPatterns = [
+    /(?:L\d\/\d|L\d-S\d|L\d-\d|L\d|S\d)(?:[、及与](?:L\d\/\d|L\d-S\d|L\d-\d|L\d|S\d))*/i,
+    /(?:双肺|右肺|左肺)[上下中]叶(?:[尖后前内外背基底舌]+段)?(?:及[双左右]?肺?[上下中]?叶?[尖后前内外背基底舌]+段)?/,
+    /(?:左|右|双)侧?(?:额叶|顶叶|颞叶|枕叶|基底节区?|丘脑|脑干|桥脑|小脑|半卵圆中心|放射冠|侧脑室旁|鞍区|桥小脑角区)/,
+    /(?:肝左叶|肝右叶|肝尾状叶|肝[SⅠⅡⅢⅣⅤⅥⅦⅧ1-8]+段|胆囊|胆总管|肝门部|胰头|胰体|胰尾|脾脏|[左右双]侧?肾上腺)/,
+    /(?:内侧|外侧)半月板(?:前角|后角|体部(?:及[前后]角)?)?/,
+    /(?:胫骨外侧平台|胫骨内侧平台|胫骨双侧平台|股骨内侧髁(?:外侧面)?|股骨外侧髁|股骨远端干骺端|胫骨近端)/
+  ];
+  let matchedLoc = "";
+  for (const pat of locPatterns) {
+    const m = clauseText.match(pat);
+    if (m && m[0]) { matchedLoc = m[0]; break; }
+  }
 
-  if (disease.id === "lung_nodule_suspicious_ca") {
-    if (size) slotMap.size_mm = size;
-    if (/混杂|部分实性|mggn/i.test(clauseText)) slotMap.density_type = "混杂磨玻璃密度";
-    else if (/纯磨玻璃|pggn/i.test(clauseText)) slotMap.density_type = "纯磨玻璃密度";
-    else if (/磨玻璃|ggn/i.test(clauseText)) slotMap.density_type = "磨玻璃密度";
-    else if (/实性/i.test(clauseText)) slotMap.density_type = "实性密度";
-
-    const margins = [];
-    if (/分叶/.test(clauseText)) margins.push("浅分叶状");
-    if (/短毛刺/.test(clauseText)) margins.push("边缘见短毛刺");
-    else if (/毛刺/.test(clauseText)) margins.push("边缘见毛刺");
-    if (/胸膜牵拉|胸膜凹陷/.test(clauseText)) margins.push("邻近胸膜牵拉凹陷");
-    if (margins.length) slotMap.margin_signs = margins.join("，");
-
-    const internals = [];
-    if (/空泡/.test(clauseText)) internals.push("内见小空泡征");
-    if (/支气管充气|空气支气管/.test(clauseText)) internals.push("内见支气管充气征");
-    if (/血管集束|血管穿行/.test(clauseText)) internals.push("伴血管集束征");
-    if (internals.length) slotMap.internal_signs = internals.join("，");
-  } else if (disease.id === "pulmonary_infection_pneumonia") {
-    const morph = [];
-    if (/大片状?实变|大片实变/.test(clauseText)) morph.push("大片状实变影");
-    else if (/实变/.test(clauseText)) morph.push("斑片状实变影");
-    if (/磨玻璃|渗出/.test(clauseText)) morph.push("周围磨玻璃渗出影");
-    if (/斑片/.test(clauseText) && morph.length === 0) morph.push("多发斑片状高密度影");
-    if (morph.length) slotMap.morphology = morph.join("伴");
-
-    const signs = [];
-    if (/空气支气管|支气管充气/.test(clauseText)) signs.push("内见空气支气管征");
-    if (/边界模糊|边缘欠清/.test(clauseText)) signs.push("边界模糊");
-    if (signs.length) slotMap.internal_signs = signs.join("，");
-  } else if (disease.id === "pulmonary_tuberculosis") {
-    const poly = [];
-    if (/斑片/.test(clauseText)) poly.push("斑片状高密度影");
-    if (/结节/.test(clauseText)) poly.push("多发小结节影");
-    if (/条索/.test(clauseText)) poly.push("纤维条索影");
-    if (/钙化/.test(clauseText)) poly.push("点状钙化灶");
-    if (poly.length) slotMap.polymorphism = poly.join("、");
-
-    const act = [];
-    if (/树芽/.test(clauseText)) act.push("伴小叶中心结节及“树芽征”");
-    if (/空洞/.test(clauseText)) act.push("局部见空洞影");
-    if (/模糊|欠清/.test(clauseText)) act.push("部分边缘模糊欠清");
-    if (act.length) slotMap.activity_signs = act.join("，");
-  } else if (disease.id === "bronchiectasis_infection") {
-    const dil = [];
-    if (/柱状/.test(clauseText)) dil.push("柱状");
-    if (/囊状/.test(clauseText)) dil.push("囊状");
-    if (dil.length) {
-      slotMap.dilation_type = `${dil.join("、")}扩张` + (/管壁增厚/.test(clauseText) ? "，管壁增厚" : "");
+  for (const slot of disease.positive_slots) {
+    const key = slot.key;
+    // 1. Direct prelim diagnosis
+    if (key === "prelim_dx" && prelim) {
+      slotMap[key] = prelim;
+      continue;
     }
-    const inf = [];
-    if (/黏液栓|粘液栓/.test(clauseText)) inf.push("局部管腔内见黏液栓");
-    if (/渗出|斑片/.test(clauseText)) inf.push("周围见斑片状渗出影");
-    if (/印戒征/.test(clauseText)) inf.push("可见“印戒征”");
-    if (inf.length) slotMap.infection_signs = inf.join("，");
-  } else if (disease.id === "copd_emphysema_bullae") {
-    const sub = [];
-    if (/小叶中心/.test(clauseText)) sub.push("小叶中心型");
-    if (/间隔旁/.test(clauseText)) sub.push("间隔旁型");
-    if (/全小叶/.test(clauseText)) sub.push("全小叶型");
-    const baseSub = sub.length ? `${sub.join("及")}肺气肿改变` : "多发无壁低密度肺气肿改变";
-    slotMap.subtype = (/透亮度增高/.test(clauseText) ? "双肺透亮度增高，见" : "") + baseSub;
-
-    if (/肺大[疱泡]/.test(clauseText)) {
-      const bLocMatch = clauseText.match(/([左右双]肺[上下中]叶(?:胸膜下)?)(?:[^，。]*?)(\d+(?:\.\d+)?\s*(?:mm|cm))?[^，。]*肺大[疱泡]/i);
-      if (bLocMatch) {
-        const bSize = bLocMatch[2] ? `，最大径约${bLocMatch[2].replace(/\s+/g, "")}` : (size ? `，最大径约${size}` : "");
-        slotMap.bullae = `${bLocMatch[1]}见肺大疱${bSize}`;
-      } else {
-        slotMap.bullae = `局部胸膜下见肺大疱${size ? `，最大径约${size}` : ""}`;
+    // 2. Direct size slot
+    if ((key === "size_mm" || key.includes("size")) && size) {
+      slotMap[key] = size;
+      continue;
+    }
+    // 3. Custom slot regex if provided in schema
+    if (slot.extract_regex) {
+      try {
+        const m = clauseText.match(new RegExp(slot.extract_regex, "i"));
+        if (m && m[0]) {
+          slotMap[key] = m[0].trim();
+          continue;
+        }
+      } catch { /* ignore invalid regex */ }
+    }
+    // 4. Match against slot options (longest match first)
+    if (Array.isArray(slot.options) && slot.options.length > 0) {
+      const sortedOpts = [...slot.options].sort((a, b) => b.length - a.length);
+      let matchedOpt = "";
+      for (const opt of sortedOpts) {
+        const core = opt.replace(/（.*?）|\(.*?\)/g, "").trim();
+        if (clauseText.includes(opt) || (core.length >= 2 && clauseText.includes(core))) {
+          matchedOpt = opt;
+          break;
+        }
       }
+      if (matchedOpt) {
+        slotMap[key] = matchedOpt;
+        continue;
+      }
+    }
+    // 5. Location slot fallback
+    if ((key === "location" || key === "level" || key === "segment") && matchedLoc) {
+      slotMap[key] = matchedLoc;
+      continue;
+    }
+    // 6. Displacement / depth numeric snippet
+    if (key === "displacement") {
+      const disp = clauseText.match(/(?:塌陷|移位|分离|台阶|压缩)[^，。；]*/g);
+      if (disp) {
+        slotMap[key] = disp.join("，");
+        continue;
+      }
+    }
+    // 7. If demo_input itself was passed, populate descriptive slots cleanly from demo_slots if present
+    if (disease.demo_slots && disease.demo_slots[key] && clauseText === disease.demo_input) {
+      slotMap[key] = disease.demo_slots[key];
     }
   }
 }
@@ -1799,55 +1661,44 @@ function parseQuickInput(text) {
     return;
   }
 
-  if (/^(?:正常|未见明显异常|未见异常|无明显异常|无异常|阴性|胸部\s*ct\s*(?:平扫|增强)?未见明显异常)$/i.test(cleaned)) {
+  extractContextVarsFromText(cleaned);
+
+  if (/^(?:[左右双]?[膝侧]?|胸部|头颅|腰椎|上腹部)?(?:关节)?(?:ct|mri|cta|mrcp)?(?:平扫|增强)?(?:正常|未见明显异常|未见异常|无明显异常|无异常|阴性)$/i.test(cleaned)) {
     setNormalMode();
     $("parseHint").textContent = "已切换为「正常 / 未见明显异常」底板模式，可直接复制报告。";
     showToast("已切换：正常（未见明显异常）");
     return;
   }
 
-  // Split multi-disease statements by major separators
   const clauses = cleaned
     .split(/[；;\n。]+|(?:同时|另见|合并见)/)
     .map((c) => c.trim())
     .filter(Boolean);
 
-  const clauseMap = new Map(); // diseaseId -> clauseText[]
+  const clauseMap = new Map();
   for (const clause of clauses) {
-    const matchedInClause = detectDiseasesFromText(clause);
-    if (matchedInClause.length > 0) {
-      const topDisease = matchedInClause[0];
-      if (!clauseMap.has(topDisease.id)) clauseMap.set(topDisease.id, []);
-      clauseMap.get(topDisease.id).push(clause);
+    const matched = detectDiseasesFromText(clause);
+    if (matched.length > 0) {
+      const top = matched[0];
+      if (!clauseMap.has(top.id)) clauseMap.set(top.id, []);
+      clauseMap.get(top.id).push(clause);
     }
   }
 
-  // Fallback to whole-text detection if clause routing missed anything
   const matchedIds = [...clauseMap.keys()];
   if (matchedIds.length === 0) {
-    const fallback = detectDiseasesFromText(cleaned);
-    if (fallback.length > 0) {
-      matchedIds.push(fallback[0].id);
-      clauseMap.set(fallback[0].id, [cleaned]);
+    const fb = detectDiseasesFromText(cleaned);
+    if (fb.length > 0) {
+      matchedIds.push(fb[0].id);
+      clauseMap.set(fb[0].id, [cleaned]);
     }
   }
 
   if (matchedIds.length === 0) {
-    if (state.isNormalMode) {
-      showToast("未自动匹配到 Top 5 病种，请直接点击上方病种胶囊手动勾选");
-      return;
-    }
-    // Extract into currently selected first disease
-    const active = getSelectedDiseases();
-    if (active.length > 0) {
-      extractSlotsForDisease(active[0], cleaned);
-      renderAllPanels();
-      showToast(`已尝试提取至「${active[0].short_name}」`);
-    }
+    showToast("未自动匹配到当前部位病种，请直接点击上方病种胶囊勾选");
     return;
   }
 
-  // Activate all matched diseases and populate each disease's slots from its own clauses
   setSelectedDiseases(matchedIds, true);
   for (const id of matchedIds) {
     const d = getDiseaseById(id);
@@ -1859,11 +1710,11 @@ function parseQuickInput(text) {
   renderAllPanels();
 
   const names = matchedIds.map((id) => getDiseaseById(id)?.short_name).filter(Boolean).join(" + ");
-  $("parseHint").textContent = `已自动匹配 ${matchedIds.length} 个病种（${names}）并分病种提取槽位；跨病种冲突阴性已自动处理。`;
+  $("parseHint").textContent = `已自动匹配 ${matchedIds.length} 个病种（${names}）并提取槽位，跨病种冲突阴性已自动处理。`;
   showToast(`已匹配：${names}`);
 }
 
-/* ==================== 3. L1 + 多病种 L2 无冲突报告融合引擎 ==================== */
+/* ==================== 4. L1 × L2 无冲突融合引擎 ==================== */
 
 function getSlotValue(disease, key) {
   const slotDef = disease.positive_slots.find((s) => s.key === key);
@@ -1873,41 +1724,59 @@ function getSlotValue(disease, key) {
 }
 
 function buildPositiveSentence(disease) {
-  let tpl = disease.findings_template;
+  let tpl = applyContextVars(disease.findings_template);
+  const slotMap = state.slotsByDisease[disease.id] || {};
   for (const s of disease.positive_slots) {
     const val = getSlotValue(disease, s.key);
     tpl = tpl.replaceAll(`{${s.key}}`, val);
+    // Optional conditional clause pattern: {key_clause} -> "，val" if filled else ""
+    const rawVal = (slotMap[s.key] || "").trim();
+    tpl = tpl.replaceAll(`{${s.key}_clause}`, rawVal ? `，${rawVal}` : "");
   }
-
-  const slotMap = state.slotsByDisease[disease.id] || {};
-  const internalVal = (slotMap.internal_signs || "").trim();
-  tpl = tpl.replaceAll("{internal_clause}", internalVal ? `，${internalVal}` : "");
-
-  const bullaeVal = (slotMap.bullae || "").trim();
-  tpl = tpl.replaceAll("{bullae_clause}", bullaeVal ? `；${bullaeVal}` : "");
-
   return tpl.replace(/，，+/g, "，").replace(/，。/g, "。").replace(/；。/g, "。");
 }
 
+function getModuleDefaultNormal(mod, modalityMode, isConcise) {
+  let raw = "";
+  if (modalityMode === "ct") {
+    raw = (isConcise ? mod.default_normal_ct_concise : mod.default_normal_ct_standard)
+      || (isConcise ? mod.default_normal_concise : mod.default_normal_standard)
+      || "";
+  } else {
+    raw = (isConcise ? mod.default_normal_mri_concise : mod.default_normal_mri_standard)
+      || (isConcise ? mod.default_normal_concise : mod.default_normal_standard)
+      || "";
+  }
+  return applyContextVars(raw);
+}
+
+function getModuleRemainingNormal(mod, modalityMode) {
+  const raw = modalityMode === "ct"
+    ? (mod.remaining_normal_ct || mod.remaining_normal || mod.remaining_lung_normal || "")
+    : (mod.remaining_normal_mri || mod.remaining_normal || mod.remaining_lung_normal || "");
+  return applyContextVars(raw);
+}
+
 function assembleReport() {
-  const l1 = state.l1Base;
+  const l1 = getL1();
   if (!l1) return null;
 
-  const technique = l1.scan_protocols[state.protocolKey]?.technique_text || "";
+  const protocol = l1.scan_protocols[state.protocolKey] || Object.values(l1.scan_protocols)[0];
+  const modalityMode = protocol?.modality_mode || "ct";
+  const technique = applyContextVars(protocol?.technique_text || "");
   const isConcise = state.styleKey === "concise";
 
-  // Bucket optional incidentals by target_module
   const incidentalByModule = {};
   const incidentalImpressions = [];
-  for (const inc of INCIDENTAL_LIBRARY) {
+  for (const inc of getIncidentals()) {
     if (state.selectedIncidentals.has(inc.id)) {
       if (!incidentalByModule[inc.target_module]) incidentalByModule[inc.target_module] = [];
-      incidentalByModule[inc.target_module].push(inc.finding);
-      incidentalImpressions.push(inc.impression);
+      incidentalByModule[inc.target_module].push(applyContextVars(inc.finding));
+      incidentalImpressions.push(applyContextVars(inc.impression));
     }
   }
 
-  // Normal mode (正常 / 未见明显异常)
+  // Normal mode
   if (state.isNormalMode) {
     const findingsLinesHtml = [];
     const findingsLinesPlain = [];
@@ -1917,7 +1786,7 @@ function assembleReport() {
         findingsLinesPlain.push(modIncs.join(""));
         findingsLinesHtml.push(modIncs.map((t) => `<span class="seg-pos">${escapeHtml(t)}</span>`).join(""));
       } else {
-        const defNormal = isConcise ? mod.default_normal_concise : mod.default_normal_standard;
+        const defNormal = getModuleDefaultNormal(mod, modalityMode, isConcise);
         findingsLinesPlain.push(defNormal);
         findingsLinesHtml.push(escapeHtml(defNormal));
       }
@@ -1929,7 +1798,7 @@ function assembleReport() {
       impressionPlain = incidentalImpressions.map((t, i) => `${i + 1}. ${t}`).join("\n");
       impressionHtml = incidentalImpressions.map((t, i) => `${i + 1}. <span class="seg-pos">${escapeHtml(t)}</span>`).join("\n");
     } else {
-      const normalImp = l1.scan_protocols[state.protocolKey]?.normal_impression || l1.normal_impression_default || "未见明显异常。";
+      const normalImp = applyContextVars(protocol?.normal_impression || l1.normal_impression_default || "未见明显异常。");
       impressionPlain = normalImp;
       impressionHtml = escapeHtml(normalImp);
     }
@@ -1940,11 +1809,12 @@ function assembleReport() {
       findingsPlain: findingsLinesPlain.join("\n"),
       impressionHtml,
       impressionPlain,
-      guidelineRef: "L1 胸部 CT 标准正常底板",
+      guidelineRef: `L1 标准正常底板（${protocol?.label || ""}）`,
       missingPlaceholders: [],
       unverifiedCount: 0,
       verifiedCount: 0,
       totalNegCount: 0,
+      flippedCount: 0,
       conflictSuppressedCount: 0,
       isNormalMode: true
     };
@@ -1953,7 +1823,6 @@ function assembleReport() {
   const selectedDiseases = getSelectedDiseases();
   if (selectedDiseases.length === 0) return null;
 
-  // Custom AI disease override
   if (state.customAiOverride) {
     return {
       technique,
@@ -1961,23 +1830,25 @@ function assembleReport() {
       findingsPlain: state.customAiOverride.findings,
       impressionHtml: highlightPlaceholders(escapeHtml(state.customAiOverride.impression)),
       impressionPlain: state.customAiOverride.impression,
-      guidelineRef: "AI 自由病种推理草稿（请主治医师逐条核对）",
+      guidelineRef: "AI 自由病种推理草稿（请医师逐条核对）",
       missingPlaceholders: (state.customAiOverride.findings + state.customAiOverride.impression).match(/\[[^\]]*__[^\]]*\]/g) || [],
       unverifiedCount: 0,
+      verifiedCount: 0,
       totalNegCount: 0,
+      flippedCount: 0,
       conflictSuppressedCount: 0,
       isNormalMode: false
     };
   }
 
   const negMeta = evaluateNegativesMeta(selectedDiseases);
-
-  // Collect primary positive findings by module
   const primaryPosByModule = {};
   const moduleOverrides = {};
-  const flippedByDisease = {}; // diseaseId -> string[]
+  const flippedByDisease = {};
+  const suppressRemainingModules = new Set();
   let unverifiedCount = 0;
   let verifiedCount = 0;
+  let flippedCount = 0;
   let totalActiveNegCount = 0;
   let conflictSuppressedCount = 0;
 
@@ -1985,6 +1856,7 @@ function assembleReport() {
     const posSentence = buildPositiveSentence(d);
     if (!primaryPosByModule[d.primary_module]) primaryPosByModule[d.primary_module] = [];
     primaryPosByModule[d.primary_module].push(posSentence);
+    if (d.suppress_remaining_normal) suppressRemainingModules.add(d.primary_module);
     flippedByDisease[d.id] = [];
 
     for (const pn of d.pertinent_negatives) {
@@ -1993,14 +1865,9 @@ function assembleReport() {
         conflictSuppressedCount += 1;
         continue;
       }
-
       const st = state.negStates[pn.id] || { status: "unverified_neg", customPositiveText: pn.positive_override_template };
       if (st.status === "skipped") continue;
-
-      if (st.status !== "flipped_pos" && m.dedupedBy) {
-        // Deduped negative already covered by an earlier selected disease
-        continue;
-      }
+      if (st.status !== "flipped_pos" && m.dedupedBy) continue;
 
       totalActiveNegCount += 1;
       if (st.status === "unverified_neg") unverifiedCount += 1;
@@ -2009,11 +1876,12 @@ function assembleReport() {
       if (!moduleOverrides[pn.target_module]) moduleOverrides[pn.target_module] = [];
 
       if (st.status === "flipped_pos") {
-        const posText = (st.customPositiveText || pn.positive_override_template).trim();
+        flippedCount += 1;
+        const posText = applyContextVars((st.customPositiveText || pn.positive_override_template).trim());
         moduleOverrides[pn.target_module].push({ type: "flip-pos", text: posText });
-        flippedByDisease[d.id].push(pn.positive_impression_addition);
+        flippedByDisease[d.id].push(applyContextVars(pn.positive_impression_addition));
       } else {
-        const negText = isConcise ? pn.negative_text_concise : pn.negative_text_standard;
+        const negText = applyContextVars(isConcise ? pn.negative_text_concise : pn.negative_text_standard);
         moduleOverrides[pn.target_module].push({
           type: st.status === "verified_neg" ? "neg-verified" : "neg-unverified",
           text: negText
@@ -2022,19 +1890,14 @@ function assembleReport() {
     }
   }
 
-  // If a module has BOTH a flipped-to-positive entry and a negative entry from two different diseases,
-  // drop any generic negative in that exact module that contradicts the positive flip.
+  // Positive flips win over generic negatives in non-primary secondary modules
   for (const modId of Object.keys(moduleOverrides)) {
     const entries = moduleOverrides[modId];
-    const hasFlip = entries.some((e) => e.type === "flip-pos");
-    if (hasFlip && modId !== "lung_parenchyma") {
+    if (entries.some((e) => e.type === "flip-pos") && !(primaryPosByModule[modId]?.length > 0)) {
       moduleOverrides[modId] = entries.filter((e) => e.type === "flip-pos");
     }
   }
 
-  const hasCopd = state.selectedDiseaseIds.includes("copd_emphysema_bullae");
-
-  // Assemble Findings across all L1 modules in canonical order
   const findingsLinesHtml = [];
   const findingsLinesPlain = [];
 
@@ -2050,21 +1913,19 @@ function assembleReport() {
         segmentsPlain.push(posSentence);
         segmentsHtml.push(`<span class="seg-pos">${highlightPlaceholders(escapeHtml(posSentence))}</span>`);
       }
-
       for (const item of modPNs) {
         segmentsPlain.push(item.text);
         const cls = item.type === "flip-pos" ? "seg-flip-pos" : item.type === "neg-verified" ? "seg-neg-verified" : "seg-neg-unverified";
         segmentsHtml.push(`<span class="${cls}">${highlightPlaceholders(escapeHtml(item.text))}</span>`);
       }
-
       for (const incText of modIncs) {
         segmentsPlain.push(incText);
         segmentsHtml.push(`<span class="seg-pos">${escapeHtml(incText)}</span>`);
       }
-
-      if (mod.remaining_lung_normal && !hasCopd) {
-        segmentsPlain.push(mod.remaining_lung_normal);
-        segmentsHtml.push(escapeHtml(mod.remaining_lung_normal));
+      const rem = getModuleRemainingNormal(mod, modalityMode);
+      if (rem && !suppressRemainingModules.has(mod.id)) {
+        segmentsPlain.push(rem);
+        segmentsHtml.push(escapeHtml(rem));
       }
     } else if (modPNs.length > 0) {
       for (const item of modPNs) {
@@ -2082,7 +1943,7 @@ function assembleReport() {
         segmentsHtml.push(`<span class="seg-pos">${escapeHtml(incText)}</span>`);
       }
     } else {
-      const defNormal = isConcise ? mod.default_normal_concise : mod.default_normal_standard;
+      const defNormal = getModuleDefaultNormal(mod, modalityMode, isConcise);
       segmentsPlain.push(defNormal);
       segmentsHtml.push(escapeHtml(defNormal));
     }
@@ -2091,7 +1952,7 @@ function assembleReport() {
     findingsLinesHtml.push(segmentsHtml.join(""));
   }
 
-  // Assemble Impression (STRICTLY NO NEGATIVE DIAGNOSES)
+  // Strictly Positive-Only Impression
   const impItemsPlain = [];
   const impItemsHtml = [];
   const recommendations = [];
@@ -2100,11 +1961,11 @@ function assembleReport() {
 
   for (const d of selectedDiseases) {
     const impRules = d.impression_rules;
-    let primaryImp = impRules.primary_template;
+    let primaryImp = applyContextVars(impRules.primary_template);
     for (const s of d.positive_slots) {
       primaryImp = primaryImp.replaceAll(`{${s.key}}`, getSlotValue(d, s.key));
     }
-    const marginVal = (state.slotsByDisease[d.id]?.margin_signs || "").trim() || "恶性/高危征象";
+    const marginVal = (state.slotsByDisease[d.id]?.margin_signs || "").trim() || "典型高危征象";
     primaryImp = primaryImp.replaceAll("{margin_summary}", marginVal);
 
     let linePlain = `${idx}. ${primaryImp}`;
@@ -2155,17 +2016,76 @@ function assembleReport() {
     unverifiedCount,
     verifiedCount,
     totalNegCount: totalActiveNegCount,
+    flippedCount,
     conflictSuppressedCount,
     isNormalMode: false
   };
 }
 
-/* ==================== 4. UI 渲染层 ==================== */
+/* ==================== 5. UI 渲染层 ==================== */
+
+function renderAnatomyBar() {
+  const bar = $("anatomyBar");
+  const main = $("workbenchMain");
+  if (state.anatomyOrder.length <= 1) {
+    bar.classList.add("hidden");
+    main.classList.add("single-anatomy");
+    return;
+  }
+  bar.classList.remove("hidden");
+  main.classList.remove("single-anatomy");
+  bar.innerHTML = "";
+  for (const aid of state.anatomyOrder) {
+    const pack = state.anatomies[aid];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "anatomy-tab" + (aid === state.currentAnatomyId ? " active" : "");
+    btn.innerHTML = `<span>${escapeHtml(pack.meta?.name || pack.l1_base.display_name)}</span><span class="anatomy-count">${pack.l2_diseases.diseases.length}</span>`;
+    btn.addEventListener("click", () => switchAnatomy(aid, true));
+    bar.appendChild(btn);
+  }
+}
+
+function renderContextSelectors() {
+  const host = $("contextSelectors");
+  host.innerHTML = "";
+  const l1 = getL1();
+  for (const cv of (l1?.context_vars || [])) {
+    const wrap = document.createElement("label");
+    wrap.className = "control-group";
+    wrap.title = cv.label;
+
+    const span = document.createElement("span");
+    span.className = "control-label";
+    span.textContent = cv.label;
+
+    const sel = document.createElement("select");
+    sel.id = `ctx_${cv.key}`;
+    sel.className = "select-compact";
+    for (const opt of cv.options) {
+      const o = document.createElement("option");
+      o.value = opt.key;
+      o.textContent = opt.label;
+      sel.appendChild(o);
+    }
+    sel.value = state.contextValues[cv.key] || "";
+    sel.addEventListener("change", (e) => {
+      state.contextValues[cv.key] = e.target.value;
+      state.manualEditsDirty = false;
+      renderNegativesChecklist();
+      renderReport();
+    });
+
+    wrap.append(span, sel);
+    host.appendChild(wrap);
+  }
+}
 
 function renderProtocolAndStyleSelects() {
+  const l1 = getL1();
   const pSelect = $("protocolSelect");
   pSelect.innerHTML = "";
-  for (const [key, val] of Object.entries(state.l1Base.scan_protocols)) {
+  for (const [key, val] of Object.entries(l1.scan_protocols)) {
     const opt = document.createElement("option");
     opt.value = key;
     opt.textContent = val.label;
@@ -2175,7 +2095,7 @@ function renderProtocolAndStyleSelects() {
 
   const sSelect = $("styleSelect");
   sSelect.innerHTML = "";
-  for (const [key, val] of Object.entries(state.l1Base.style_presets)) {
+  for (const [key, val] of Object.entries(l1.style_presets)) {
     const opt = document.createElement("option");
     opt.value = key;
     opt.textContent = val.label;
@@ -2184,49 +2104,122 @@ function renderProtocolAndStyleSelects() {
   sSelect.value = state.styleKey;
 }
 
+function renderComboPresets() {
+  const container = $("comboPresets");
+  container.innerHTML = "";
+  const combos = getL2()?.preset_combos || [];
+  for (const c of combos) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "combo-chip";
+    btn.textContent = `⚡ ${c.label}`;
+    btn.addEventListener("click", () => runPresetCombo(c));
+    container.appendChild(btn);
+  }
+}
+
+function runPresetCombo(combo) {
+  if (combo.context) {
+    for (const [k, v] of Object.entries(combo.context)) {
+      state.contextValues[k] = v;
+      const sel = $(`ctx_${k}`);
+      if (sel) sel.value = v;
+    }
+  }
+  if (combo.protocol && getL1().scan_protocols[combo.protocol]) {
+    state.protocolKey = combo.protocol;
+    $("protocolSelect").value = combo.protocol;
+  }
+  setSelectedDiseases(combo.disease_ids, true);
+  const selected = getSelectedDiseases();
+  $("quickInput").value = selected.map((d) => d.demo_input).join("；\n");
+  for (const d of selected) {
+    extractSlotsForDisease(d, d.demo_input);
+  }
+  state.manualEditsDirty = false;
+  renderAllPanels();
+  showToast(`已载入组合试跑：${combo.label}`);
+}
+
+function renderCategoryTabs() {
+  const container = $("categoryTabs");
+  container.innerHTML = "";
+  const l2 = getL2();
+  const categories = l2.categories || ["全部"];
+
+  for (const cat of categories) {
+    const count = cat === "全部"
+      ? l2.diseases.length
+      : l2.diseases.filter((d) => d.category === cat).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-btn" + (state.activeCategory === cat ? " active" : "");
+    btn.textContent = `${cat} (${count})`;
+    btn.addEventListener("click", () => {
+      state.activeCategory = cat;
+      renderCategoryTabs();
+      renderDiseasePills();
+    });
+    container.appendChild(btn);
+  }
+}
+
 function renderDiseasePills() {
   const container = $("diseasePills");
   container.innerHTML = "";
+  const l2 = getL2();
 
   const countBadge = $("selectedCountBadge");
   if (countBadge) {
-    if (state.isNormalMode) {
-      countBadge.textContent = "正常模式";
-    } else {
-      countBadge.textContent = `已选 ${state.selectedDiseaseIds.length} 个`;
-    }
+    countBadge.textContent = state.isNormalMode ? "正常模式" : `已选 ${state.selectedDiseaseIds.length} 个`;
   }
 
-  const normalBtn = document.createElement("button");
-  normalBtn.type = "button";
-  normalBtn.className = "disease-pill" + (state.isNormalMode ? " active" : "");
-  normalBtn.textContent = (state.isNormalMode ? "✓ " : "") + "正常（未见明显异常）";
-  normalBtn.title = "清空异常病种，直接生成 L1 胸部 CT 标准正常报告";
-  normalBtn.addEventListener("click", () => {
-    setNormalMode();
-    $("quickInput").value = "";
-    $("parseHint").textContent = "已切换为「正常底板」模式；若存在轻微附带征象（如冠脉钙化），可在下方一键勾选。";
-  });
-  container.appendChild(normalBtn);
+  if (state.activeCategory === "全部" && !state.searchQuery.trim()) {
+    const normalBtn = document.createElement("button");
+    normalBtn.type = "button";
+    normalBtn.className = "disease-pill" + (state.isNormalMode ? " active" : "");
+    normalBtn.textContent = (state.isNormalMode ? "✓ " : "") + "正常（未见明显异常）";
+    normalBtn.addEventListener("click", () => {
+      setNormalMode();
+      $("quickInput").value = "";
+      $("parseHint").textContent = "已切换为「正常底板」模式；诊断印象仅输出未见明显异常。";
+    });
+    container.appendChild(normalBtn);
+  }
 
-  for (const d of state.l2Diseases.diseases) {
+  const q = state.searchQuery.trim().toLowerCase();
+  const filtered = l2.diseases.filter((d) => {
+    const matchCat = state.activeCategory === "全部" || d.category === state.activeCategory;
+    if (!matchCat) return false;
+    if (!q) return true;
+    return (
+      d.name.toLowerCase().includes(q) ||
+      d.short_name.toLowerCase().includes(q) ||
+      d.category.toLowerCase().includes(q) ||
+      (d.keywords || []).some((kw) => kw.toLowerCase().includes(q))
+    );
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<span class="helper-text">未找到匹配病种，请清空搜索词。</span>';
+    return;
+  }
+
+  for (const d of filtered) {
     const isSelected = !state.isNormalMode && state.selectedDiseaseIds.includes(d.id);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "disease-pill" + (isSelected ? " active" : "");
     btn.setAttribute("aria-pressed", String(isSelected));
-    btn.textContent = (isSelected ? "✓ " : "+ ") + d.short_name;
+    const modBadge = d.modality_hint ? `<span class="mod-tag">${escapeHtml(d.modality_hint)}</span>` : "";
+    btn.innerHTML = `${isSelected ? "✓ " : "+ "}${escapeHtml(d.short_name)}${modBadge}`;
     btn.title = `${d.name}（${d.category}）— 点击勾选或取消合并`;
     btn.addEventListener("click", () => {
       toggleDiseaseSelection(d.id);
       const selected = getSelectedDiseases();
-      if (selected.length === 0) {
-        $("parseHint").textContent = "已切换为「正常底板」模式。";
-      } else if (selected.length === 1) {
-        $("parseHint").textContent = `已选「${selected[0].short_name}」，可继续点击其他病种进行多病种合并，或点右上角填入示例。`;
-      } else {
-        $("parseHint").textContent = `多病种合并模式：已选 ${selected.map((x) => x.short_name).join(" + ")}，系统已自动去重并屏蔽冲突阴性项。`;
-      }
+      if (selected.length === 0) $("parseHint").textContent = "已切换为「正常底板」模式。";
+      else if (selected.length === 1) $("parseHint").textContent = `已选「${selected[0].short_name}」，可继续多选合并，或点右上角填入示例。`;
+      else $("parseHint").textContent = `多病种合并：${selected.map((x) => x.short_name).join(" + ")}，已自动处理跨病种冲突与去重。`;
     });
     container.appendChild(btn);
   }
@@ -2254,7 +2247,7 @@ function createSlotCard(disease, slot) {
   input.type = "text";
   input.id = `slot_${disease.id}_${slot.key}`;
   input.value = val;
-  input.placeholder = slot.placeholder;
+  input.placeholder = slot.placeholder || "";
   input.addEventListener("input", (e) => {
     state.slotsByDisease[disease.id][slot.key] = e.target.value;
     state.customAiOverride = null;
@@ -2287,7 +2280,6 @@ function createSlotCard(disease, slot) {
     }
     card.appendChild(optRow);
   }
-
   return card;
 }
 
@@ -2295,18 +2287,16 @@ function renderSlotEditors() {
   const container = $("slotContainer");
   container.innerHTML = "";
   if (state.isNormalMode) {
-    container.innerHTML = '<div class="slot-item"><p class="helper-text" style="margin:0;">当前为<strong>正常底板模式</strong>，无需填写阳性病变槽位。右侧【影像所见】已自动生成标准正常描述，【诊断印象】直接输出“未见明显异常”。</p></div>';
+    container.innerHTML = '<div class="slot-item"><p class="helper-text" style="margin:0;">当前为<strong>正常底板模式</strong>，右侧【影像所见】已自动填充标准正常底板，【诊断印象】直接输出“未见明显异常”。</p></div>';
     return;
   }
 
   const selectedDiseases = getSelectedDiseases();
   const isMulti = selectedDiseases.length > 1;
-
   for (const disease of selectedDiseases) {
     if (isMulti) {
       const group = document.createElement("div");
       group.className = "slot-disease-group";
-
       const header = document.createElement("div");
       header.className = "slot-disease-header";
       const title = document.createElement("span");
@@ -2319,15 +2309,10 @@ function renderSlotEditors() {
       removeBtn.addEventListener("click", () => toggleDiseaseSelection(disease.id));
       header.append(title, removeBtn);
       group.appendChild(header);
-
-      for (const slot of disease.positive_slots) {
-        group.appendChild(createSlotCard(disease, slot));
-      }
+      for (const slot of disease.positive_slots) group.appendChild(createSlotCard(disease, slot));
       container.appendChild(group);
     } else {
-      for (const slot of disease.positive_slots) {
-        container.appendChild(createSlotCard(disease, slot));
-      }
+      for (const slot of disease.positive_slots) container.appendChild(createSlotCard(disease, slot));
     }
   }
 }
@@ -2335,17 +2320,14 @@ function renderSlotEditors() {
 function renderIncidentalChips() {
   const container = $("incidentalChips");
   container.innerHTML = "";
-  for (const inc of INCIDENTAL_LIBRARY) {
+  for (const inc of getIncidentals()) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "incidental-chip" + (state.selectedIncidentals.has(inc.id) ? " active" : "");
     btn.textContent = (state.selectedIncidentals.has(inc.id) ? "✓ " : "+ ") + inc.label;
     btn.addEventListener("click", () => {
-      if (state.selectedIncidentals.has(inc.id)) {
-        state.selectedIncidentals.delete(inc.id);
-      } else {
-        state.selectedIncidentals.add(inc.id);
-      }
+      if (state.selectedIncidentals.has(inc.id)) state.selectedIncidentals.delete(inc.id);
+      else state.selectedIncidentals.add(inc.id);
       state.manualEditsDirty = false;
       renderIncidentalChips();
       renderReport();
@@ -2362,9 +2344,8 @@ function renderNegativesChecklist() {
       <div class="neg-card state-verified_neg">
         <span class="neg-intent">正常底板模式</span>
         <h4 class="neg-title">全解剖模块均为正常描述（无病种鉴别阴性待核查）</h4>
-        <p class="neg-desc">当前已完整套用 L1 胸部 CT 7 大解剖模块正常底板；若本次检查完全正常，右侧【诊断印象】直接输出「未见明显异常」。</p>
-      </div>
-    `;
+        <p class="neg-desc">当前已套用 L1 标准正常底板，【诊断印象】直接输出「未见明显异常」。</p>
+      </div>`;
     return;
   }
 
@@ -2374,14 +2355,14 @@ function renderNegativesChecklist() {
 
   const groups = [
     { key: "differential", title: "A. 鉴别诊断排除（Differential Negatives）" },
-    { key: "staging", title: "B. 分期与关键并发症排除（Staging & Complications）" }
+    { key: "staging", title: "B. 分期、合并伤与并发症排除（Staging & Complications）" }
   ];
 
   for (const disease of selectedDiseases) {
     if (isMulti) {
       const banner = document.createElement("div");
       banner.className = "neg-disease-banner";
-      banner.innerHTML = `<span>${escapeHtml(disease.name)}</span><span class="neg-intent" style="margin:0;">${escapeHtml(disease.category)}</span>`;
+      banner.innerHTML = `<span>${escapeHtml(disease.name)}</span><span class="neg-intent" style="margin:0;">${escapeHtml(disease.modality_hint || disease.category)}</span>`;
       container.appendChild(banner);
     }
 
@@ -2420,7 +2401,7 @@ function renderNegativesChecklist() {
 
         const desc = document.createElement("p");
         desc.className = "neg-desc";
-        desc.textContent = state.styleKey === "concise" ? pn.negative_text_concise : pn.negative_text_standard;
+        desc.textContent = applyContextVars(state.styleKey === "concise" ? pn.negative_text_concise : pn.negative_text_standard);
 
         card.append(title, desc);
 
@@ -2509,7 +2490,6 @@ function renderReport() {
     impressionPlain: assembled.impressionPlain
   };
 
-  // Update verification badge in middle column
   const prog = $("verifyProgress");
   if (assembled.isNormalMode) {
     prog.textContent = "正常底板模式";
@@ -2522,34 +2502,20 @@ function renderReport() {
     prog.classList.remove("complete");
   }
 
-  // Update right validation bar
   const vBar = $("validationBar");
   const pills = [];
   if (assembled.isNormalMode) {
     pills.push(`<span class="val-pill ok">✓ 正常底板已就绪，可直接复制</span>`);
   } else {
-    if (state.selectedDiseaseIds.length > 1) {
-      pills.push(`<span class="val-pill ok">✓ 多病种合并 (${state.selectedDiseaseIds.length})</span>`);
-    }
-    if (assembled.missingPlaceholders.length > 0) {
-      pills.push(`<span class="val-pill danger">⚠ 尚有 ${assembled.missingPlaceholders.length} 处未填占位符 [__]</span>`);
-    } else {
-      pills.push(`<span class="val-pill ok">✓ 无缺失占位符</span>`);
-    }
-
-    if (assembled.unverifiedCount > 0) {
-      pills.push(`<span class="val-pill warn">⚠ ${assembled.unverifiedCount} 条鉴别阴性待核对</span>`);
-    } else {
-      pills.push(`<span class="val-pill ok">✓ 鉴别阴性均已确认</span>`);
-    }
-
-    if (assembled.conflictSuppressedCount > 0) {
-      pills.push(`<span class="val-pill ok">⚡ 已自动屏蔽 ${assembled.conflictSuppressedCount} 条跨病种冲突项</span>`);
-    }
+    if (state.selectedDiseaseIds.length > 1) pills.push(`<span class="val-pill ok">✓ 多病种合并 (${state.selectedDiseaseIds.length})</span>`);
+    if (assembled.missingPlaceholders.length > 0) pills.push(`<span class="val-pill danger">⚠ ${assembled.missingPlaceholders.length} 处未填占位符 [__]</span>`);
+    else pills.push(`<span class="val-pill ok">✓ 无缺失占位符</span>`);
+    if (assembled.unverifiedCount > 0) pills.push(`<span class="val-pill warn">⚠ ${assembled.unverifiedCount} 条鉴别阴性待核对</span>`);
+    else pills.push(`<span class="val-pill ok">✓ 鉴别阴性均已确认</span>`);
+    if (assembled.conflictSuppressedCount > 0) pills.push(`<span class="val-pill ok">⚡ 已屏蔽 ${assembled.conflictSuppressedCount} 条冲突项</span>`);
   }
   vBar.innerHTML = pills.join("");
 
-  // Render semantic view
   const semanticView = $("semanticView");
   semanticView.classList.toggle("hl-enabled", state.highlightEnabled);
   $("legendBar").classList.toggle("hidden", !state.highlightEnabled);
@@ -2565,7 +2531,83 @@ function renderReport() {
   }
 }
 
-/* ==================== 5. 复制、语音、反馈与可选 LLM ==================== */
+/* ==================== 6. 科研评测模式（计时 + JSONL 导出） ==================== */
+
+function formatSec(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(Math.floor(sec % 60)).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startResearchTimer() {
+  state.timerStartMs = Date.now();
+  clearInterval(state.timerInterval);
+  $("resTimerBadge").textContent = "00:00";
+  state.timerInterval = setInterval(() => {
+    const elapsed = (Date.now() - state.timerStartMs) / 1000;
+    $("resTimerBadge").textContent = formatSec(elapsed);
+  }, 500);
+}
+
+function recordResearchCase() {
+  const assembled = assembleReport();
+  const eff = getEffectivePlainReport();
+  const durationSec = state.timerStartMs ? Number(((Date.now() - state.timerStartMs) / 1000).toFixed(1)) : 0;
+
+  const autoLen = Math.max(1, (state.lastAutoReport.findingsPlain + state.lastAutoReport.impressionPlain).length);
+  const editDiff = Math.abs((eff.findings + eff.impression).length - autoLen);
+  const editRatio = Number(Math.min(1, editDiff / autoLen).toFixed(3));
+
+  const record = {
+    case_id: $("resCaseId").value.trim() || `CASE_${String(state.loggedCases.length + 1).padStart(3, "0")}`,
+    center_id: $("resCenterId").value.trim() || "Center_01",
+    reader_id: $("resReaderId").value.trim() || "Reader_01",
+    seniority: $("resSeniority").value,
+    arm: $("resArm").value,
+    anatomy: state.currentAnatomyId,
+    protocol: state.protocolKey,
+    selected_disease_ids: state.isNormalMode ? [NORMAL_MODE_ID] : [...state.selectedDiseaseIds],
+    duration_sec: durationSec,
+    pn_total_active: assembled?.totalNegCount || 0,
+    pn_verified_count: assembled?.verifiedCount || 0,
+    pn_flipped_to_pos_count: assembled?.flippedCount || 0,
+    conflict_suppressed_count: assembled?.conflictSuppressedCount || 0,
+    manual_edit_ratio: editRatio,
+    findings: eff.findings,
+    impression: eff.impression,
+    recorded_at: new Date().toISOString()
+  };
+
+  state.loggedCases.push(record);
+  $("resLoggedCount").textContent = String(state.loggedCases.length);
+
+  // Auto-increment case_id suffix
+  const m = record.case_id.match(/^(.*?)(\d+)$/);
+  if (m) {
+    const nextNum = String(Number(m[2]) + 1).padStart(m[2].length, "0");
+    $("resCaseId").value = `${m[1]}${nextNum}`;
+  }
+  startResearchTimer();
+  showToast(`已记录 ${record.case_id}（耗时 ${durationSec}s），累计 ${state.loggedCases.length} 例`);
+}
+
+function exportResearchJsonl() {
+  if (state.loggedCases.length === 0) {
+    showToast("当前尚未记录评测病例，请先点击「结束并记录本例」");
+    return;
+  }
+  const content = state.loggedCases.map((r) => JSON.stringify(r)).join("\n") + "\n";
+  const blob = new Blob([content], { type: "application/x-ndjson;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `raddraft_study_${new Date().toISOString().slice(0, 10)}.jsonl`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`已导出 ${state.loggedCases.length} 例脱敏评测数据（可直接用 evaluate_reports.py 分析）`);
+}
+
+/* ==================== 7. 复制、语音、反馈与 LLM ==================== */
 
 async function copyText(text, label) {
   try {
@@ -2581,7 +2623,7 @@ async function copyText(text, label) {
       document.execCommand("copy");
       ta.remove();
     }
-    showToast(`已复制${label}（纯文本无格式，可直接粘贴至 RIS/PACS）`);
+    showToast(`已复制${label}（纯文本无格式，可直接粘贴）`);
   } catch {
     showToast("复制失败，请手动选中复制");
   }
@@ -2604,19 +2646,19 @@ function getEffectivePlainReport() {
 
 function buildFeedbackText() {
   const selected = getSelectedDiseases();
-  const diseaseLabel = state.isNormalMode
-    ? "正常（未见明显异常）"
-    : selected.map((d) => d.name).join(" + ") || "未知";
+  const meta = currentPack()?.meta;
+  const protoLabel = getL1()?.scan_protocols[state.protocolKey]?.label || state.protocolKey;
+  const ctxStr = Object.values(state.contextValues).filter(Boolean).join("·");
+  const diseaseLabel = state.isNormalMode ? "正常（未见明显异常）" : selected.map((d) => d.name).join(" + ");
   const comment = ($("doctorComment")?.value || "").trim();
   const current = getEffectivePlainReport();
   const lines = [
-    `【ChestCT Demo 试用反馈】`,
-    `病种：${diseaseLabel} | 风格：${state.styleKey === "concise" ? "精炼高年资版" : "标准规范版"}`,
+    `【RadDraft ${meta?.name || state.currentAnatomyId} 试用反馈】`,
+    `检查：${ctxStr ? ctxStr + " · " : ""}${protoLabel} | 风格：${state.styleKey === "concise" ? "精炼高年资版" : "标准规范版"}`,
+    `病种：${diseaseLabel}`,
     `输入短句：${$("quickInput").value.trim() || "（空）"}`
   ];
-  if (comment) {
-    lines.push(`\n【医生建议】\n${comment}`);
-  }
+  if (comment) lines.push(`\n【医生建议】\n${comment}`);
   lines.push(`\n【微调后·影像所见】\n${current.findings}`);
   lines.push(`\n【微调后·诊断印象】\n${current.impression}`);
   return lines.join("\n");
@@ -2627,24 +2669,23 @@ async function saveDoctorFeedback() {
     await copyText(buildFeedbackText(), "修改反馈（请直接粘贴回微信发送）");
     return;
   }
-
-  const payload = {
-    disease_ids: state.isNormalMode ? [NORMAL_MODE_ID] : state.selectedDiseaseIds,
-    protocol: state.protocolKey,
-    style: state.styleKey,
-    quick_input: $("quickInput").value.trim(),
-    doctor_comment: ($("doctorComment")?.value || "").trim(),
-    auto_findings: state.lastAutoReport.findingsPlain,
-    edited_findings: $("editFindings").value.trim(),
-    auto_impression: state.lastAutoReport.impressionPlain,
-    edited_impression: $("editImpression").value.trim()
-  };
-
   try {
     const res = await fetch("/api/feedback", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({
+        anatomy: state.currentAnatomyId,
+        context: state.contextValues,
+        disease_ids: state.isNormalMode ? [NORMAL_MODE_ID] : state.selectedDiseaseIds,
+        protocol: state.protocolKey,
+        style: state.styleKey,
+        quick_input: $("quickInput").value.trim(),
+        doctor_comment: ($("doctorComment")?.value || "").trim(),
+        auto_findings: state.lastAutoReport.findingsPlain,
+        edited_findings: $("editFindings").value.trim(),
+        auto_impression: state.lastAutoReport.impressionPlain,
+        edited_impression: $("editImpression").value.trim()
+      })
     });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "保存失败");
@@ -2660,12 +2701,10 @@ async function callLlmEndpoint(mode) {
     showToast("请先配置本地 Ollama 或 OpenAI 兼容模型地址");
     return;
   }
-
   const btn = mode === "custom_disease" ? $("customAiBtn") : $("llmPolishBtn");
   const oldText = btn.textContent;
   btn.disabled = true;
   btn.textContent = "AI 处理中...";
-
   try {
     const current = getEffectivePlainReport();
     const res = await fetch("/api/llm-polish", {
@@ -2673,6 +2712,7 @@ async function callLlmEndpoint(mode) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         mode,
+        anatomy_name: currentPack()?.meta?.name || state.currentAnatomyId,
         base_url: state.settings.baseUrl,
         model: state.settings.model,
         api_key: state.settings.apiKey,
@@ -2684,14 +2724,10 @@ async function callLlmEndpoint(mode) {
     });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || "LLM 请求失败");
-
     const result = data.result;
     if (mode === "custom_disease") {
       state.isNormalMode = false;
-      state.customAiOverride = {
-        findings: result.findings || "",
-        impression: result.impression || ""
-      };
+      state.customAiOverride = { findings: result.findings || "", impression: result.impression || "" };
       state.manualEditsDirty = false;
       renderReport();
       showToast("AI 自由病种草稿生成成功");
@@ -2700,7 +2736,7 @@ async function callLlmEndpoint(mode) {
       $("editImpression").value = result.impression || current.impression;
       state.manualEditsDirty = true;
       switchView("editable");
-      showToast("AI 语境润色完成，已切至「纯文本微调」供审核");
+      showToast("AI 语境润色完成");
     }
   } catch (err) {
     showToast(err.message);
@@ -2710,43 +2746,51 @@ async function callLlmEndpoint(mode) {
   }
 }
 
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+    if (raw) Object.assign(state.settings, JSON.parse(raw));
+  } catch { /* ignore */ }
+  $("llmBaseUrl").value = state.settings.baseUrl || "";
+  $("llmModel").value = state.settings.model || "";
+  $("llmApiKey").value = state.settings.apiKey || "";
+  $("personalStyleSample").value = state.settings.styleSample || "";
+}
+
+function saveSettings() {
+  state.settings.baseUrl = $("llmBaseUrl").value.trim();
+  state.settings.model = $("llmModel").value.trim();
+  state.settings.apiKey = $("llmApiKey").value.trim();
+  state.settings.styleSample = $("personalStyleSample").value.trim();
+  localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(state.settings));
+  $("settingsDialog").close();
+  showToast("个人风格与 LLM 配置已保存");
+}
+
 function setupVoiceInput() {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = $("voiceInputBtn");
   if (!SpeechRec) {
-    btn.title = "当前浏览器不支持 Web Speech API（建议使用 Chrome/Edge）";
-    btn.addEventListener("click", () => showToast("当前浏览器不支持语音识别，建议使用 Chrome 或直接打字/粘贴"));
+    btn.addEventListener("click", () => showToast("当前浏览器不支持语音识别，建议使用 Chrome 或直接打字"));
     return;
   }
-
   let recognition = null;
   let isListening = false;
-
   btn.addEventListener("click", () => {
-    if (isListening && recognition) {
-      recognition.stop();
-      return;
-    }
+    if (isListening && recognition) { recognition.stop(); return; }
     recognition = new SpeechRec();
     recognition.lang = "zh-CN";
     recognition.continuous = false;
     recognition.interimResults = false;
-
-    recognition.onstart = () => {
-      isListening = true;
-      btn.textContent = "⏹ 正在听写...";
-    };
+    recognition.onstart = () => { isListening = true; btn.textContent = "⏹ 正在听写..."; };
     recognition.onresult = (ev) => {
-      const transcript = ev.results[0][0].transcript;
+      const t = ev.results[0][0].transcript;
       const box = $("quickInput");
-      box.value = box.value ? `${box.value}；${transcript}` : transcript;
+      box.value = box.value ? `${box.value}；${t}` : t;
       parseQuickInput(box.value);
     };
     recognition.onerror = () => showToast("语音识别未获取有效内容");
-    recognition.onend = () => {
-      isListening = false;
-      btn.textContent = "🎙 语音口述";
-    };
+    recognition.onend = () => { isListening = false; btn.textContent = "🎙 语音口述"; };
     recognition.start();
   });
 }
@@ -2762,11 +2806,12 @@ function switchView(view) {
   $("editableView").classList.toggle("hidden", isSemantic);
 }
 
-/* ==================== 6. 事件绑定与初始化 ==================== */
+/* ==================== 8. 事件绑定与启动 ==================== */
 
 function bindEvents() {
   $("protocolSelect").addEventListener("change", (e) => {
     state.protocolKey = e.target.value;
+    state.manualEditsDirty = false;
     renderReport();
   });
 
@@ -2789,42 +2834,54 @@ function bindEvents() {
     $("themeToggleBtn").textContent = isDark ? "☾" : "☀";
   });
 
+  $("researchModeBtn").addEventListener("click", () => {
+    state.researchMode = !state.researchMode;
+    $("researchBar").classList.toggle("hidden", !state.researchMode);
+    $("researchModeBtn").classList.toggle("btn-violet", state.researchMode);
+    $("researchModeBtn").classList.toggle("btn-ghost", !state.researchMode);
+    if (state.researchMode && !state.timerStartMs) startResearchTimer();
+  });
+
+  $("resStartCaseBtn").addEventListener("click", () => {
+    startResearchTimer();
+    showToast(`开始计时：${$("resCaseId").value.trim()}`);
+  });
+  $("resRecordCaseBtn").addEventListener("click", recordResearchCase);
+  $("resExportJsonlBtn").addEventListener("click", exportResearchJsonl);
+
+  $("diseaseSearchInput").addEventListener("input", (e) => {
+    state.searchQuery = e.target.value;
+    renderDiseasePills();
+  });
+
   $("loadDemoBtn").addEventListener("click", () => {
     if (state.isNormalMode) {
       $("quickInput").value = "未见明显异常";
-      showToast("当前为正常底板模式，右侧已生成「未见明显异常」报告");
+      showToast("当前为正常底板模式");
       return;
     }
     const selected = getSelectedDiseases();
-    if (selected.length === 0) return;
-
-    const combinedDemo = selected.map((d) => d.demo_input).join("；\n");
-    $("quickInput").value = combinedDemo;
+    if (!selected.length) return;
+    $("quickInput").value = selected.map((d) => d.demo_input).join("；\n");
     for (const d of selected) {
       ensureDiseaseInitialized(d.id, true);
       extractSlotsForDisease(d, d.demo_input);
     }
     state.manualEditsDirty = false;
     renderAllPanels();
-    showToast(`已填入 ${selected.length} 个已选病种的示范数据`);
+    showToast(`已填入 ${selected.length} 个已选病种示例`);
   });
 
   $("parseInputBtn").addEventListener("click", () => parseQuickInput($("quickInput").value));
-
   $("clearInputBtn").addEventListener("click", () => {
     $("quickInput").value = "";
-    if (!state.isNormalMode) {
-      setSelectedDiseases(state.selectedDiseaseIds, true);
-    }
+    if (!state.isNormalMode) setSelectedDiseases(state.selectedDiseaseIds, true);
   });
 
   $("confirmAllNegBtn").addEventListener("click", () => {
-    const selected = getSelectedDiseases();
-    for (const d of selected) {
+    for (const d of getSelectedDiseases()) {
       for (const pn of d.pertinent_negatives) {
-        if (state.negStates[pn.id]?.status === "unverified_neg") {
-          state.negStates[pn.id].status = "verified_neg";
-        }
+        if (state.negStates[pn.id]?.status === "unverified_neg") state.negStates[pn.id].status = "verified_neg";
       }
     }
     state.manualEditsDirty = false;
@@ -2834,13 +2891,9 @@ function bindEvents() {
   });
 
   $("resetNegBtn").addEventListener("click", () => {
-    const selected = getSelectedDiseases();
-    for (const d of selected) {
+    for (const d of getSelectedDiseases()) {
       for (const pn of d.pertinent_negatives) {
-        state.negStates[pn.id] = {
-          status: "unverified_neg",
-          customPositiveText: pn.positive_override_template
-        };
+        state.negStates[pn.id] = { status: "unverified_neg", customPositiveText: pn.positive_override_template };
       }
     }
     state.manualEditsDirty = false;
@@ -2850,79 +2903,58 @@ function bindEvents() {
 
   $("tabSemantic").addEventListener("click", () => switchView("semantic"));
   $("tabEditable").addEventListener("click", () => switchView("editable"));
-
   $("editFindings").addEventListener("input", () => (state.manualEditsDirty = true));
   $("editImpression").addEventListener("input", () => (state.manualEditsDirty = true));
-
-  $("syncFromAutoBtn").addEventListener("click", () => {
-    state.manualEditsDirty = false;
-    renderReport();
-    showToast("已重新同步左侧自动生成内容");
-  });
+  $("syncFromAutoBtn").addEventListener("click", () => { state.manualEditsDirty = false; renderReport(); showToast("已重新同步"); });
 
   $("saveFeedbackBtn").addEventListener("click", saveDoctorFeedback);
-
-  $("copyFindingsBtn").addEventListener("click", () => {
-    copyText(getEffectivePlainReport().findings, "【影像所见】");
-  });
-
-  $("copyImpressionBtn").addEventListener("click", () => {
-    copyText(getEffectivePlainReport().impression, "【诊断印象】");
-  });
-
+  $("copyFindingsBtn").addEventListener("click", () => copyText(getEffectivePlainReport().findings, "【影像所见】"));
+  $("copyImpressionBtn").addEventListener("click", () => copyText(getEffectivePlainReport().impression, "【诊断印象】"));
   $("copyFullReportBtn").addEventListener("click", () => {
     const r = getEffectivePlainReport();
-    const full = `【检查技术】\n${r.technique}\n\n【影像所见】\n${r.findings}\n\n【诊断印象】\n${r.impression}`;
-    copyText(full, "完整结构化报告");
+    copyText(`【检查技术】\n${r.technique}\n\n【影像所见】\n${r.findings}\n\n【诊断印象】\n${r.impression}`, "完整结构化报告");
   });
-
   $("llmPolishBtn").addEventListener("click", () => callLlmEndpoint("polish"));
-  $("copyWechatFeedbackBtn")?.addEventListener("click", () => {
-    copyText(buildFeedbackText(), "修改反馈（可直接粘贴发微信）");
-  });
+  $("copyWechatFeedbackBtn")?.addEventListener("click", () => copyText(buildFeedbackText(), "修改反馈（发微信）"));
   $("customAiBtn").addEventListener("click", () => {
-    if (!$("quickInput").value.trim()) {
-      showToast("请先在输入框填写自由病种的初步判断与所见");
-      return;
-    }
+    if (!$("quickInput").value.trim()) { showToast("请先输入自由病种初步判断"); return; }
     callLlmEndpoint("custom_disease");
   });
 
-  // Modals
   $("schemaModalBtn").addEventListener("click", () => {
-    $("schemaJsonView").textContent = JSON.stringify(state.l1Base, null, 2);
+    $("schemaJsonView").textContent = JSON.stringify(getL1(), null, 2);
     $("showL1Btn").className = "btn btn-sm btn-primary";
     $("showL2Btn").className = "btn btn-sm btn-ghost";
+    $("showRegBtn").className = "btn btn-sm btn-ghost";
     $("schemaDialog").showModal();
   });
-
   $("showL1Btn").addEventListener("click", () => {
-    $("schemaJsonView").textContent = JSON.stringify(state.l1Base, null, 2);
+    $("schemaJsonView").textContent = JSON.stringify(getL1(), null, 2);
     $("showL1Btn").className = "btn btn-sm btn-primary";
     $("showL2Btn").className = "btn btn-sm btn-ghost";
+    $("showRegBtn").className = "btn btn-sm btn-ghost";
   });
-
   $("showL2Btn").addEventListener("click", () => {
-    $("schemaJsonView").textContent = JSON.stringify(state.l2Diseases, null, 2);
+    $("schemaJsonView").textContent = JSON.stringify(getL2(), null, 2);
     $("showL2Btn").className = "btn btn-sm btn-primary";
     $("showL1Btn").className = "btn btn-sm btn-ghost";
+    $("showRegBtn").className = "btn btn-sm btn-ghost";
+  });
+  $("showRegBtn").addEventListener("click", () => {
+    $("schemaJsonView").textContent = JSON.stringify(state.registry || {}, null, 2);
+    $("showRegBtn").className = "btn btn-sm btn-primary";
+    $("showL1Btn").className = "btn btn-sm btn-ghost";
+    $("showL2Btn").className = "btn btn-sm btn-ghost";
   });
 
   $("settingsModalBtn").addEventListener("click", () => $("settingsDialog").showModal());
   $("saveSettingsBtn").addEventListener("click", saveSettings);
-
   document.querySelectorAll(".close-modal").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.getAttribute("data-close");
-      if (targetId) $(targetId).close();
-    });
+    btn.addEventListener("click", () => { const id = btn.getAttribute("data-close"); if (id) $(id).close(); });
   });
-
   ["schemaDialog", "settingsDialog"].forEach((id) => {
     const dlg = $(id);
-    dlg.addEventListener("click", (e) => {
-      if (e.target === dlg) dlg.close();
-    });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   });
 
   setupVoiceInput();
@@ -2937,9 +2969,7 @@ function applyStandaloneUiAdjustments() {
   const saveBtn = $("saveFeedbackBtn");
   if (saveBtn) saveBtn.textContent = "一键复制修改反馈（发微信）";
   const hint = $("editableHintText");
-  if (hint) {
-    hint.textContent = "离线单文件试用版：修改完文案或填写下方建议后，点击「一键复制修改反馈（发微信）」即可直接粘贴发回给开发者。";
-  }
+  if (hint) hint.textContent = "离线单文件试用版：修改完文案或填写建议后，点击「一键复制修改反馈（发微信）」即可粘贴发回给开发者。";
 }
 
 async function bootstrap() {
@@ -2948,24 +2978,23 @@ async function bootstrap() {
   applyStandaloneUiAdjustments();
   try {
     if (IS_STANDALONE) {
-      state.l1Base = window.__STANDALONE_SCHEMAS__.l1_base;
-      state.l2Diseases = window.__STANDALONE_SCHEMAS__.l2_diseases;
+      const bundle = window.__RADDRAFT_BUNDLE__;
+      state.registry = bundle.registry || null;
+      state.anatomies = bundle.anatomies || {};
+      state.anatomyOrder = bundle.order || Object.keys(state.anatomies);
     } else {
-      const res = await fetch("/api/schemas");
+      const res = await fetch("/api/v2/bundle");
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Schema 加载失败");
-      state.l1Base = data.l1_base;
-      state.l2Diseases = data.l2_diseases;
+      if (!data.ok) throw new Error(data.error || "Bundle 加载失败");
+      state.registry = data.registry;
+      state.anatomies = data.anatomies;
+      state.anatomyOrder = data.order;
     }
 
-    renderProtocolAndStyleSelects();
-    renderIncidentalChips();
-
-    // Start with first disease & prefill demo
-    const first = state.l2Diseases.diseases[0];
-    setSelectedDiseases([first.id], true);
-    $("quickInput").value = first.demo_input;
-    parseQuickInput(first.demo_input);
+    const params = new URLSearchParams(window.location.search);
+    const reqAnatomy = params.get("anatomy");
+    const startId = (reqAnatomy && state.anatomies[reqAnatomy]) ? reqAnatomy : state.anatomyOrder[0];
+    if (startId) switchAnatomy(startId, true);
   } catch (err) {
     showToast(`初始化失败：${err.message}`);
   }

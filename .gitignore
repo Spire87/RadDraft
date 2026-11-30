@@ -6,6 +6,8 @@ __pycache__/
 # Local runtime feedback & private notes (NEVER commit patient or personal data)
 data/
 *.jsonl
+*.mp4
+*.mov
 .env
 .env.*
 LOCAL_LAUNCH_KIT.md

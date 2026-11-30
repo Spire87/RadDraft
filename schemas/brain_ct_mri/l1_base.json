@@ -1,0 +1,145 @@
+{
+  "schema_version": "2.0.0",
+  "modality": "CT_MRI",
+  "anatomy": "Brain",
+  "display_name": "头颅 CT / MRI 标准结构化底板 (L1)",
+  "description": "头颅 8 大解剖模块标准底板，支持急诊 CT 平扫与 MRI（含 DWI/增强）术语自适应切换。",
+  "default_protocol": "mri_dwi_plain",
+  "context_vars": [
+    {
+      "key": "side",
+      "label": "侧别",
+      "default": "左侧",
+      "options": [
+        {
+          "key": "左侧",
+          "label": "左侧",
+          "match": "左侧|左额|左顶|左颞|左枕|左基底节|左丘脑"
+        },
+        {
+          "key": "右侧",
+          "label": "右侧",
+          "match": "右侧|右额|右顶|右颞|右枕|右基底节|右丘脑"
+        },
+        {
+          "key": "双侧",
+          "label": "双侧",
+          "match": "双侧|双额|双顶"
+        }
+      ]
+    }
+  ],
+  "scan_protocols": {
+    "mri_dwi_plain": {
+      "label": "头颅 MRI 平扫 + DWI",
+      "modality_mode": "mri",
+      "technique_text": "行头颅 MRI 多序列平扫（轴位 T1WI、T2WI、FLAIR、DWI/ADC 及矢状位 T1WI）。",
+      "normal_impression": "头颅 MRI 平扫及 DWI 未见明显异常。"
+    },
+    "ct_plain_er": {
+      "label": "头颅 CT 平扫（急诊）",
+      "modality_mode": "ct",
+      "technique_text": "行头颅多层螺旋 CT 容积平扫（脑窗及骨窗重建）。",
+      "normal_impression": "头颅 CT 平扫未见明显异常。"
+    },
+    "mri_enhanced": {
+      "label": "头颅 MRI 平扫 + 增强",
+      "modality_mode": "mri",
+      "technique_text": "行头颅 MRI 多序列平扫（含 DWI）及静脉注射对比剂后三维增强 T1WI 扫描。",
+      "normal_impression": "头颅 MRI 平扫及增强扫描未见明显异常。"
+    },
+    "cta_head": {
+      "label": "头颈部 CTA（卒中/动脉瘤）",
+      "modality_mode": "ct",
+      "technique_text": "行头颅平扫及头颈部血管 CTA 容积扫描，并行 MIP 及三维 VR 血管重组。",
+      "normal_impression": "头颅平扫及头颈部 CTA 未见明显异常。"
+    }
+  },
+  "style_presets": {
+    "standard": {
+      "label": "标准规范版（推荐）",
+      "description": "结构完整，急诊与鉴别阴性充分展开"
+    },
+    "concise": {
+      "label": "精炼高年资版",
+      "description": "措辞紧凑精炼"
+    }
+  },
+  "modules": [
+    {
+      "id": "brain_parenchyma",
+      "order": 1,
+      "title": "脑实质（大脑、基底节、脑干、小脑）",
+      "default_normal_mri_standard": "双侧大脑半球对称，灰白质分界清晰，双侧基底节区、丘脑、脑干及小脑实质内未见明确异常信号影，DWI 序列未见明确弥散受限高信号。",
+      "default_normal_mri_concise": "脑实质未见异常信号，DWI 未见弥散受限。",
+      "default_normal_ct_standard": "双侧大脑半球对称，灰白质分界清晰，双侧基底节区、丘脑、脑干及小脑实质内未见明确异常高或低密度影。",
+      "default_normal_ct_concise": "脑实质密度均匀，未见明确出血及急性低密度梗死灶。",
+      "remaining_normal_mri": "其余脑实质未见明显异常信号。",
+      "remaining_normal_ct": "其余脑实质密度未见明显异常。"
+    },
+    {
+      "id": "extra_axial_spaces",
+      "order": 2,
+      "title": "硬膜外/硬膜下及蛛网膜下腔",
+      "default_normal_mri_standard": "双侧硬膜外、硬膜下及蛛网膜下腔未见异常信号占位及出血征象。",
+      "default_normal_mri_concise": "脑外间隙未见积血及异常占位。",
+      "default_normal_ct_standard": "双侧颅板下未见硬膜外、硬膜下异常密度血肿影，各脑池、脑沟及蛛网膜下腔未见高密度出血影。",
+      "default_normal_ct_concise": "未见颅内硬膜外/下血肿及蛛网膜下腔出血。"
+    },
+    {
+      "id": "ventricles",
+      "order": 3,
+      "title": "脑室系统",
+      "default_normal_mri_standard": "双侧侧脑室、第三及第四脑室大小、形态对称正常，脑室内未见异常信号及积血。",
+      "default_normal_mri_concise": "脑室系统形态大小正常，未见扩张积水。",
+      "default_normal_ct_standard": "脑室系统形态、大小及位置正常，脑室内未见高密度积血影。",
+      "default_normal_ct_concise": "脑室系统形态大小正常，未见积血及脑积水。"
+    },
+    {
+      "id": "sulci_cisterns_midline",
+      "order": 4,
+      "title": "脑沟、脑池与中线结构",
+      "default_normal_mri_standard": "各脑沟、脑裂及基底脑池清晰，无明显增宽或受压变窄；中线结构居中，无移位及脑疝征象。",
+      "default_normal_mri_concise": "脑沟脑池清晰，中线居中，无脑疝征象。",
+      "default_normal_ct_standard": "脑沟、脑池清晰对称，环池及鞍上池开放良好，中线结构居中，无移位征象。",
+      "default_normal_ct_concise": "脑沟脑池清晰，中线居中。"
+    },
+    {
+      "id": "intracranial_vessels",
+      "order": 5,
+      "title": "颅内主要血管与静脉窦",
+      "default_normal_mri_standard": "颅底大血管及主要静脉窦流空信号存在，未见明确异常血管团及静脉窦血栓信号。",
+      "default_normal_mri_concise": "颅底大血管及静脉窦流空信号良好。",
+      "default_normal_ct_standard": "颅底大血管及静脉窦区未见明确异常高密度血栓征象。",
+      "default_normal_ct_concise": "颅内主要血管走行区未见异常高密度影。"
+    },
+    {
+      "id": "sella_pineal",
+      "order": 6,
+      "title": "鞍区与松果体区",
+      "default_normal_mri_standard": "垂体形态、大小及信号正常，垂体柄居中，视交叉未见受压；松果体区未见明确异常占位。",
+      "default_normal_mri_concise": "鞍区及松果体区未见明显异常。",
+      "default_normal_ct_standard": "鞍区及松果体区未见明确异常占位及异常钙化。",
+      "default_normal_ct_concise": "鞍区及松果体区未见明显异常。"
+    },
+    {
+      "id": "skull_sinuses",
+      "order": 7,
+      "title": "颅骨、副鼻窦与乳突",
+      "default_normal_mri_standard": "颅骨骨质信号未见异常，所见各副鼻窦及双侧乳突气房含气良好。",
+      "default_normal_mri_concise": "颅骨及所见鼻窦、乳突未见明显异常。",
+      "default_normal_ct_standard": "颅骨骨质结构完整，未见明确骨折线及骨质破坏；所见副鼻窦及双侧乳突气房透亮度正常，未见液平。",
+      "default_normal_ct_concise": "颅骨连续无骨折，副鼻窦及乳突含气良好。"
+    },
+    {
+      "id": "orbits_skull_base",
+      "order": 8,
+      "title": "眼眶及颅底结构",
+      "default_normal_mri_standard": "扫描野内双侧眼球、眼眶及颅底结构未见明确异常。",
+      "default_normal_mri_concise": "所见眼眶及颅底未见明显异常。",
+      "default_normal_ct_standard": "扫描野内双侧眼眶及颅底骨质未见明显异常。",
+      "default_normal_ct_concise": "所见眼眶及颅底未见异常。"
+    }
+  ],
+  "normal_impression_default": "头颅检查未见明显异常。"
+}
