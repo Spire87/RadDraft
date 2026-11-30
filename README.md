@@ -9,6 +9,10 @@
 
 ---
 
+## 演示录屏（Demo）
+https://github.com/user-attachments/assets/1faaa0c0-bd10-4e4d-a036-1ca264f41514
+
+
 ## 在线试玩（GitHub Pages）
 
 - **Demo 导航首页**：https://spire87.github.io/RadDraft/
