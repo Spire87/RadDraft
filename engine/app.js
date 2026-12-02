@@ -26,10 +26,12 @@ const state = {
   activeCategory: "全部",
   searchQuery: "",
   highlightEnabled: true,
+  includeNormalBase: false,
   activeView: "semantic",
   isNormalMode: false,
   selectedDiseaseIds: [],
   slotsByDisease: {},
+  slotMultiByDisease: {}, // diseaseId -> { slotKey: string[] }
   negStates: {},
   selectedIncidentals: new Set(),
   lastAutoReport: { technique: "", findingsPlain: "", impressionPlain: "" },
@@ -128,7 +130,11 @@ function switchAnatomy(anatomyId, autoLoadFirstDemo = true) {
   $("diseaseSearchInput").value = "";
   state.selectedIncidentals = new Set();
   state.slotsByDisease = {};
+  state.slotMultiByDisease = {};
   state.negStates = {};
+  state.includeNormalBase = Boolean(l1.default_include_normal_base);
+  const incToggle = $("includeNormalBaseToggle");
+  if (incToggle) incToggle.checked = state.includeNormalBase;
   state.customAiOverride = null;
   state.manualEditsDirty = false;
 
@@ -157,18 +163,53 @@ function ensureDiseaseInitialized(diseaseId, forceClearSlots = false) {
 
   if (!state.slotsByDisease[diseaseId] || forceClearSlots) {
     const map = {};
-    disease.positive_slots.forEach((s) => { map[s.key] = ""; });
+    const multiMap = {};
+    disease.positive_slots.forEach((s) => {
+      map[s.key] = "";
+      if (s.multi_select) multiMap[s.key] = [];
+    });
     state.slotsByDisease[diseaseId] = map;
+    state.slotMultiByDisease[diseaseId] = multiMap;
   }
 
   disease.pertinent_negatives.forEach((pn) => {
     if (!state.negStates[pn.id]) {
+      // 主治模板精简原则：不存在或未勾选的阴性所见默认不输出
       state.negStates[pn.id] = {
-        status: "unverified_neg",
+        status: "skipped",
         customPositiveText: pn.positive_override_template
       };
     }
   });
+}
+
+function formatMultiSlotSelection(slot, items) {
+  if (!items || items.length === 0) return "";
+  if (items.length === 1) return items[0];
+
+  // Smart Chinese anatomical grouping (e.g., 内侧半月板体部 + 内侧半月板后角 -> 内侧半月板体部及后角)
+  const meniscusPattern = /^(内侧半月板|外侧半月板)(前角|体部|后角|前根部|后根部)$/;
+  const grouped = { "内侧半月板": [], "外侧半月板": [] };
+  const others = [];
+
+  for (const it of items) {
+    const m = it.match(meniscusPattern);
+    if (m) {
+      grouped[m[1]].push(m[2]);
+    } else {
+      others.push(it);
+    }
+  }
+
+  const parts = [];
+  for (const sideName of ["内侧半月板", "外侧半月板"]) {
+    const sub = grouped[sideName];
+    if (sub.length === 1) parts.push(`${sideName}${sub[0]}`);
+    else if (sub.length === 2) parts.push(`${sideName}${sub[0]}及${sub[1]}`);
+    else if (sub.length >= 3) parts.push(`${sideName}${sub.slice(0, -1).join("、")}及${sub[sub.length - 1]}`);
+  }
+  parts.push(...others);
+  return parts.join("、");
 }
 
 function setNormalMode() {
@@ -353,20 +394,60 @@ function extractSlotsForDisease(disease, clauseText) {
         }
       } catch { /* ignore invalid regex */ }
     }
-    // 4. Match against slot options (longest match first)
+    // 4. Match against slot options (multi-select or single-select)
     if (Array.isArray(slot.options) && slot.options.length > 0) {
-      const sortedOpts = [...slot.options].sort((a, b) => b.length - a.length);
-      let matchedOpt = "";
-      for (const opt of sortedOpts) {
-        const core = opt.replace(/（.*?）|\(.*?\)/g, "").trim();
-        if (clauseText.includes(opt) || (core.length >= 2 && clauseText.includes(core))) {
-          matchedOpt = opt;
-          break;
+      if (slot.multi_select) {
+        if (!state.slotMultiByDisease[disease.id]) state.slotMultiByDisease[disease.id] = {};
+        if (disease.demo_multi_slots && Array.isArray(disease.demo_multi_slots[key]) && clauseText === disease.demo_input) {
+          const arr = [...disease.demo_multi_slots[key]];
+          state.slotMultiByDisease[disease.id][key] = arr;
+          slotMap[key] = formatMultiSlotSelection(slot, arr);
+          continue;
         }
-      }
-      if (matchedOpt) {
-        slotMap[key] = matchedOpt;
-        continue;
+        const matchedList = [];
+        // Expand Chinese meniscus shorthand like "内侧半月板体部及后角" or "外侧半月板前、后角"
+        const expandMeniscus = (text, prefix) => {
+          const re = new RegExp(`${prefix}([前体后根部、及与]+)`);
+          const m = text.match(re);
+          if (!m) return [];
+          const out = [];
+          const tail = m[1];
+          if (tail.includes("前角")) out.push(`${prefix}前角`);
+          if (tail.includes("体部")) out.push(`${prefix}体部`);
+          if (tail.includes("后角")) out.push(`${prefix}后角`);
+          if (tail.includes("前根")) out.push(`${prefix}前根部`);
+          if (tail.includes("后根")) out.push(`${prefix}后根部`);
+          return out;
+        };
+        const expanded = [
+          ...expandMeniscus(clauseText, "内侧半月板"),
+          ...expandMeniscus(clauseText, "外侧半月板")
+        ];
+        for (const opt of slot.options) {
+          const core = opt.replace(/（.*?）|\(.*?\)/g, "").trim();
+          if (expanded.includes(opt) || clauseText.includes(opt) || (core.length >= 2 && clauseText.includes(core))) {
+            if (!matchedList.includes(opt)) matchedList.push(opt);
+          }
+        }
+        if (matchedList.length > 0) {
+          state.slotMultiByDisease[disease.id][key] = matchedList;
+          slotMap[key] = formatMultiSlotSelection(slot, matchedList);
+          continue;
+        }
+      } else {
+        const sortedOpts = [...slot.options].sort((a, b) => b.length - a.length);
+        let matchedOpt = "";
+        for (const opt of sortedOpts) {
+          const core = opt.replace(/（.*?）|\(.*?\)/g, "").trim();
+          if (clauseText.includes(opt) || (core.length >= 2 && clauseText.includes(core))) {
+            matchedOpt = opt;
+            break;
+          }
+        }
+        if (matchedOpt) {
+          slotMap[key] = matchedOpt;
+          continue;
+        }
       }
     }
     // 5. Location slot fallback
@@ -600,7 +681,7 @@ function assembleReport() {
         conflictSuppressedCount += 1;
         continue;
       }
-      const st = state.negStates[pn.id] || { status: "unverified_neg", customPositiveText: pn.positive_override_template };
+      const st = state.negStates[pn.id] || { status: "skipped", customPositiveText: pn.positive_override_template };
       if (st.status === "skipped") continue;
       if (st.status !== "flipped_pos" && m.dedupedBy) continue;
 
@@ -636,6 +717,12 @@ function assembleReport() {
   const findingsLinesHtml = [];
   const findingsLinesPlain = [];
 
+  if (!state.includeNormalBase && l1.abnormal_opening_prefix) {
+    const openText = applyContextVars(l1.abnormal_opening_prefix);
+    findingsLinesPlain.push(openText);
+    findingsLinesHtml.push(escapeHtml(openText));
+  }
+
   for (const mod of l1.modules) {
     const segmentsHtml = [];
     const segmentsPlain = [];
@@ -657,10 +744,12 @@ function assembleReport() {
         segmentsPlain.push(incText);
         segmentsHtml.push(`<span class="seg-pos">${escapeHtml(incText)}</span>`);
       }
-      const rem = getModuleRemainingNormal(mod, modalityMode);
-      if (rem && !suppressRemainingModules.has(mod.id)) {
-        segmentsPlain.push(rem);
-        segmentsHtml.push(escapeHtml(rem));
+      if (state.includeNormalBase) {
+        const rem = getModuleRemainingNormal(mod, modalityMode);
+        if (rem && !suppressRemainingModules.has(mod.id)) {
+          segmentsPlain.push(rem);
+          segmentsHtml.push(escapeHtml(rem));
+        }
       }
     } else if (modPNs.length > 0) {
       for (const item of modPNs) {
@@ -677,63 +766,69 @@ function assembleReport() {
         segmentsPlain.push(incText);
         segmentsHtml.push(`<span class="seg-pos">${escapeHtml(incText)}</span>`);
       }
-    } else {
+    } else if (state.includeNormalBase) {
       const defNormal = getModuleDefaultNormal(mod, modalityMode, isConcise);
       segmentsPlain.push(defNormal);
       segmentsHtml.push(escapeHtml(defNormal));
     }
 
-    findingsLinesPlain.push(segmentsPlain.join(""));
-    findingsLinesHtml.push(segmentsHtml.join(""));
+    if (segmentsPlain.length > 0) {
+      findingsLinesPlain.push(segmentsPlain.join(""));
+      findingsLinesHtml.push(segmentsHtml.join(""));
+    }
   }
 
-  // Strictly Positive-Only Impression
-  const impItemsPlain = [];
-  const impItemsHtml = [];
+  // Strictly Positive-Only Impression (真实主治模板风格：各项末用“；”，末项用“。”，模糊化临床建议不推治疗方案)
+  const rawImpEntries = [];
   const recommendations = [];
   const guidelineRefs = [];
-  let idx = 1;
 
   for (const d of selectedDiseases) {
     const impRules = d.impression_rules;
-    let primaryImp = applyContextVars(impRules.primary_template);
+    let primaryImp = applyContextVars(impRules.primary_template).replace(/[。；;]+$/, "");
     for (const s of d.positive_slots) {
       primaryImp = primaryImp.replaceAll(`{${s.key}}`, getSlotValue(d, s.key));
     }
-    const marginVal = (state.slotsByDisease[d.id]?.margin_signs || "").trim() || "典型高危征象";
+    const marginVal = (state.slotsByDisease[d.id]?.margin_signs || "").trim() || "高危征象";
     primaryImp = primaryImp.replaceAll("{margin_summary}", marginVal);
 
-    let linePlain = `${idx}. ${primaryImp}`;
-    let lineHtml = `${idx}. <span class="seg-pos">${highlightPlaceholders(escapeHtml(primaryImp))}</span>`;
-
     const flips = flippedByDisease[d.id] || [];
-    if (flips.length > 0) {
-      const flipSuffix = flips.join("；") + "。";
-      linePlain += flipSuffix;
-      lineHtml += `<span class="seg-flip-pos">${highlightPlaceholders(escapeHtml(flipSuffix))}</span>`;
+    rawImpEntries.push({
+      posText: primaryImp,
+      flipText: flips.length > 0 ? "，" + flips.join("，").replace(/[。；;]+$/, "") : ""
+    });
+
+    if (impRules.recommendation) {
+      const cleanRec = impRules.recommendation.trim();
+      if (cleanRec && !recommendations.includes(cleanRec)) recommendations.push(cleanRec);
     }
-
-    impItemsPlain.push(linePlain);
-    impItemsHtml.push(lineHtml);
-    idx += 1;
-
-    if (impRules.recommendation) recommendations.push(impRules.recommendation);
     if (impRules.guideline_ref) guidelineRefs.push(impRules.guideline_ref);
   }
 
   for (const incImp of incidentalImpressions) {
-    impItemsPlain.push(`${idx}. ${incImp}`);
-    impItemsHtml.push(`${idx}. <span class="seg-pos">${escapeHtml(incImp)}</span>`);
-    idx += 1;
+    rawImpEntries.push({ posText: incImp.replace(/[。；;]+$/, ""), flipText: "" });
   }
 
+  const impItemsPlain = [];
+  const impItemsHtml = [];
+  rawImpEntries.forEach((entry, i) => {
+    const num = i + 1;
+    const isLast = i === rawImpEntries.length - 1;
+    const punc = isLast ? "。" : "；";
+    const plain = `${num}.${entry.posText}${entry.flipText}${punc}`;
+    const html = `${num}.<span class="seg-pos">${highlightPlaceholders(escapeHtml(entry.posText))}</span>` +
+      (entry.flipText ? `<span class="seg-flip-pos">${highlightPlaceholders(escapeHtml(entry.flipText))}</span>` : "") + punc;
+    impItemsPlain.push(plain);
+    impItemsHtml.push(html);
+  });
+
   if (recommendations.length === 1) {
-    impItemsPlain.push(`建议：${recommendations[0]}`);
-    impItemsHtml.push(`建议：${escapeHtml(recommendations[0])}`);
+    impItemsPlain.push(recommendations[0]);
+    impItemsHtml.push(escapeHtml(recommendations[0]));
   } else if (recommendations.length > 1) {
-    const mergedRec = recommendations.map((r, i) => `（${i + 1}）${r}`).join("");
-    impItemsPlain.push(`建议：${mergedRec}`);
-    impItemsHtml.push(`建议：${escapeHtml(mergedRec)}`);
+    const mergedRec = "请结合临床实际及相关检查，必要时随访复查。";
+    impItemsPlain.push(mergedRec);
+    impItemsHtml.push(escapeHtml(mergedRec));
   }
 
   const findingsPlain = findingsLinesPlain.join("\n");
@@ -865,11 +960,32 @@ function runPresetCombo(combo) {
     state.protocolKey = combo.protocol;
     $("protocolSelect").value = combo.protocol;
   }
+  if (typeof combo.include_normal_base === "boolean") {
+    state.includeNormalBase = combo.include_normal_base;
+    const t = $("includeNormalBaseToggle");
+    if (t) t.checked = state.includeNormalBase;
+  }
+  state.selectedIncidentals = new Set(combo.incidentals || []);
+  renderIncidentalChips();
+
   setSelectedDiseases(combo.disease_ids, true);
   const selected = getSelectedDiseases();
   $("quickInput").value = selected.map((d) => d.demo_input).join("；\n");
   for (const d of selected) {
     extractSlotsForDisease(d, d.demo_input);
+    const ov = combo.slot_overrides?.[d.id];
+    if (ov) {
+      for (const [sk, sv] of Object.entries(ov)) {
+        if (Array.isArray(sv)) {
+          if (!state.slotMultiByDisease[d.id]) state.slotMultiByDisease[d.id] = {};
+          state.slotMultiByDisease[d.id][sk] = [...sv];
+          const slotDef = d.positive_slots.find((s) => s.key === sk);
+          state.slotsByDisease[d.id][sk] = formatMultiSlotSelection(slotDef, sv);
+        } else {
+          state.slotsByDisease[d.id][sk] = sv;
+        }
+      }
+    }
   }
   state.manualEditsDirty = false;
   renderAllPanels();
@@ -999,19 +1115,46 @@ function createSlotCard(disease, slot) {
   if (slot.options && slot.options.length > 0) {
     const optRow = document.createElement("div");
     optRow.className = "quick-options";
-    for (const optText of slot.options) {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "opt-chip" + (val === optText ? " active" : "");
-      chip.textContent = optText;
-      chip.addEventListener("click", () => {
-        state.slotsByDisease[disease.id][slot.key] = optText;
-        state.customAiOverride = null;
-        state.manualEditsDirty = false;
-        renderSlotEditors();
-        renderReport();
-      });
-      optRow.appendChild(chip);
+    if (slot.multi_select) {
+      if (!state.slotMultiByDisease[disease.id]) state.slotMultiByDisease[disease.id] = {};
+      if (!Array.isArray(state.slotMultiByDisease[disease.id][slot.key])) {
+        state.slotMultiByDisease[disease.id][slot.key] = [];
+      }
+      const selectedArr = state.slotMultiByDisease[disease.id][slot.key];
+      for (const optText of slot.options) {
+        const isChecked = selectedArr.includes(optText);
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "opt-chip" + (isChecked ? " active" : "");
+        chip.textContent = (isChecked ? "✓ " : "+ ") + optText;
+        chip.addEventListener("click", () => {
+          const arr = state.slotMultiByDisease[disease.id][slot.key];
+          const idx = arr.indexOf(optText);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(optText);
+          state.slotsByDisease[disease.id][slot.key] = formatMultiSlotSelection(slot, arr);
+          state.customAiOverride = null;
+          state.manualEditsDirty = false;
+          renderSlotEditors();
+          renderReport();
+        });
+        optRow.appendChild(chip);
+      }
+    } else {
+      for (const optText of slot.options) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "opt-chip" + (val === optText ? " active" : "");
+        chip.textContent = optText;
+        chip.addEventListener("click", () => {
+          state.slotsByDisease[disease.id][slot.key] = optText;
+          state.customAiOverride = null;
+          state.manualEditsDirty = false;
+          renderSlotEditors();
+          renderReport();
+        });
+        optRow.appendChild(chip);
+      }
     }
     card.appendChild(optRow);
   }
@@ -1153,10 +1296,22 @@ function renderNegativesChecklist() {
         const controls = document.createElement("div");
         controls.className = "tri-control";
 
+        const btnSkip = document.createElement("button");
+        btnSkip.type = "button";
+        btnSkip.className = "tri-btn" + (st.status === "skipped" ? " active-skipped" : "");
+        btnSkip.textContent = "不输出";
+        btnSkip.addEventListener("click", () => {
+          st.status = "skipped";
+          state.customAiOverride = null;
+          state.manualEditsDirty = false;
+          renderNegativesChecklist();
+          renderReport();
+        });
+
         const btnVerified = document.createElement("button");
         btnVerified.type = "button";
-        btnVerified.className = "tri-btn" + (st.status === "verified_neg" ? " active-verified" : st.status === "unverified_neg" ? " active-unverified" : "");
-        btnVerified.textContent = st.status === "verified_neg" ? "✓ 已确认阴性" : st.status === "unverified_neg" ? "待核查·点此确认阴性" : "✓ 设为阴性";
+        btnVerified.className = "tri-btn" + (st.status === "verified_neg" ? " active-verified" : "");
+        btnVerified.textContent = st.status === "verified_neg" ? "✓ 已写入阴性" : "✓ 写入阴性";
         btnVerified.addEventListener("click", () => {
           st.status = "verified_neg";
           state.customAiOverride = null;
@@ -1177,19 +1332,7 @@ function renderNegativesChecklist() {
           renderReport();
         });
 
-        const btnSkip = document.createElement("button");
-        btnSkip.type = "button";
-        btnSkip.className = "tri-btn" + (st.status === "skipped" ? " active-skipped" : "");
-        btnSkip.textContent = "× 跳过";
-        btnSkip.addEventListener("click", () => {
-          st.status = "skipped";
-          state.customAiOverride = null;
-          state.manualEditsDirty = false;
-          renderNegativesChecklist();
-          renderReport();
-        });
-
-        controls.append(btnVerified, btnPos, btnSkip);
+        controls.append(btnSkip, btnVerified, btnPos);
         card.appendChild(controls);
 
         if (st.status === "flipped_pos") {
@@ -1229,12 +1372,9 @@ function renderReport() {
   if (assembled.isNormalMode) {
     prog.textContent = "正常底板模式";
     prog.classList.add("complete");
-  } else if (assembled.unverifiedCount === 0) {
-    prog.textContent = `全部核查完毕 (${assembled.totalNegCount}/${assembled.totalNegCount})`;
-    prog.classList.add("complete");
   } else {
-    prog.textContent = `待核查 ${assembled.unverifiedCount}/${assembled.totalNegCount}`;
-    prog.classList.remove("complete");
+    prog.textContent = `已写入 ${assembled.verifiedCount} 阴性 / ${assembled.flippedCount} 转阳`;
+    prog.classList.add("complete");
   }
 
   const vBar = $("validationBar");
@@ -1245,8 +1385,7 @@ function renderReport() {
     if (state.selectedDiseaseIds.length > 1) pills.push(`<span class="val-pill ok">✓ 多病种合并 (${state.selectedDiseaseIds.length})</span>`);
     if (assembled.missingPlaceholders.length > 0) pills.push(`<span class="val-pill danger">⚠ ${assembled.missingPlaceholders.length} 处未填占位符 [__]</span>`);
     else pills.push(`<span class="val-pill ok">✓ 无缺失占位符</span>`);
-    if (assembled.unverifiedCount > 0) pills.push(`<span class="val-pill warn">⚠ ${assembled.unverifiedCount} 条鉴别阴性待核对</span>`);
-    else pills.push(`<span class="val-pill ok">✓ 鉴别阴性均已确认</span>`);
+    pills.push(`<span class="val-pill ok">✓ 未勾选阴性不输出（主治精简）</span>`);
     if (assembled.conflictSuppressedCount > 0) pills.push(`<span class="val-pill ok">⚡ 已屏蔽 ${assembled.conflictSuppressedCount} 条冲突项</span>`);
   }
   vBar.innerHTML = pills.join("");
@@ -1562,6 +1701,12 @@ function bindEvents() {
     renderReport();
   });
 
+  $("includeNormalBaseToggle")?.addEventListener("change", (e) => {
+    state.includeNormalBase = e.target.checked;
+    state.manualEditsDirty = false;
+    renderReport();
+  });
+
   $("themeToggleBtn").addEventListener("click", () => {
     const html = document.documentElement;
     const isDark = html.getAttribute("data-theme") === "dark";
@@ -1616,24 +1761,27 @@ function bindEvents() {
   $("confirmAllNegBtn").addEventListener("click", () => {
     for (const d of getSelectedDiseases()) {
       for (const pn of d.pertinent_negatives) {
-        if (state.negStates[pn.id]?.status === "unverified_neg") state.negStates[pn.id].status = "verified_neg";
+        if (state.negStates[pn.id]?.status !== "flipped_pos") {
+          state.negStates[pn.id].status = "verified_neg";
+        }
       }
     }
     state.manualEditsDirty = false;
     renderNegativesChecklist();
     renderReport();
-    showToast("已将所有待核查鉴别阴性标记为「已确认」");
+    showToast("已将当前病种的核心鉴别阴性写入【检查所见】");
   });
 
   $("resetNegBtn").addEventListener("click", () => {
     for (const d of getSelectedDiseases()) {
       for (const pn of d.pertinent_negatives) {
-        state.negStates[pn.id] = { status: "unverified_neg", customPositiveText: pn.positive_override_template };
+        state.negStates[pn.id] = { status: "skipped", customPositiveText: pn.positive_override_template };
       }
     }
     state.manualEditsDirty = false;
     renderNegativesChecklist();
     renderReport();
+    showToast("已清空阴性输出，仅保留阳性所见");
   });
 
   $("tabSemantic").addEventListener("click", () => switchView("semantic"));

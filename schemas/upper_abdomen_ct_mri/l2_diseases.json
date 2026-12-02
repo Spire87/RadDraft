@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "CT_MRI",
   "anatomy": "Upper_Abdomen",
   "description": "上腹部 CT / MRI（肝胆胰脾肾上腺）Top 15 常见病知识库（75 条鉴别阴性 + 跨病种防冲突/去重规则 + 纯阳性印象）。",
@@ -74,12 +74,6 @@
     "pn_hh_cirrhosis": [
       "cirrhosis_portal_htn"
     ],
-    "pn_hh_other": [
-      "hcc",
-      "liver_metastases",
-      "cholangiocarcinoma",
-      "liver_abscess"
-    ],
     "pn_fnh_cirrhosis": [
       "cirrhosis_portal_htn"
     ],
@@ -98,31 +92,13 @@
     "pn_fat_cirrhosis": [
       "cirrhosis_portal_htn"
     ],
-    "pn_fat_gb": [
-      "cholecystitis_stone"
-    ],
-    "pn_fat_pancreas": [
-      "acute_pancreatitis",
-      "pancreatic_cancer"
-    ],
-    "pn_lmet_abscess": [
-      "liver_abscess"
-    ],
     "pn_lmet_biliary": [
       "choledocholithiasis",
       "cholangiocarcinoma"
     ],
-    "pn_lmet_primary": [
-      "pancreatic_cancer"
-    ],
     "pn_la_biliary_source": [
       "cholecystitis_stone",
       "choledocholithiasis"
-    ],
-    "pn_la_necrotic_tumor": [
-      "hcc",
-      "liver_metastases",
-      "cholangiocarcinoma"
     ],
     "pn_gb_cbd": [
       "choledocholithiasis"
@@ -140,56 +116,27 @@
     "pn_cbd_pancreatitis": [
       "acute_pancreatitis"
     ],
-    "pn_cbd_gb": [
-      "cholecystitis_stone"
-    ],
     "pn_ap_biliary": [
       "cholecystitis_stone",
       "choledocholithiasis"
     ],
-    "pn_ap_tumor_perf": [
-      "pancreatic_cancer"
-    ],
     "pn_pdac_liver": [
       "liver_metastases"
-    ],
-    "pn_pc_biliary": [
-      "choledocholithiasis"
-    ],
-    "pn_pc_pancreatitis": [
-      "acute_pancreatitis"
-    ],
-    "pn_adr_nodes": [
-      "hcc",
-      "liver_metastases",
-      "cholangiocarcinoma",
-      "pancreatic_cancer"
     ]
   },
   "dedupe_topics": {
     "pn_hcc_nodes": "retro_nodes",
     "pn_lmet_nodes_asc": "retro_nodes",
-    "pn_fnh_calc_nodes": "retro_nodes",
-    "pn_cbd_nodes": "retro_nodes",
     "pn_icc_nodes": "retro_nodes",
-    "pn_pc_nodes_liver": "retro_nodes",
-    "pn_adr_nodes": "retro_nodes",
     "pn_hcc_pvtt": "portal_patent",
     "pn_lmet_vessel": "portal_patent",
     "pn_cir_pvt": "portal_patent",
     "pn_la_pv_thrombosis": "portal_patent",
-    "pn_fnh_vessel": "portal_patent",
     "pn_icc_vessel": "portal_patent",
-    "pn_ap_vessel": "portal_patent",
     "pn_pdac_vein": "portal_patent",
     "pn_cir_ascites": "no_ascites",
-    "pn_fat_ascites": "no_ascites",
-    "pn_icc_peritoneum": "no_ascites",
-    "pn_pdac_peritoneum": "no_ascites",
     "pn_gb_pancreas": "no_pancreatitis",
-    "pn_cbd_pancreatitis": "no_pancreatitis",
-    "pn_fat_pancreas": "no_pancreatitis",
-    "pn_pc_pancreatitis": "no_pancreatitis"
+    "pn_cbd_pancreatitis": "no_pancreatitis"
   },
   "diseases": [
     {
@@ -254,22 +201,10 @@
           "target_module": "vessels_portal",
           "clinical_intent": "决定外科切除/移植分期（BCLC）最核心指标：排除门静脉/肝静脉/下腔静脉癌栓（LI-RADS TIV）",
           "label": "门静脉主干及分支、肝静脉及下腔静脉通畅，未见明确癌栓",
-          "negative_text_standard": "门静脉主干及左右支、各肝静脉及下腔静脉管腔充盈良好，未见明确充盈缺损及动脉期强化癌栓（排除 LR-TIV）。",
+          "negative_text_standard": "门静脉、肝静脉及下腔静脉未见明确癌栓。",
           "negative_text_concise": "门静脉、肝静脉及下腔静脉未见明确癌栓。",
           "positive_override_template": "门静脉 [__] 支/主干及/或肝静脉见动脉期强化充盈缺损，提示合并门静脉癌栓（LR-TIV，影响手术切除！）。",
           "positive_impression_addition": "合并门静脉/肝静脉癌栓（LR-TIV）"
-        },
-        {
-          "id": "pn_hcc_satellite",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "liver",
-          "clinical_intent": "评估肝内多发子灶/卫星灶及胆管癌栓",
-          "label": "余肝实质未见明确肝内子灶，肝内外胆管未见癌栓及扩张",
-          "negative_text_standard": "病灶周围及余肝实质未见明确卫星子灶；肝内外胆管无扩张及腔内充盈缺损。",
-          "negative_text_concise": "未见明确肝内子灶及胆管侵犯。",
-          "positive_override_template": "病灶周围或余肝见多发卫星子灶/合并肝内胆管扩张。",
-          "positive_impression_addition": "伴肝内多发子灶/胆管侵犯"
         },
         {
           "id": "pn_hcc_nodes",
@@ -294,25 +229,13 @@
           "negative_text_concise": "未见肿瘤破裂及腹腔积血。",
           "positive_override_template": "肝包膜中断伴肝周高密度积血，高度警惕肝癌自发破裂出血（急诊！）。",
           "positive_impression_addition": "提示肝癌破裂腹腔积血（急诊危急值！）"
-        },
-        {
-          "id": "pn_hcc_distant",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gi_chest_bone",
-          "clinical_intent": "M 分期初筛：双肺底、肾上腺及扫描野骨质未见转移",
-          "label": "扫描野双肺底、双侧肾上腺及骨质未见明确转移灶",
-          "negative_text_standard": "扫描野内双肺底未见明确转移结节，双侧肾上腺及胸腰椎骨质未见明确转移破坏。",
-          "negative_text_concise": "扫描野肺底、肾上腺及骨质未见明确转移。",
-          "positive_override_template": "扫描野内见肺底转移结节/肾上腺或椎体转移灶。",
-          "positive_impression_addition": "伴扫描野远隔疑似转移灶"
         }
       ],
       "impression_rules": {
         "guideline_ref": "ACR LI-RADS v2018 / 中国原发性肝癌诊疗指南（CNLC 分期）",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}占位性病变（约{size_mm}），符合{prelim_dx}。",
-        "recommendation": "建议肝胆外科/肿瘤科结合乙肝/丙肝病史、AFP、PIVKA-II 及 Child-Pugh 肝功能分级行 CNLC 分期评估手术切除、消融或 TACE/系统治疗。"
+        "recommendation": "请结合临床病史、甲胎蛋白（AFP）等相关检查，必要时进一步评估。"
       }
     },
     {
@@ -375,23 +298,11 @@
           "group_label": "鉴别诊断排除",
           "target_module": "liver",
           "clinical_intent": "最核心良恶性鉴别：排除动脉期廓清及假包膜（鉴别 HCC 及富血供转移瘤）",
-          "label": "延迟期呈持续向心填充，无廓清及强化假包膜（排除 HCC）",
-          "negative_text_standard": "病灶强化程度始终与同层腹主动脉血池保持同步，门脉及延迟期未见造影剂廓清及假包膜强化（明确排除 HCC）。",
+          "label": "延迟期呈持续向心填充，无廓清及强化假包膜",
+          "negative_text_standard": "持续血池同步填充，无廓清，排除 HCC。",
           "negative_text_concise": "持续血池同步填充，无廓清，排除 HCC。",
           "positive_override_template": "动脉期整体高强化伴门脉期快速廓清，需高度警惕 HCC 或富血供肝转移瘤！",
           "positive_impression_addition": "见门脉期廓清，警惕 HCC/富血供转移"
-        },
-        {
-          "id": "pn_hh_ring_met",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "liver",
-          "clinical_intent": "鉴别环形强化肝转移瘤及肝内胆管细胞癌（ICC）",
-          "label": "边缘呈不连续结节样强化，无连续厚壁环形强化及肝包膜回缩",
-          "negative_text_standard": "动脉期呈特征性不连续边缘结节样强化而非连续光滑环形强化，邻近肝包膜未见牵拉凹陷（不支持转移瘤及 ICC）。",
-          "negative_text_concise": "不连续边缘结节强化，无包膜回缩，排除 ICC/转移。",
-          "positive_override_template": "呈连续环形强化伴肝包膜回缩或周围胆管扩张，需鉴别 ICC 或肝转移瘤。",
-          "positive_impression_addition": "注意鉴别 ICC 或肝转移瘤"
         },
         {
           "id": "pn_hh_cirrhosis",
@@ -404,37 +315,13 @@
           "negative_text_concise": "无肝硬化背景。",
           "positive_override_template": "伴明确肝硬化背景（肝硬化中不典型强化灶请按 LI-RADS 严格排除 HCC）。",
           "positive_impression_addition": "伴肝硬化背景（建议结合 MRI 核实）"
-        },
-        {
-          "id": "pn_hh_mass",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "巨大血管瘤（>5–10cm）必排：压迫肝门胆管、门脉或邻近胃肠及破裂出血",
-          "label": "未压迫肝门胆管及门静脉，无自发破裂出血征象",
-          "negative_text_standard": "病灶未压迫胆管致胆管扩张，门静脉通畅，肝包膜完整无破裂出血。",
-          "negative_text_concise": "未压迫胆管及门脉，无破裂出血。",
-          "positive_override_template": "巨大血管瘤（>10cm）压迫邻近门脉/胆管或伴瘤内出血。",
-          "positive_impression_addition": "巨大血管瘤伴压迫/出血征象"
-        },
-        {
-          "id": "pn_hh_other",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "liver",
-          "clinical_intent": "排查肝内其他可疑恶性占位",
-          "label": "余肝实质强化均匀，未见明确恶性占位",
-          "negative_text_standard": "余肝实质未见明确异常快进快出恶性占位结节。",
-          "negative_text_concise": "余肝未见明确恶性占位。",
-          "positive_override_template": "余肝另见可疑低强化或廓清结节。",
-          "positive_impression_addition": "余肝另见可疑占位"
         }
       ],
       "impression_rules": {
         "guideline_ref": "ACR 肝脏偶发灶管理指南 / LI-RADS 良性血管瘤诊断标准",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}{prelim_dx}（约{size_mm}）。",
-        "recommendation": "典型良性肝血管瘤无症状者无需治疗，建议每 6–12 个月腹部超声常规随访观察大小变化即可。"
+        "recommendation": "请结合临床实际，必要时定期随访复查。"
       }
     },
     {
@@ -493,18 +380,6 @@
       "findings_template": "{distribution}见{met_signs}，较大者最大径约{size_mm}。",
       "pertinent_negatives": [
         {
-          "id": "pn_lmet_abscess",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "liver",
-          "clinical_intent": "核心鉴别：多发细菌性肝脓肿（花瓣征/簇状融合/周围一过性充血）",
-          "label": "病灶边界尚清，无典型多房簇状融合及气体影（不支持多发肝脓肿）",
-          "negative_text_standard": "病灶呈孤立多发实性/中央坏死环形强化，未见簇状多房蜂窝样融合、腔内积气及显著周围楔形炎性充血（不支持多发肝脓肿）。",
-          "negative_text_concise": "无簇状多房积气，不支持典型肝脓肿。",
-          "positive_override_template": "呈多房花瓣状簇状融合伴腔内积气及明显高热史，需高度鉴别多发肝脓肿。",
-          "positive_impression_addition": "注意鉴别多发肝脓肿"
-        },
-        {
           "id": "pn_lmet_biliary",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -539,25 +414,13 @@
           "negative_text_concise": "腹膜后未见肿大淋巴结，无腹水。",
           "positive_override_template": "伴肝门/腹膜后多发肿大淋巴结及/或腹腔积液、腹膜种植转移。",
           "positive_impression_addition": "伴淋巴结转移/腹水及腹膜种植"
-        },
-        {
-          "id": "pn_lmet_primary",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gi_chest_bone",
-          "clinical_intent": "顺带排查扫描野内原发灶（胃肠/胰腺）及骨转移",
-          "label": "扫描野胰腺、胃壁及胸腰椎未见明确原发占位及骨转移",
-          "negative_text_standard": "扫描野内胰腺、所见胃壁未见明确增厚占位，扫描野骨质及双肺底未见明确转移。",
-          "negative_text_concise": "扫描野胰腺、胃壁及骨质未见明显原发或转移灶。",
-          "positive_override_template": "扫描野内见 [__] 原发占位（如胰腺/胃壁增厚）或椎体骨转移。",
-          "positive_impression_addition": "扫描野内见疑似原发灶/骨转移"
         }
       ],
       "impression_rules": {
         "guideline_ref": "RECIST 1.1 肝转移灶基线测量与分期规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{distribution}多发占位（较大者约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议肿瘤科结合原发肿瘤病史（如结直肠癌、胃癌、肺癌、乳腺癌等）及既往影像对比，评估全身治疗或肝转移灶局部切除/消融可能。"
+        "recommendation": "请结合临床原发肿瘤病史及相关检查，必要时进一步评估。"
       }
     },
     {
@@ -619,8 +482,8 @@
           "group_label": "鉴别诊断排除",
           "target_module": "liver",
           "clinical_intent": "最核心鉴别：胆管囊腺瘤/囊腺癌及囊性肝转移瘤（壁厚、壁结节、粗大强化分隔）",
-          "label": "囊壁菲薄无强化，囊内无壁结节及粗大强化分隔（排除囊腺瘤/囊性转移）",
-          "negative_text_standard": "囊壁菲薄光滑无异常强化，囊腔内未见实性壁结节、乳头状突起及粗大强化分隔（明确排除黏液性囊性肿瘤及囊性肝转移瘤）。",
+          "label": "囊壁菲薄无强化，囊内无壁结节及粗大强化分隔",
+          "negative_text_standard": "无壁结节、厚壁及强化分隔，排除囊性肿瘤。",
           "negative_text_concise": "无壁结节、厚壁及强化分隔，排除囊性肿瘤。",
           "positive_override_template": "囊壁不规则增厚强化并见实性壁结节或粗大强化分隔，需高度鉴别胆管囊腺瘤/囊腺癌或囊性转移瘤！",
           "positive_impression_addition": "见壁结节/强化分隔，囊性肿瘤待排"
@@ -631,54 +494,18 @@
           "group_label": "鉴别诊断排除",
           "target_module": "liver",
           "clinical_intent": "鉴别早期液化肝脓肿（周围充血带、双环征）",
-          "label": "周围肝实质无水肿充血带及厚壁强化（排除肝脓肿）",
+          "label": "周围肝实质无水肿充血带及厚壁强化",
           "negative_text_standard": "病灶周围肝实质密度/信号正常，动脉期无周围一过性充血带及厚壁强化（排除肝脓肿）。",
           "negative_text_concise": "无周围充血及厚壁强化，排除肝脓肿。",
           "positive_override_template": "伴厚壁环形强化及周围肝实质一过性高灌注，警惕肝脓肿。",
           "positive_impression_addition": "警惕肝脓肿"
-        },
-        {
-          "id": "pn_hc_hydatid",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "liver",
-          "clinical_intent": "鉴别肝包虫囊肿（子囊、蛋壳样钙化）",
-          "label": "囊内无多发子囊及囊壁蛋壳样钙化",
-          "negative_text_standard": "囊腔内未见子囊影（轮辐征）及囊壁弧形蛋壳样钙化（不支持肝包虫病）。",
-          "negative_text_concise": "无子囊及囊壁钙化，不支持肝包虫病。",
-          "positive_override_template": "囊壁见弧形钙化或囊内见多发子囊，需结合疫区史鉴别肝包虫病。",
-          "positive_impression_addition": "注意鉴别肝包虫病"
-        },
-        {
-          "id": "pn_hc_caroli",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "鉴别肝内胆管扩张（Caroli 病：中心点征，与胆管相通）",
-          "label": "与肝内胆管不相通，肝内胆管无扩张",
-          "negative_text_standard": "病灶与肝内胆管树不相延续，未见中心点征，肝内胆管无扩张。",
-          "negative_text_concise": "与胆管不相通，排除 Caroli 病。",
-          "positive_override_template": "囊腔与扩张肝内胆管相延续并见“中心点征”，考虑 Caroli 病。",
-          "positive_impression_addition": "提示 Caroli 病可能"
-        },
-        {
-          "id": "pn_hc_compression",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "大囊肿评估：无胆管压迫、门脉压迫及囊内出血",
-          "label": "未压迫邻近胆管及血管，囊内无高密度出血",
-          "negative_text_standard": "邻近肝内胆管及门脉分支未见明显受压，囊液清亮无高密度出血。",
-          "negative_text_concise": "未压迫胆管血管，无出血。",
-          "positive_override_template": "巨大肝囊肿压迫邻近肝门胆管/门脉或合并囊内出血。",
-          "positive_impression_addition": "大囊肿伴压迫或囊内出血"
         }
       ],
       "impression_rules": {
         "guideline_ref": "EASL 肝囊性病变临床实践指南",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}{prelim_dx}（约{size_mm}）。",
-        "recommendation": "单纯性肝囊肿属良性病变，无症状者无需治疗及特殊随访。"
+        "recommendation": "请结合临床实际，必要时定期随访复查。"
       }
     },
     {
@@ -736,8 +563,8 @@
           "group_label": "分期与并发症排除",
           "target_module": "liver",
           "clinical_intent": "肝硬化每次检查第一优先级：必排合并原发性肝细胞癌（HCC）！",
-          "label": "肝硬化结节背景内未见明确动脉期高强化及门脉期廓清占位（未见明确 HCC）",
-          "negative_text_standard": "肝硬化实质背景内三期增强扫描未见明确动脉期显著高强化伴门脉/延迟期廓清的恶性占位（未见明确 HCC 征象）。",
+          "label": "肝硬化结节背景内未见明确动脉期高强化及门脉期廓清占位",
+          "negative_text_standard": "肝内未见明确快进快出 HCC 占位。",
           "negative_text_concise": "肝内未见明确快进快出 HCC 占位。",
           "positive_override_template": "肝硬化背景内于 [__] 段见约 [__]mm 动脉期高强化、门脉期廓清占位，高度提示合并 HCC！",
           "positive_impression_addition": "合并肝内可疑 HCC 占位"
@@ -765,37 +592,13 @@
           "negative_text_concise": "腹腔未见明显腹水。",
           "positive_override_template": "伴少量/中量/大量腹腔积液（提示肝硬化失代偿期）。",
           "positive_impression_addition": "伴腹腔积液（失代偿期）"
-        },
-        {
-          "id": "pn_cir_varices_bleed",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "vessels_portal",
-          "clinical_intent": "评估食管胃底静脉曲张程度（若无显著曲张写明阴性）",
-          "label": "胃底食管下段未见明显粗大迂曲静脉曲张团",
-          "negative_text_standard": "食管下段及胃底黏膜下未见明显粗大蚯蚓状静脉曲张团块。",
-          "negative_text_concise": "未见显著食管胃底静脉曲张。",
-          "positive_override_template": "食管下段及胃底黏膜下见明显粗大迂曲静脉曲张团（警惕上消化道大出血风险！）。",
-          "positive_impression_addition": "伴显著食管胃底静脉曲张（警惕消化道出血）"
-        },
-        {
-          "id": "pn_cir_biliary",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "排除肝硬化并发胆囊结石及胆管梗阻",
-          "label": "胆囊壁无明显急性水肿穿孔，肝内外胆管无扩张",
-          "negative_text_standard": "胆囊未见明确急性化脓穿孔征象，肝内外胆管未见扩张。",
-          "negative_text_concise": "胆管无扩张。",
-          "positive_override_template": "伴胆囊结石/胆囊壁水肿增厚。",
-          "positive_impression_addition": "伴胆囊结石/胆囊壁水肿"
         }
       ],
       "impression_rules": {
         "guideline_ref": "中国肝硬化诊治指南及门静脉高压影像评估规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}。",
-        "recommendation": "建议消化/肝病科定期监测 AFP、肝功能及每 6 个月超声/MRI 筛查肝癌，必要时行胃镜评估静脉曲张出血风险。"
+        "recommendation": "请结合临床病史及肝功能等相关检查，必要时定期随访复查。"
       }
     },
     {
@@ -858,8 +661,8 @@
           "group_label": "鉴别诊断排除",
           "target_module": "liver",
           "clinical_intent": "最关键鉴别：局灶性脂肪浸润/肝岛 vs 肝脏真性占位（血管穿行无推挤是良性金标准！）",
-          "label": "异常密度区内肝内血管自然穿行无受压移位，无占位效应及异常强化（排除肝肿瘤）",
-          "negative_text_standard": "脂肪浸润区或残存肝岛内肝静脉及门脉分支自然穿行、无受压推挤及扭曲，无占位效应及异常快进快出强化（明确排除肝脏真性肿瘤）。",
+          "label": "异常密度区内肝内血管自然穿行无受压移位，无占位效应及异常强化",
+          "negative_text_standard": "血管自然穿行无占位效应，排除肝内真性肿瘤。",
           "negative_text_concise": "血管自然穿行无占位效应，排除肝内真性肿瘤。",
           "positive_override_template": "低密度区推挤邻近血管并见异常强化，需警惕脂肪肝背景掩盖之肝脏占位（建议 MRI 动态增强）！",
           "positive_impression_addition": "见占位效应或异常强化，警惕脂肪肝背景下隐匿占位"
@@ -875,49 +678,13 @@
           "negative_text_concise": "无肝硬化及门脉高压征象。",
           "positive_override_template": "伴肝表面欠光整及脾大，警惕非酒精性脂肪性肝炎（NASH）进展至早期肝硬化。",
           "positive_impression_addition": "警惕合并早期肝硬化"
-        },
-        {
-          "id": "pn_fat_gb",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "代谢综合征常伴发胆囊结石",
-          "label": "胆囊未见明确结石及急性炎症",
-          "negative_text_standard": "胆囊充盈良好，壁光整，未见明确阳性结石影。",
-          "negative_text_concise": "胆囊未见阳性结石。",
-          "positive_override_template": "合并胆囊结石。",
-          "positive_impression_addition": "合并胆囊结石"
-        },
-        {
-          "id": "pn_fat_pancreas",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "pancreas",
-          "clinical_intent": "排查合并胰腺脂肪浸润或高脂血症性胰腺炎",
-          "label": "胰腺形态清晰，无急性胰腺炎渗出",
-          "negative_text_standard": "胰腺形态正常，胰周脂肪间隙清晰，未见急性渗出。",
-          "negative_text_concise": "胰腺未见明显异常。",
-          "positive_override_template": "伴胰腺肿胀及胰周渗出（警惕高脂血症性胰腺炎）。",
-          "positive_impression_addition": "伴胰腺炎征象"
-        },
-        {
-          "id": "pn_fat_ascites",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "排除腹腔积液及淋巴结肿大",
-          "label": "腹腔未见积液，腹膜后无肿大淋巴结",
-          "negative_text_standard": "腹膜后未见肿大淋巴结，腹腔无积液。",
-          "negative_text_concise": "无腹水及肿大淋巴结。",
-          "positive_override_template": "伴腹腔积液。",
-          "positive_impression_addition": "伴腹腔积液"
         }
       ],
       "impression_rules": {
         "guideline_ref": "代谢相关脂肪性肝病（MASLD/NAFLD）CT 与 MRI-PDFF 评估规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}。",
-        "recommendation": "建议结合肝功能、血脂、血糖及体重指数（BMI）进行生活方式干预及代谢评估；若为局灶性改变难以完全除外占位建议行上腹部 MRI 同反相位确认。"
+        "recommendation": "请结合临床实际及相关实验室检查，必要时随访复查。"
       }
     },
     {
@@ -1009,37 +776,13 @@
           "negative_text_concise": "胆道系统未见明显结石梗阻。",
           "positive_override_template": "伴胆囊结石/胆总管结石及肝内外胆管扩张，考虑胆源性肝脓肿。",
           "positive_impression_addition": "伴胆道结石/扩张（胆源性可能）"
-        },
-        {
-          "id": "pn_la_necrotic_tumor",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "liver",
-          "clinical_intent": "核心鉴别：坏死性肝转移瘤/坏死性 HCC（实性壁结节、无典型双环充血水肿）",
-          "label": "呈典型双环水肿充血及多房花瓣征，无明显不规则实性壁结节",
-          "negative_text_standard": "呈典型内环强化+外环低密度水肿之双环征及周围充血，未见明确偏心实性肿瘤壁结节（倾向肝脓肿，仍需治疗后复查彻底排除肿瘤合并感染）。",
-          "negative_text_concise": "双环征典型，倾向脓肿（建议复查除外肿瘤）。",
-          "positive_override_template": "囊壁厚薄不均见实性强化壁结节，需高度鉴别坏死性肝癌或转移瘤。",
-          "positive_impression_addition": "囊壁见实性结节，需鉴别坏死性肿瘤"
-        },
-        {
-          "id": "pn_la_gas",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "liver",
-          "clinical_intent": "评估产气性肝脓肿（肺炎克雷伯菌高危标志，死亡率更高）",
-          "label": "脓腔内未见明确游离气体影",
-          "negative_text_standard": "脓腔内部未见明确积气影（非产气性肝脓肿）。",
-          "negative_text_concise": "脓腔内未见积气。",
-          "positive_override_template": "脓腔内见多发游离积气影及气液平面，提示产气性肝脓肿（高危，常与糖尿病/克雷伯菌相关！）。",
-          "positive_impression_addition": "产气性肝脓肿（高危提示）"
         }
       ],
       "impression_rules": {
         "guideline_ref": "细菌性肝脓肿 CT/MRI 诊断与引流指征规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}占位性病变（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议结合高热、白细胞/CRP 及糖尿病史积极抗感染治疗，评估超声/CT 引导下经皮穿刺置管引流及脓液培养；治疗后须复查证实病灶吸收以彻底排除肿瘤性病变。"
+        "recommendation": "请结合临床症状及相关实验室检查，必要时短期复查对比。"
       }
     },
     {
@@ -1102,23 +845,11 @@
           "group_label": "鉴别诊断排除",
           "target_module": "liver",
           "clinical_intent": "核心鉴别：非肝硬化 HCC / 纤维板层型肝癌（无廓清、无强化假包膜、无钙化）",
-          "label": "门脉/延迟期无廓清及强化假包膜，瘤内无钙化（排除 HCC/FLC）",
-          "negative_text_standard": "门脉期及延迟期呈等密度/等信号（无对比剂廓清），边缘未见强化假包膜，中央瘢痕无钙化（明确不支持 HCC 及纤维板层型肝癌）。",
+          "label": "门脉/延迟期无廓清及强化假包膜，瘤内无钙化",
+          "negative_text_standard": "无廓清、无假包膜及钙化，排除 HCC/FLC。",
           "negative_text_concise": "无廓清、无假包膜及钙化，排除 HCC/FLC。",
           "positive_override_template": "门脉/延迟期见廓清伴假包膜或中央钙化，需高度鉴别 HCC 或纤维板层型肝癌！",
           "positive_impression_addition": "见廓清/假包膜/钙化，HCC 待排"
-        },
-        {
-          "id": "pn_fnh_adenoma",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "liver",
-          "clinical_intent": "鉴别肝细胞腺瘤（HCA：常有瘤内出血/脂肪且普美显肝胆期低信号，易破裂恶变）",
-          "label": "瘤内无出血、坏死及明显脂质沉积（倾向 FNH 而非肝腺瘤）",
-          "negative_text_standard": "病灶内部信号均匀，未见瘤内出血、坏死及反相位弥漫信号减低脂质成分（支持 FNH，不支持肝细胞腺瘤；必要时普美显 MRI 肝胆期等/高信号可确诊）。",
-          "negative_text_concise": "无瘤内出血坏死及脂质，支持 FNH 而非肝腺瘤。",
-          "positive_override_template": "瘤内见出血或明显脂肪成分，需重点鉴别肝细胞腺瘤（HCA，有破裂出血风险）。",
-          "positive_impression_addition": "瘤内见出血/脂肪，肝细胞腺瘤（HCA）待排"
         },
         {
           "id": "pn_fnh_cirrhosis",
@@ -1131,37 +862,13 @@
           "negative_text_concise": "背景肝脏正常，无肝硬化。",
           "positive_override_template": "伴明确肝硬化背景（肝硬化背景下富血供灶须按 HCC 排查）。",
           "positive_impression_addition": "伴肝硬化背景，请严格按 LI-RADS 排查 HCC"
-        },
-        {
-          "id": "pn_fnh_calc_nodes",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "排除肝门及腹膜后淋巴结肿大",
-          "label": "肝门及腹膜后未见肿大淋巴结",
-          "negative_text_standard": "肝门区及腹膜后未见肿大淋巴结。",
-          "negative_text_concise": "未见肿大淋巴结。",
-          "positive_override_template": "伴肝门/腹膜后肿大淋巴结。",
-          "positive_impression_addition": "伴肝门/腹膜后淋巴结肿大"
-        },
-        {
-          "id": "pn_fnh_vessel",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "vessels_portal",
-          "clinical_intent": "确认无血管癌栓及胆管扩张",
-          "label": "门静脉通畅，肝内外胆管无扩张",
-          "negative_text_standard": "门静脉系统通畅无栓子，肝内外胆管无扩张。",
-          "negative_text_concise": "门脉通畅，胆管无扩张。",
-          "positive_override_template": "伴门脉受压或胆管扩张。",
-          "positive_impression_addition": "伴血管/胆管受压"
         }
       ],
       "impression_rules": {
         "guideline_ref": "EASL 良性肝肿瘤管理指南（FNH vs HCA 鉴别规范）",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}富血供占位（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "典型 FNH 属良性增生性病变、无恶变风险，若需进一步无创确诊首选肝细胞特异性对比剂（普美显 Gd-EOB-DTPA）增强 MRI。"
+        "recommendation": "请结合临床实际，必要时定期随访复查。"
       }
     },
     {
@@ -1218,7 +925,7 @@
           "target_module": "gallbladder_biliary",
           "clinical_intent": "外科急诊最高红线：排除坏疽性/气肿性胆囊炎及胆囊穿孔（胆囊壁局部中断、壁内积气、胆囊窝脓肿！）",
           "label": "胆囊壁连续完整无局灶缺损，囊壁及腔内无积气，无胆囊窝脓肿及穿孔",
-          "negative_text_standard": "胆囊壁连续尚完整，未见局灶性黏膜强化中断缺损（排除坏疽穿孔），胆囊壁及腔内未见游离积气（排除气肿性胆囊炎），周围未见包裹性脓肿。",
+          "negative_text_standard": "胆囊壁完整无积气，排除穿孔及气肿性胆囊炎。",
           "negative_text_concise": "胆囊壁完整无积气，排除穿孔及气肿性胆囊炎。",
           "positive_override_template": "胆囊壁局部中断强化缺失/囊壁见游离积气或周围包裹性脓肿，高度警惕坏疽性/气肿性胆囊炎或胆囊穿孔（急诊手术！）。",
           "positive_impression_addition": "提示坏疽性/气肿性胆囊炎或穿孔（急诊危急值！）"
@@ -1230,22 +937,10 @@
           "target_module": "gallbladder_biliary",
           "clinical_intent": "术前必排（决定是否加行 ERCP）：合并胆总管结石及肝内外胆管扩张",
           "label": "肝内外胆管及胆总管无扩张，胆总管内未见阳性结石",
-          "negative_text_standard": "肝内胆管及胆总管管径正常（<7mm），胆总管腔内未见明确高密度结石影（如临床黄疸建议 MRCP 排查阴性结石）。",
+          "negative_text_standard": "肝内外胆管无扩张，胆总管未见阳性结石。",
           "negative_text_concise": "肝内外胆管无扩张，胆总管未见阳性结石。",
           "positive_override_template": "合并胆总管结石（约 [__]mm）及肝内外胆管扩张（警惕合并急性胆管炎/Mirizzi 综合征）。",
           "positive_impression_addition": "合并胆总管结石及胆管扩张"
-        },
-        {
-          "id": "pn_gb_cancer",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "老年胆囊壁增厚核心鉴别：排除胆囊癌（局灶不规则软组织肿块、侵犯邻近肝床及肝门淋巴结）",
-          "label": "胆囊壁呈均匀弥漫水肿增厚，无局灶软组织肿块及肝床浸润（不支持胆囊癌）",
-          "negative_text_standard": "胆囊壁呈均匀弥漫性分层水肿增厚，未见局灶性不规则软组织肿块、相邻肝实质直接浸润及肝门肿大淋巴结（不支持胆囊癌）。",
-          "negative_text_concise": "壁呈均匀水肿增厚，未见局灶肿块，不支持胆囊癌。",
-          "positive_override_template": "胆囊壁呈局灶不规则软组织肿块样增厚并浸润邻近肝床，高度警惕胆囊癌！",
-          "positive_impression_addition": "胆囊壁局灶不规则肿块样增厚，警惕胆囊癌"
         },
         {
           "id": "pn_gb_pancreas",
@@ -1258,25 +953,13 @@
           "negative_text_concise": "胰腺清晰，排除合并胆源性胰腺炎。",
           "positive_override_template": "伴胰腺肿胀及胰周渗出，提示合并急性胆源性胰腺炎。",
           "positive_impression_addition": "合并急性胆源性胰腺炎"
-        },
-        {
-          "id": "pn_gb_ascites",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "排除腹腔游离积气（鉴别消化道穿孔）及大量腹腔积液",
-          "label": "腹腔未见游离气体（排除胃十二指肠穿孔）及大量积液",
-          "negative_text_standard": "腹腔内未见游离气体影（排除胃十二指肠溃疡穿孔），腹腔无大量积液。",
-          "negative_text_concise": "无腹腔游离气体及大量积液。",
-          "positive_override_template": "腹腔见游离气体影（警惕胃十二指肠穿孔！）。",
-          "positive_impression_addition": "见腹腔游离气体（警惕消化道穿孔！）"
         }
       ],
       "impression_rules": {
         "guideline_ref": "东京指南（TG18）急性胆囊炎影像诊断与严重度分级标准",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}。",
-        "recommendation": "建议肝胆外科结合右上腹 Murphy 征、白细胞及肝功能胆红素评估抗感染及急诊/择期腹腔镜胆囊切除术（LC）；若伴胆红素升高建议加行 MRCP 除外胆总管阴性结石。"
+        "recommendation": "请结合临床症状及相关实验室检查，必要时随访复查。"
       }
     },
     {
@@ -1347,7 +1030,7 @@
           "target_module": "pancreas",
           "clinical_intent": "低位胆道梗阻最核心鉴别：排除壶腹周围癌、胆总管下段癌及胰头癌（截断软组织肿块）",
           "label": "胆总管下段及胰头壶腹部未见明确软组织占位肿块及偏心管壁增厚",
-          "negative_text_standard": "结石远端胆总管壁光整无偏心结节状增厚，胰头及十二指肠壶腹部未见明确异常强化软组织肿块（排除壶腹癌/胰头癌致恶性梗阻）。",
+          "negative_text_standard": "胰头及壶腹部未见软组织占位肿块。",
           "negative_text_concise": "胰头及壶腹部未见软组织占位肿块。",
           "positive_override_template": "胆总管下段管壁不规则偏心增厚或胰头壶腹部见软组织肿块，高度警惕壶腹周围癌/胆管癌/胰头癌！",
           "positive_impression_addition": "壶腹部/胰头见可疑占位，恶性梗阻待排"
@@ -1359,7 +1042,7 @@
           "target_module": "liver",
           "clinical_intent": "急诊重症必排：急性化脓性胆管炎及胆源性肝脓肿（胆管壁显著厚强化、肝实质动脉期斑片充血）",
           "label": "肝内胆管壁无明显增厚强化，肝实质内未见胆源性肝脓肿",
-          "negative_text_standard": "肝内胆管壁光滑未见明显弥漫增厚强化，肝实质内未见多发小脓肿灶（无明显急性化脓性胆管炎/胆源性肝脓肿征象）。",
+          "negative_text_standard": "未见化脓性胆管炎壁强化及肝脓肿。",
           "negative_text_concise": "未见化脓性胆管炎壁强化及肝脓肿。",
           "positive_override_template": "肝内胆管壁明显弥漫增厚强化伴动脉期肝实质斑片高灌注或小脓肿，提示并发急性化脓性胆管炎！",
           "positive_impression_addition": "提示并发急性化脓性胆管炎/胆源性肝脓肿"
@@ -1370,42 +1053,18 @@
           "group_label": "分期与并发症排除",
           "target_module": "pancreas",
           "clinical_intent": "胆总管下段结石高发并发症：急性胆源性胰腺炎",
-          "label": "胰腺形态及主胰管正常，胰周无急性渗出（排除胆源性胰腺炎）",
+          "label": "胰腺形态及主胰管正常，胰周无急性渗出",
           "negative_text_standard": "主胰管未见明显扩张，胰腺形态大小正常，胰周脂肪间隙清晰（排除合并急性胆源性胰腺炎）。",
           "negative_text_concise": "胰腺清晰，排除合并胆源性胰腺炎。",
           "positive_override_template": "伴主胰管扩张、胰腺肿胀及胰周渗出，提示合并急性胆源性胰腺炎。",
           "positive_impression_addition": "合并急性胆源性胰腺炎"
-        },
-        {
-          "id": "pn_cbd_gb",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "评估胆囊内是否并存结石及急性胆囊炎",
-          "label": "胆囊壁光整，未见合并急性胆囊炎",
-          "negative_text_standard": "胆囊未见明显急性水肿穿孔及周围渗出。",
-          "negative_text_concise": "胆囊未见急性炎症。",
-          "positive_override_template": "合并胆囊结石及急性胆囊炎。",
-          "positive_impression_addition": "合并胆囊结石/急性胆囊炎"
-        },
-        {
-          "id": "pn_cbd_nodes",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "排除肝门及腹膜后肿大转移淋巴结",
-          "label": "肝门及腹膜后未见肿大淋巴结",
-          "negative_text_standard": "肝门区及腹膜后未见肿大淋巴结，腹腔无积液。",
-          "negative_text_concise": "未见肿大淋巴结及腹水。",
-          "positive_override_template": "伴肝门/腹膜后肿大淋巴结。",
-          "positive_impression_addition": "伴肝门/腹膜后淋巴结肿大"
         }
       ],
       "impression_rules": {
         "guideline_ref": "东京指南（TG18）胆总管结石及急性胆管炎影像诊断规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}（结石约{size_mm}）。",
-        "recommendation": "建议肝胆外科/消化内科结合黄疸、发热及肝酶指标评估 ERCP 取石或腹腔镜胆道探查术。"
+        "recommendation": "请结合临床症状、肝功能及相关检查，必要时行 MRCP 进一步明确。"
       }
     },
     {
@@ -1476,7 +1135,7 @@
           "target_module": "vessels_portal",
           "clinical_intent": "外科 R0 切除最关键评估：门静脉主干/分支及肝动脉包绕侵犯",
           "label": "门静脉主干、对侧门静脉支及肝固有动脉未见明确包绕侵犯",
-          "negative_text_standard": "门静脉主干、对侧叶门静脉分支及肝固有动脉走形清晰，未见明确肿瘤包绕狭窄及癌栓（可切除性初评重要依据）。",
+          "negative_text_standard": "主门脉及对侧血管未见明确包绕侵犯。",
           "negative_text_concise": "主门脉及对侧血管未见明确包绕侵犯。",
           "positive_override_template": "肿瘤包绕侵犯门静脉主干/双侧分支及肝动脉（显著影响手术根治切除！）。",
           "positive_impression_addition": "伴门静脉/肝动脉包绕侵犯"
@@ -1504,37 +1163,13 @@
           "negative_text_concise": "对侧肝叶未见明确转移子灶。",
           "positive_override_template": "伴肝内多发子灶及对侧叶转移结节。",
           "positive_impression_addition": "伴肝内多发子灶/对侧叶转移"
-        },
-        {
-          "id": "pn_icc_peritoneum",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "排除腹膜种植转移及恶性腹水",
-          "label": "腹腔未见明显积液及腹膜种植结节",
-          "negative_text_standard": "腹膜表面光整，大网膜未见种植结节，腹腔未见明显腹水。",
-          "negative_text_concise": "未见腹膜种植及腹水。",
-          "positive_override_template": "伴腹腔积液及腹膜/大网膜种植结节（M1）。",
-          "positive_impression_addition": "伴腹膜种植/腹水"
-        },
-        {
-          "id": "pn_icc_hcc_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "liver",
-          "clinical_intent": "鉴别 HCC 与孤立性肝转移瘤",
-          "label": "呈延迟渐进强化伴包膜回缩，无快进快出及强化假包膜（符合 LR-M/ICC）",
-          "negative_text_standard": "呈典型周边强化+延迟渐进向心填充及包膜回缩，未见典型 HCC 快进快出及强化假包膜（符合 LI-RADS M 类恶性征象）。",
-          "negative_text_concise": "无快进快出，符合 LR-M/ICC 表现。",
-          "positive_override_template": "动脉期显著整体高强化伴门脉期廓清，需鉴别 HCC 或混合型肝癌。",
-          "positive_impression_addition": "注意鉴别 HCC 或混合型肝癌"
         }
       ],
       "impression_rules": {
         "guideline_ref": "NCCN 肝胆肿瘤指南 / Bismuth-Corlette 肝门胆管癌分型规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}占位性病变（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议肝胆外科结合 CA19-9、CEA 及肝脏三维血管重建/MRCP 评估 Bismuth 分型与手术切除/穿刺活检指征。"
+        "recommendation": "请结合临床实际及相关肿瘤标志物检查，必要时进一步评估。"
       }
     },
     {
@@ -1596,8 +1231,8 @@
           "group_label": "分期与并发症排除",
           "target_module": "pancreas",
           "clinical_intent": "决定重症分级（改良 CTSI）与死亡率核心：排除胰腺实质低密度无强化坏死区！",
-          "label": "胰腺实质增强强化均匀，未见明确局灶无强化坏死区（倾向间质水肿型）",
-          "negative_text_standard": "增强扫描示胰腺头、体、尾部实质均匀强化，未见明确无强化低密度实质坏死区（支持急性间质水肿型胰腺炎，坏死评分 0 分）。",
+          "label": "胰腺实质增强强化均匀，未见明确局灶无强化坏死区",
+          "negative_text_standard": "胰腺实质强化均匀，未见明确坏死区。",
           "negative_text_concise": "胰腺实质强化均匀，未见明确坏死区。",
           "positive_override_template": "胰腺 [__] 部见大片无强化低密度区（坏死比例约 [__]%），提示急性坏死性胰腺炎（重症！）。",
           "positive_impression_addition": "伴胰腺实质无强化坏死（重症坏死性胰腺炎！）"
@@ -1608,23 +1243,11 @@
           "group_label": "分期与并发症排除",
           "target_module": "pancreas",
           "clinical_intent": "外科清创/穿刺红线：排除感染性坏死积气（气泡征）",
-          "label": "胰腺及胰周积液区未见明确游离气体影（排除感染性坏死）",
+          "label": "胰腺及胰周积液区未见明确游离气体影",
           "negative_text_standard": "胰腺及胰周渗出积液区内未见明确散在小气泡影（无明确感染性胰腺坏死征象）。",
           "negative_text_concise": "胰周积液内未见气体影。",
           "positive_override_template": "胰周坏死积液区内见多发游离气泡影，高度提示并发感染性胰腺坏死！",
           "positive_impression_addition": "积液内见气泡影，提示感染性坏死！"
-        },
-        {
-          "id": "pn_ap_vessel",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "vessels_portal",
-          "clinical_intent": "高危血管并发症必排：脾静脉/门静脉血栓及脾动脉假性动脉瘤破裂出血",
-          "label": "脾静脉、门静脉通畅无血栓，胰周未见假性动脉瘤及高密度出血",
-          "negative_text_standard": "脾静脉、门静脉及肠系膜上静脉强化通畅，未见血栓形成；胰周未见动脉期囊状假性动脉瘤及高密度急性出血影。",
-          "negative_text_concise": "脾/门静脉通畅，无假性动脉瘤及出血。",
-          "positive_override_template": "合并脾静脉/门静脉血栓形成，或见胰周假性动脉瘤/高密度出血（危急！）。",
-          "positive_impression_addition": "合并脾/门静脉血栓或假性动脉瘤出血"
         },
         {
           "id": "pn_ap_biliary",
@@ -1637,25 +1260,13 @@
           "negative_text_concise": "胆囊及胆总管未见明确阳性结石。",
           "positive_override_template": "伴胆囊结石及/或胆总管结石、胆管扩张，考虑急性胆源性胰腺炎。",
           "positive_impression_addition": "伴胆道结石（考虑胆源性胰腺炎）"
-        },
-        {
-          "id": "pn_ap_tumor_perf",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "pancreas",
-          "clinical_intent": "中老年不明原因胰腺炎必排：胰腺占位阻塞胰管及胃肠穿孔",
-          "label": "胰头未见明确乏血供肿瘤占位，腹腔未见游离气体",
-          "negative_text_standard": "胰头区未见明确低强化实性肿瘤结节阻塞主胰管，腹腔未见游离气体（排除消化道穿孔）。",
-          "negative_text_concise": "未见胰腺占位及胃肠穿孔游离气体。",
-          "positive_override_template": "胰头见低强化占位伴远端主胰管扩张（警惕胰腺癌诱发胰腺炎），或见腹腔游离气体。",
-          "positive_impression_addition": "警惕胰腺占位诱发或合并消化道穿孔"
         }
       ],
       "impression_rules": {
         "guideline_ref": "修订版亚特兰大急性胰腺炎分类（RAC）及改良 CTSI 评分标准",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}。",
-        "recommendation": "建议消化科/急诊科结合血淀粉酶、脂肪酶及床旁严重度评分积极禁食补液抑酶治疗；若起病 < 72 小时平扫/早期增强难以完全排除迟发坏死，建议病情变化时 72h 后复查增强 CT。"
+        "recommendation": "请结合临床症状及血淀粉酶等相关实验室检查，必要时短期动态复查。"
       }
     },
     {
@@ -1724,8 +1335,8 @@
           "group_label": "分期与并发症排除",
           "target_module": "vessels_portal",
           "clinical_intent": "NCCN 手术可切除性绝对核心（动脉评估）：腹腔干、肝总动脉及肠系膜上动脉（SMA）包绕接触！",
-          "label": "腹腔干、肝总动脉及肠系膜上动脉（SMA）脂肪间隙清晰，未见接触包绕",
-          "negative_text_standard": "腹腔干、肝总动脉及肠系膜上动脉（SMA）走行自然，血管周围脂肪间隙清晰，未见肿瘤接触包绕（动脉接触 0° — 符合可切除动脉标准）。",
+          "label": "腹腔干、肝总动脉及肠系膜上动脉",
+          "negative_text_standard": "腹腔干、肝总动脉及 SMA 未见肿瘤接触包绕。",
           "negative_text_concise": "腹腔干、肝总动脉及 SMA 未见肿瘤接触包绕。",
           "positive_override_template": "肿瘤接触/包绕肠系膜上动脉（SMA）/腹腔干（接触弧度 [__]°），提示交界可切除（≤180°）或局部进展期不可切除（>180°）！",
           "positive_impression_addition": "伴 SMA/腹腔干受侵包绕（影响手术可切除性！）"
@@ -1736,7 +1347,7 @@
           "group_label": "分期与并发症排除",
           "target_module": "vessels_portal",
           "clinical_intent": "NCCN 静脉可切除性评估：门静脉（PV）及肠系膜上静脉（SMV）受压、包绕及癌栓",
-          "label": "门静脉及肠系膜上静脉（SMV）管壁光滑通畅，未见受侵狭窄及癌栓",
+          "label": "门静脉及肠系膜上静脉",
           "negative_text_standard": "门静脉、肠系膜上静脉（SMV）及门脾汇合部管腔通畅、轮廓光滑，未见肿瘤包绕变形及癌栓。",
           "negative_text_concise": "门静脉及 SMV 通畅，未见明确受侵。",
           "positive_override_template": "肿瘤接触/包绕门静脉或 SMV（>180°或伴管壁不规则变形/血栓），提示静脉受侵（交界可切除/局部进展）。",
@@ -1753,37 +1364,13 @@
           "negative_text_concise": "肝脏未见明确转移灶。",
           "positive_override_template": "肝内见多发/单发低强化环形转移结节（M1 期）。",
           "positive_impression_addition": "伴肝转移（M1 期）"
-        },
-        {
-          "id": "pn_pdac_peritoneum",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "M1 排查：腹膜种植、大网膜结节、腹水及腹膜后远处淋巴结",
-          "label": "腹腔无积液及腹膜种植结节，腹膜后主动脉旁未见肿大淋巴结",
-          "negative_text_standard": "腹腔内未见明显腹水及大网膜/腹膜种植结节，腹膜后主动脉下腔静脉间未见明显肿大转移淋巴结。",
-          "negative_text_concise": "未见腹膜种植、腹水及腹膜后远处淋巴结转移。",
-          "positive_override_template": "伴腹水、大网膜饼状种植结节或腹膜后主动脉旁转移淋巴结（M1）。",
-          "positive_impression_addition": "伴腹膜种植/腹水或腹膜后远处淋巴结转移"
-        },
-        {
-          "id": "pn_pdac_aip_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "pancreas",
-          "clinical_intent": "鉴别局灶性自身免疫性胰腺炎（AIP：腊肠样均匀肿大、包膜样低密度环）",
-          "label": "呈局灶浸润性低强化伴上游管腔截断萎缩，不支持弥漫腊肠样 AIP",
-          "negative_text_standard": "呈明确局灶低强化占位伴远端胰腺显著萎缩及双管截断，未见腊肠样包膜环（不支持典型自身免疫性胰腺炎）。",
-          "negative_text_concise": "不支持典型自身免疫性胰腺炎（AIP）。",
-          "positive_override_template": "呈弥漫/局灶腊肠样肿大伴周边低密度包膜环及延迟均匀强化，注意结合 IgG4 鉴别自身免疫性胰腺炎（AIP）。",
-          "positive_impression_addition": "注意结合 IgG4 鉴别自身免疫性胰腺炎（AIP）"
         }
       ],
       "impression_rules": {
         "guideline_ref": "NCCN 胰腺导管腺癌（PDAC）薄层增强 CT 可切除性结构化报告模板",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}乏血供占位性病变（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议胰腺外科 MDT 结合 CA19-9、超声内镜穿刺（EUS-FNA）及胸部 CT 完善全身分期与可切除性评估。"
+        "recommendation": "请结合临床实际及相关肿瘤标志物检查，必要时进一步评估。"
       }
     },
     {
@@ -1859,7 +1446,7 @@
           "target_module": "pancreas",
           "clinical_intent": "京都/福冈指南高危恶变红线（High-Risk Stigmata）：强化实性壁结节 ≥5mm！",
           "label": "囊壁菲薄光滑，囊内未见强化实性壁结节及软组织成分",
-          "negative_text_standard": "增强扫描示囊壁光滑无明显不规则增厚，囊腔内未见明确强化实性壁结节（无京都/福冈指南高危恶变征象）。",
+          "negative_text_standard": "无强化实性壁结节及囊壁明显增厚。",
           "negative_text_concise": "无强化实性壁结节及囊壁明显增厚。",
           "positive_override_template": "囊内见明确强化实性壁结节（≥5mm）或显著增厚强化囊壁，属高危恶变征象（High-Risk Stigmata，建议外科评估！）。",
           "positive_impression_addition": "囊内见强化实性壁结节（高危恶变征象！）"
@@ -1870,54 +1457,18 @@
           "group_label": "分期与并发症排除",
           "target_module": "pancreas",
           "clinical_intent": "京都指南核心指标：主胰管扩张（≥5mm 担忧，≥10mm 高危）及上游实质萎缩",
-          "label": "主胰管管径正常（<5mm），未见管径突变及上游胰腺萎缩",
+          "label": "主胰管管径正常",
           "negative_text_standard": "主胰管走行自然，管径正常（< 5mm），未见突然截断扩张及远端胰腺实质萎缩。",
           "negative_text_concise": "主胰管无明显扩张（<5mm）。",
           "positive_override_template": "主胰管明显扩张（最大径约 [__]mm，≥5–10mm）伴上游胰腺萎缩，提示主胰管受累（MD/混合型 IPMN）或高危征象！",
           "positive_impression_addition": "伴主胰管显著扩张（高危/担忧特征）"
-        },
-        {
-          "id": "pn_pc_biliary",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "gallbladder_biliary",
-          "clinical_intent": "高危红线：胰头囊性病变引起胆总管梗阻扩张（梗阻性黄疸）",
-          "label": "胆总管未见受压扩张（无梗阻性黄疸征象）",
-          "negative_text_standard": "肝内外胆管及胆总管无扩张，未见病变压迫胆道征象。",
-          "negative_text_concise": "胆总管无受压扩张。",
-          "positive_override_template": "胰头囊性病变压迫胆总管致明显胆道扩张（高危征象！）。",
-          "positive_impression_addition": "伴胆总管受压扩张（高危征象）"
-        },
-        {
-          "id": "pn_pc_nodes_liver",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "排除胰周肿大淋巴结及肝脏转移灶",
-          "label": "胰周及腹膜后未见肿大淋巴结，肝脏未见转移",
-          "negative_text_standard": "胰周及腹膜后未见肿大淋巴结，肝脏未见异常转移灶。",
-          "negative_text_concise": "无肿大淋巴结及肝转移。",
-          "positive_override_template": "伴胰周肿大淋巴结或肝内转移灶。",
-          "positive_impression_addition": "伴胰周淋巴结肿大/肝转移"
-        },
-        {
-          "id": "pn_pc_pancreatitis",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "pancreas",
-          "clinical_intent": "排查胰周渗出或既往急性胰腺炎病史（鉴别假性囊肿）",
-          "label": "胰周脂肪间隙清晰，无急慢性胰腺炎渗出及钙化",
-          "negative_text_standard": "胰周脂肪间隙清晰，胰腺实质未见急性渗出及慢性粗大钙化（不支持典型假性囊肿）。",
-          "negative_text_concise": "胰周清晰，不支持典型胰腺炎后假性囊肿。",
-          "positive_override_template": "伴慢性胰腺炎钙化或近期胰腺炎渗出病史，优先考虑胰腺假性囊肿。",
-          "positive_impression_addition": "考虑胰腺假性囊肿可能"
         }
       ],
       "impression_rules": {
         "guideline_ref": "2024 京都国际 IPMN 指南 / ACR 胰腺偶发囊肿管理共识",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}囊性病变（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "无高危及担忧特征的小囊性病变建议每 6–12 个月复查上腹部 MRI+MRCP 动态随访；若出现壁结节或主胰管扩张建议行 EUS 评估。"
+        "recommendation": "请结合临床实际，必要时行 MRI/MRCP 进一步明确或定期随访复查。"
       }
     },
     {
@@ -1992,34 +1543,10 @@
           "target_module": "adrenals_kidneys",
           "clinical_intent": "核心良恶性鉴别：排除肾上腺皮质癌（ACC，常 >4cm 坏死钙化侵犯）及肾上腺转移瘤",
           "label": "病灶 < 40mm、边界光整均匀，无坏死出血、钙化及邻近器官侵犯",
-          "negative_text_standard": "病灶最大径 < 40mm，边界光整清晰，内部密度/信号均匀，未见明确坏死囊变、出血、粗大钙化及侵犯邻近肾脏/下腔静脉（排除肾上腺皮质癌及典型转移瘤）。",
+          "negative_text_standard": "大小<40mm、边界清均匀、无坏死侵犯，倾向良性。",
           "negative_text_concise": "大小<40mm、边界清均匀、无坏死侵犯，倾向良性。",
           "positive_override_template": "病灶径 > 40mm 伴不规则坏死、出血或侵犯邻近下腔静脉，高度警惕肾上腺皮质癌（ACC）或转移瘤！",
           "positive_impression_addition": "病灶大/伴坏死侵犯，警惕皮质癌或转移瘤"
-        },
-        {
-          "id": "pn_adr_pheo",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "adrenals_kidneys",
-          "clinical_intent": "临床危急鉴别：排除嗜铬细胞瘤（T2WI 显著灯泡高信号、动脉期显著强化、切忌盲目穿刺！）",
-          "label": "无显著动脉期异常高强化及 T2WI 极高信号灯泡征（不支持典型嗜铬细胞瘤）",
-          "negative_text_standard": "病灶平扫低密度/反相位减低，未见动脉期极显著不均匀高强化及典型 T2WI 极高信号（不支持嗜铬细胞瘤）。",
-          "negative_text_concise": "不支持典型嗜铬细胞瘤。",
-          "positive_override_template": "动脉期极显著强化或 T2WI 明显高信号伴中央坏死，高度警惕嗜铬细胞瘤（临床评估前严禁直接穿刺！）。",
-          "positive_impression_addition": "警惕嗜铬细胞瘤（排除前严禁穿刺！）"
-        },
-        {
-          "id": "pn_adr_myelolipoma",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "adrenals_kidneys",
-          "clinical_intent": "鉴别肾上腺髓样脂肪瘤（肉眼大片负 CT 值成熟脂肪 < -30HU）",
-          "label": "无大片肉眼成熟脂肪密度（<-30HU），支持皮质腺瘤而非髓样脂肪瘤",
-          "negative_text_standard": "病灶内未见肉眼大片负 CT 值（<-30HU）成熟脂肪组织（非典型肾上腺髓样脂肪瘤）。",
-          "negative_text_concise": "无肉眼大片成熟脂肪，支持皮质腺瘤。",
-          "positive_override_template": "瘤内含大片成熟脂肪密度（<-30HU）伴软组织分隔，符合良性肾上腺髓样脂肪瘤。",
-          "positive_impression_addition": "符合良性肾上腺髓样脂肪瘤"
         },
         {
           "id": "pn_adr_contralateral",
@@ -2032,25 +1559,13 @@
           "negative_text_concise": "对侧肾上腺正常。",
           "positive_override_template": "对侧肾上腺亦见结节或弥漫增粗（双侧肾上腺病变）。",
           "positive_impression_addition": "双侧肾上腺病变"
-        },
-        {
-          "id": "pn_adr_nodes",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "retroperitoneum_ascites",
-          "clinical_intent": "排除腹膜后肿大淋巴结及扫描野原发恶性肿瘤",
-          "label": "腹膜后未见肿大淋巴结，扫描野脏器未见明确原发恶性占位",
-          "negative_text_standard": "腹膜后未见明确肿大淋巴结，扫描野肝脏、胰腺及双肾未见明确原发恶性肿瘤。",
-          "negative_text_concise": "腹膜后无肿大淋巴结，余脏器未见原发肿瘤。",
-          "positive_override_template": "伴腹膜后淋巴结肿大或扫描野内原发恶性肿瘤（需警惕肾上腺转移）。",
-          "positive_impression_addition": "伴原发肿瘤或腹膜后淋巴结肿大（转移待排）"
         }
       ],
       "impression_rules": {
         "guideline_ref": "ACR 肾上腺意外瘤管理指南 / 欧洲内分泌学会（ESE）指南",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}结节（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "典型良性富脂腺瘤（<4cm 且平扫 ≤10HU）通常无需影像随访；建议内分泌科常规筛查有无功能分泌（血压/血钾/皮质醇/儿茶酚胺）。"
+        "recommendation": "请结合临床实际及相关内分泌检查，必要时随访复查。"
       }
     }
   ]

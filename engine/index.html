@@ -125,15 +125,15 @@
     <!-- 中栏：鉴别阴性核查清单 -->
     <section class="panel panel-negatives" aria-label="鉴别阴性核查清单">
       <div class="panel-header">
-        <h2><span class="step-num">2</span> 鉴别阴性核查清单</h2>
-        <div id="verifyProgress" class="progress-badge">待核查</div>
+        <h2><span class="step-num">2</span> 核心鉴别核查清单（精简）</h2>
+        <div id="verifyProgress" class="progress-badge">按需勾选</div>
       </div>
 
       <div class="safety-banner">
-        <strong>防阴性幻觉核查机制：</strong>鉴别阴性详尽写入【影像所见】供鉴别排除，【诊断印象】严格不含阴性诊断。请逐项核阅确认，或一键<strong>「改为阳性」</strong>联动改写结论。
+        <strong>主治模板精简原则：</strong>不存在或无需赘述的阴性默认<strong>不输出</strong>；仅在需要写入鉴别阴性时点「✓ 写入阴性」，发现阳性点「! 改为阳性」自动联动诊断印象。
         <div class="safety-actions">
-          <button type="button" id="confirmAllNegBtn" class="btn btn-sm btn-teal">✓ 我已核阅影像，全部确认阴性</button>
-          <button type="button" id="resetNegBtn" class="btn btn-sm btn-ghost">重置核查状态</button>
+          <button type="button" id="confirmAllNegBtn" class="btn btn-sm btn-teal">✓ 全部写入阴性所见</button>
+          <button type="button" id="resetNegBtn" class="btn btn-sm btn-ghost">清空（仅保留阳性）</button>
         </div>
       </div>
 
@@ -161,15 +161,21 @@
 
           <div class="report-section">
             <div class="report-section-head">
-              <h3>【影像所见】</h3>
-              <button type="button" id="copyFindingsBtn" class="btn btn-xs btn-ghost">复制所见</button>
+              <h3>【检查所见】</h3>
+              <div class="inline-actions">
+                <label class="toggle-chip" style="padding:2px 7px;font-size:11.5px;" title="关闭时严格按主治精简风格：未勾选的阴性及无关正常部位不输出；开启时附带其余解剖部位正常描述">
+                  <input type="checkbox" id="includeNormalBaseToggle" />
+                  <span>附带其余正常部位</span>
+                </label>
+                <button type="button" id="copyFindingsBtn" class="btn btn-xs btn-ghost">复制所见</button>
+              </div>
             </div>
             <div id="previewFindings" class="report-text"></div>
           </div>
 
           <div class="report-section">
             <div class="report-section-head">
-              <h3>【诊断印象】</h3>
+              <h3>【检查提示 / 诊断印象】</h3>
               <button type="button" id="copyImpressionBtn" class="btn btn-xs btn-ghost">复制印象</button>
             </div>
             <div id="previewImpression" class="report-text"></div>
@@ -178,8 +184,7 @@
 
           <div class="legend-bar" id="legendBar">
             <span class="legend-item"><i class="dot dot-pos"></i>阳性核心描述</span>
-            <span class="legend-item"><i class="dot dot-neg"></i>已核查鉴别阴性</span>
-            <span class="legend-item"><i class="dot dot-unverified"></i>待核查阴性</span>
+            <span class="legend-item"><i class="dot dot-neg"></i>已选鉴别阴性</span>
             <span class="legend-item"><i class="dot dot-flip"></i>阴转阳改写</span>
             <span class="legend-item"><i class="dot dot-slot"></i>未填占位符</span>
           </div>

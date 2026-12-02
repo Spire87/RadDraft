@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "CT",
   "anatomy": "Chest",
   "display_name": "胸部 CT 标准结构化底板 (L1)",
@@ -11,7 +11,7 @@
       "label": "胸部 CT 平扫",
       "modality_mode": "ct",
       "technique_text": "行胸部多层螺旋 CT 容积平扫及薄层高分辨率重建（层厚 1.0–1.25mm）。",
-      "normal_impression": "胸部 CT 平扫未见明显异常。"
+      "normal_impression": "胸部CT未见明显异常。"
     },
     "enhanced": {
       "label": "胸部 CT 平扫 + 增强",
@@ -33,60 +33,67 @@
     }
   },
   "style_presets": {
-    "standard": { "label": "标准规范版（推荐）", "description": "结构完整，鉴别阴性充分展开" },
-    "concise": { "label": "精炼高年资版", "description": "措辞紧凑精炼，突出核心阳性与关键排除项" }
+    "standard": {
+      "label": "标准规范版（推荐）",
+      "description": "结构完整，鉴别阴性充分展开"
+    },
+    "concise": {
+      "label": "精炼高年资版",
+      "description": "措辞紧凑精炼，突出核心阳性与关键排除项"
+    }
   },
   "modules": [
     {
       "id": "lung_parenchyma",
       "order": 1,
       "title": "肺实质与纹理",
-      "default_normal_standard": "双肺纹理清晰，走行自然，肺野透亮度正常，双肺实质内未见明显异常密度影。",
-      "default_normal_concise": "双肺纹理清晰，实质内未见明确异常密度影。",
-      "remaining_normal": "其余肺野透亮度正常，未见明显异常密度影。"
+      "default_normal_standard": "双侧胸廓对称，气管、纵隔居中，各叶段支气管开口通畅，双肺内未见明确异常。",
+      "default_normal_concise": "双肺内未见明确异常。",
+      "remaining_normal": "余肺野未见明显异常。"
     },
     {
       "id": "trachea_bronchi",
       "order": 2,
       "title": "气管及支气管",
-      "default_normal_standard": "气管及主、叶、段支气管居中通畅，管壁未见明显增厚，管腔内未见明显异常密度影。",
-      "default_normal_concise": "气管及主要支气管通畅，管壁未见明显增厚。"
+      "default_normal_standard": "气管及各叶段支气管开口通畅，管壁未见明显增厚。",
+      "default_normal_concise": "气管及各叶段支气管开口通畅。"
     },
     {
       "id": "hilum_mediastinum",
       "order": 3,
       "title": "肺门及纵隔",
-      "default_normal_standard": "双侧肺门形态、大小正常；纵隔居中，纵隔及双侧肺门未见明显肿大淋巴结。",
-      "default_normal_concise": "纵隔居中，纵隔及双肺门未见明显肿大淋巴结。"
+      "default_normal_standard": "纵隔内未见明显肿大淋巴结；双侧肺门显示清晰。食管未见充盈。",
+      "default_normal_concise": "纵隔内未见明显肿大淋巴结；双侧肺门显示清晰。"
     },
     {
       "id": "heart_great_vessels",
       "order": 4,
       "title": "心脏及大血管",
-      "default_normal_standard": "心影形态、大小未见明显异常，主动脉及肺动脉走行、管径正常，心包未见明显增厚及积液。",
-      "default_normal_concise": "心影及大血管形态、管径未见明显异常，心包无积液。"
+      "default_normal_standard": "心影不大；主动脉及肺动脉形态、管径未见明显异常。",
+      "default_normal_concise": "心影不大。"
     },
     {
       "id": "pleura",
       "order": 5,
       "title": "胸膜及胸膜腔",
-      "default_normal_standard": "双侧胸膜无明显增厚，双侧胸膜腔未见明显积液及游离气体影。",
-      "default_normal_concise": "双侧胸膜无增厚，胸膜腔未见积液及气胸。"
+      "default_normal_standard": "双侧胸膜未见明显肥厚，胸膜腔未见明显积液。",
+      "default_normal_concise": "双侧胸膜未见明显肥厚。"
     },
     {
       "id": "thoracic_cage",
       "order": 6,
       "title": "胸廓及骨质",
-      "default_normal_standard": "胸廓对称，胸壁软组织及扫描野内胸廓骨质未见明显骨质破坏或异常密度影。",
-      "default_normal_concise": "胸廓对称，所见软组织及骨质未见明显异常。"
+      "default_normal_standard": "胸廓诸骨未见明显异常。胸壁未见明显异常。",
+      "default_normal_concise": "胸廓诸骨及胸壁未见明显异常。"
     },
     {
       "id": "upper_abdomen",
       "order": 7,
       "title": "扫描野内上腹部",
-      "default_normal_standard": "扫描野内所见上腹部实质脏器未见明显异常密度影。",
-      "default_normal_concise": "扫描野内上腹部未见明确异常。"
+      "default_normal_standard": "扫描野内所见上腹部实质脏器未见明显异常。",
+      "default_normal_concise": "扫描野内上腹部未见明显异常。"
     }
   ],
-  "normal_impression_default": "胸部 CT 平扫未见明显异常。"
+  "normal_impression_default": "胸部CT未见明显异常。",
+  "default_include_normal_base": false
 }

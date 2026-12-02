@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RadDraft v2.0 · 开源全科放射科鉴别阴性核查与结构化报告工作台</title>
+  <title>RadDraft v2.1 · 开源全科放射科主治模板与结构化报告工作台</title>
   <style>
     :root {
       --bg: #0b111b;
@@ -94,10 +94,10 @@
 <body>
   <main class="container">
     <section class="hero">
-      <div class="pill">RadDraft v2.0 · Open-Source Clinical Informatics &amp; Structured Reporting</div>
+      <div class="pill">RadDraft v2.1 · 主治模板精简版 · Open-Source Structured Reporting</div>
       <h1>RadDraft · 全科放射科鉴别阴性核查与结构化报告工作台</h1>
       <p>
-        基于 <strong>L1 解剖模块底板 × L2 病种鉴别阴性知识库 Schema</strong>，覆盖 5 大高频部位 × Top 15 病种（共 75 病种、375 条临床鉴别阴性），支持多病种防冲突融合、纯阳性诊断印象与内置科研对照评测采集。
+        基于真实放射科主治医师诊断模板重构：覆盖 <strong>5 大高频部位 × Top 15 病种（共 75 病种、192 条精简核心鉴别项）</strong>，未勾选阴性默认不输出、支持半月板/腰椎精细部位多选、多病种无冲突融合与非处方化模糊临床建议。
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" style="flex:0 1 auto;padding:11px 22px;" href="./all-in-one.html">▶ 打开全科 5 合 1 工作台（75 病种）</a>
@@ -112,16 +112,16 @@
     <section class="stats-bar">
       <div class="stat-box"><div class="stat-num">5 大部位</div><div class="stat-lbl">胸 / 膝 / 颅 / 腰 / 上腹（P0 就绪）</div></div>
       <div class="stat-box"><div class="stat-num">75 个病种</div><div class="stat-lbl">每部位完整 Top 15 常见多发病</div></div>
-      <div class="stat-box"><div class="stat-num">375 条阴性</div><div class="stat-lbl">逐条支持核查与一键阴转阳联动</div></div>
-      <div class="stat-box"><div class="stat-num">150+ 规则</div><div class="stat-lbl">跨病种逻辑冲突自动屏蔽与去重</div></div>
+      <div class="stat-box"><div class="stat-num">192 条核心项</div><div class="stat-lbl">每病种精简 2–3 条，未勾选默认不输出</div></div>
+      <div class="stat-box"><div class="stat-num">88 条防冲突</div><div class="stat-lbl">跨病种逻辑屏蔽 + 非处方化模糊建议</div></div>
     </section>
 
     <h2 class="section-title">核心 5 大部位独立试玩与离线下载（P0 已就绪）</h2>
     <section class="grid-cards">
       <article class="card">
-        <div class="card-head"><span class="badge">CHEST CT</span><span class="meta">7 模块 · Top 15 · 75 条阴性</span></div>
+        <div class="card-head"><span class="badge">CHEST CT</span><span class="meta">7 模块 · Top 15 · 40 条核心项</span></div>
         <h3>胸部 CT 工作台</h3>
-        <p>覆盖平扫 / 增强 / LDCT / 肺动脉与主动脉 CTA，含肺结节分期、肺炎、结核、气胸、肺栓塞及主动脉夹层危急值排查。</p>
+        <p>紧贴主治医师真实模板（含多发小结节/纤维灶/动脉粥样硬化一键模板），未勾选阴性默认不输出，支持平扫 / 增强 / LDCT / CTA。</p>
         <div class="tags"><span class="tag">肺结节/中央型肺癌</span><span class="tag">肺炎/结核/脓肿/真菌</span><span class="tag">COPD/支扩/ILD</span><span class="tag">气胸/PE/主动脉夹层</span></div>
         <div class="card-actions">
           <a class="btn btn-primary" href="./chest-ct.html">▶ 在线试玩</a>
@@ -130,10 +130,10 @@
       </article>
 
       <article class="card">
-        <div class="card-head"><span class="badge">KNEE CT &amp; MRI</span><span class="meta">8 模块 · Top 15 · 75 条阴性</span></div>
+        <div class="card-head"><span class="badge">KNEE CT &amp; MRI</span><span class="meta">8 模块 · Top 15 · 38 条核心项</span></div>
         <h3>膝关节 CT / MRI 工作台</h3>
-        <p>侧别联动与 CT/MRI 术语自适应，内置「不幸三联征」「OA+腘窝囊肿」「CT 胫骨平台骨折」一键试跑。</p>
-        <div class="tags"><span class="tag">半月板/ACL/PCL/MCL</span><span class="tag">髌骨脱位/Hoffa</span><span class="tag">OA/髌骨软化</span><span class="tag">平台骨折/Baker/OCD/骨肿瘤</span></div>
+        <p>半月板支持内/外侧 × 前角/体部/后角 + 盘状半月板精细多选，内置主治模板「左膝髁间嵴骨折 + ACL损伤 + 半月板III级 + 积液」一键试跑。</p>
+        <div class="tags"><span class="tag">半月板精细多选</span><span class="tag">ACL/PCL/MCL/LCL</span><span class="tag">髁间嵴/平台骨折</span><span class="tag">OA/Baker/OCD/骨肿瘤</span></div>
         <div class="card-actions">
           <a class="btn btn-primary" href="./knee-ct-mri.html">▶ 在线试玩</a>
           <a class="btn btn-ghost" href="./knee-ct-mri.html" download="Knee_CT_MRI_RadDraft_Demo.html">下载离线版</a>
@@ -141,9 +141,9 @@
       </article>
 
       <article class="card">
-        <div class="card-head"><span class="badge">BRAIN CT &amp; MRI</span><span class="meta">8 模块 · Top 15 · 75 条阴性</span></div>
+        <div class="card-head"><span class="badge">BRAIN CT &amp; MRI</span><span class="meta">8 模块 · Top 15 · 40 条核心项</span></div>
         <h3>头颅 CT / MRI 工作台</h3>
-        <p>覆盖急诊 CT 平扫、MRI+DWI 与 CTA，严格落实脑梗死溶栓排出血、中线脑疝、脑积水与颅内占位鉴别。</p>
+        <p>覆盖急诊 CT 平扫、MRI+DWI 与 CTA，精简核心排查脑梗死出血转换、中线脑疝、脑积水与颅内占位关键征象。</p>
         <div class="tags"><span class="tag">急性脑梗/脑出血/SAH</span><span class="tag">EDH/SDH/CVST</span><span class="tag">脑膜瘤/胶质瘤/转移/垂体</span><span class="tag">脑脓肿/外伤/蛛网膜囊肿</span></div>
         <div class="card-actions">
           <a class="btn btn-primary" href="./brain-ct-mri.html">▶ 在线试玩</a>
@@ -152,10 +152,10 @@
       </article>
 
       <article class="card">
-        <div class="card-head"><span class="badge">LUMBAR MRI</span><span class="meta">7 模块 · Top 15 · 75 条阴性</span></div>
+        <div class="card-head"><span class="badge">LUMBAR MRI</span><span class="meta">7 模块 · Top 15 · 35 条核心项</span></div>
         <h3>腰椎 MRI（含 CT）工作台</h3>
-        <p>支持 L1/2–L5/S1 节段快选，覆盖马尾综合征急诊红线、OVCF 良恶性骨折鉴别、Modic I vs 感染及脊柱结核。</p>
-        <div class="tags"><span class="tag">间盘突出/椎管狭窄/滑脱</span><span class="tag">Modic/HIZ</span><span class="tag">OVCF/爆裂骨折</span><span class="tag">脊柱炎/结核/转移/神经鞘瘤</span></div>
+        <p>支持 L1/2–L5/S1 多节段自由多选，精简保留马尾受压急诊红线、OVCF 良恶性鉴别、Modic vs 感染及脊柱结核核心核查。</p>
+        <div class="tags"><span class="tag">多节段间盘突出/狭窄</span><span class="tag">滑脱/Modic/HIZ</span><span class="tag">OVCF/爆裂骨折</span><span class="tag">脊柱炎/结核/转移/神经鞘瘤</span></div>
         <div class="card-actions">
           <a class="btn btn-primary" href="./lumbar-mri.html">▶ 在线试玩</a>
           <a class="btn btn-ghost" href="./lumbar-mri.html" download="Lumbar_MRI_RadDraft_Demo.html">下载离线版</a>
@@ -163,9 +163,9 @@
       </article>
 
       <article class="card">
-        <div class="card-head"><span class="badge">UPPER ABDOMEN</span><span class="meta">8 模块 · Top 15 · 75 条阴性</span></div>
+        <div class="card-head"><span class="badge">UPPER ABDOMEN</span><span class="meta">8 模块 · Top 15 · 39 条核心项</span></div>
         <h3>上腹部 CT / MRI 工作台</h3>
-        <p>覆盖 CT 三期增强与 MRI+MRCP，融入 LI-RADS、CTSI、NCCN 胰腺癌 SMA/SMV 血管可切除性与京都 IPMN 规范。</p>
+        <p>覆盖 CT 三期增强与 MRI+MRCP，精简聚焦 HCC 门脉癌栓、胰腺炎坏死/积气、胰腺癌血管关系及 IPMN 壁结节核心评估。</p>
         <div class="tags"><span class="tag">HCC/血管瘤/转移/FNH</span><span class="tag">肝硬化/脂肪肝/肝脓肿</span><span class="tag">胆囊炎/胆总管结石/ICC</span><span class="tag">胰腺炎/胰腺癌/IPMN/肾上腺</span></div>
         <div class="card-actions">
           <a class="btn btn-primary" href="./upper-abdomen.html">▶ 在线试玩</a>
@@ -193,7 +193,7 @@
       </div>
     </section>
 
-    <footer>MIT Open Source · RadDraft v2.0 · 欢迎放射科医师通过 GitHub Issue / PR 共建更多部位临床知识库 Schema</footer>
+    <footer>MIT Open Source · RadDraft v2.1 · 欢迎放射科医师通过 GitHub Issue / PR 共建更多部位临床知识库 Schema</footer>
   </main>
 </body>
 </html>

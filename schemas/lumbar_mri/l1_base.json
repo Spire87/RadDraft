@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "MRI_CT",
   "anatomy": "Lumbar_Spine",
   "display_name": "腰椎 MRI（含 CT 骨质补充）标准结构化底板 (L1)",
@@ -153,5 +153,6 @@
       "default_normal_ct_concise": "椎旁软组织及所见腹膜后未见异常。"
     }
   ],
-  "normal_impression_default": "腰椎检查未见明显异常。"
+  "normal_impression_default": "腰椎检查未见明显异常。",
+  "default_include_normal_base": false
 }

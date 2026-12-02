@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "CT_MRI",
   "anatomy": "Knee",
   "description": "膝关节 CT / MRI 15 个常见病、多发病结构化知识库：包含阳性槽位、鉴别阴性矩阵（仅写入【影像所见】）、阴转阳联动、纯阳性【诊断印象】规则及跨病种防冲突/去重配置。",
@@ -13,52 +13,44 @@
   ],
   "incidental_library": [
     {
-      "id": "mild_effusion",
+      "id": "inc_large_effusion",
+      "label": "关节囊及髌上囊大量积液",
+      "target_module": "synovium_effusion",
+      "finding": "关节囊、腔内可见大量水样长T1长T2信号灶。",
+      "impression": "{side}关节囊及髌上囊积液"
+    },
+    {
+      "id": "inc_small_effusion",
       "label": "少量关节腔积液",
       "target_module": "synovium_effusion",
-      "finding": "髌上囊及关节腔内见少量液性信号/低密度积液影。",
-      "impression": "{side}关节腔少量积液。"
+      "finding": "髌上囊及关节腔内见少量水样长T1长T2信号灶。",
+      "impression": "{side}关节腔少量积液"
     },
     {
-      "id": "mild_osteophyte",
-      "label": "轻度骨质增生",
-      "target_module": "articular_cartilage_space",
-      "finding": "关节组成骨边缘见轻度骨质增生变尖。",
-      "impression": "{side}关节轻度退行性改变。"
+      "id": "inc_baker_small",
+      "label": "小腘窝囊肿",
+      "target_module": "popliteal_soft_tissue",
+      "finding": "腘窝内侧见一小长T1长T2囊性信号灶，边界清晰。",
+      "impression": "{side}腘窝小囊肿"
     },
     {
-      "id": "synovial_plica",
-      "label": "内侧滑膜皱襞",
-      "target_module": "synovium_effusion",
-      "finding": "髌股内侧间隙见带状低信号滑膜皱襞影，未见明显增厚水肿。",
-      "impression": "{side}关节内侧滑膜皱襞（正常变异，结合临床）。"
+      "id": "inc_fabella",
+      "label": "腓肠豆（正常变异）",
+      "target_module": "popliteal_soft_tissue",
+      "finding": "股骨外侧髁后方见一小圆形籽骨影（腓肠豆）。",
+      "impression": "{side}腓肠豆（正常变异）"
     },
     {
-      "id": "bipartite_patella",
-      "label": "二分髌骨（变异）",
+      "id": "inc_bone_island",
+      "label": "骨岛（致密骨岛）",
       "target_module": "bones_marrow",
-      "finding": "髌骨外上极见边缘光滑硬化之副骨影，符合先天性二分髌骨表现，相邻骨髓未见明显水肿。",
-      "impression": "{side}二分髌骨（先天变异）。"
-    },
-    {
-      "id": "bone_island",
-      "label": "良性骨岛",
-      "target_module": "bones_marrow",
-      "finding": "股骨远端干骺端髓腔内见一小类圆形致密影（MRI 各序列呈低信号），符合良性骨岛。",
-      "impression": "股骨远端良性骨岛。"
+      "finding": "骨髓腔内见一小类圆形低信号/高密度骨岛影，边界清晰。",
+      "impression": "{side}骨岛（良性）"
     }
   ],
   "conflict_rules": {
     "pn_men_acl": [
       "acl_tear"
-    ],
-    "pn_men_cartilage": [
-      "knee_osteoarthritis",
-      "ocd_osteonecrosis"
-    ],
-    "pn_men_loose": [
-      "synovial_chondromatosis",
-      "ocd_osteonecrosis"
     ],
     "pn_acl_triad": [
       "meniscal_tear",
@@ -80,9 +72,6 @@
     "pn_pcl_avulsion": [
       "tibial_plateau_fracture"
     ],
-    "pn_pcl_meniscus": [
-      "meniscal_tear"
-    ],
     "pn_col_cruciate": [
       "acl_tear",
       "pcl_tear"
@@ -98,20 +87,11 @@
     "pn_oa_loose": [
       "synovial_chondromatosis"
     ],
-    "pn_oa_tumor": [
-      "knee_bone_tumor_lesion"
-    ],
-    "pn_oa_septic": [
-      "synovitis_effusion"
-    ],
     "pn_cmp_dislocation": [
       "patellar_dislocation_mpfl"
     ],
     "pn_cmp_fracture": [
       "patellar_fracture"
-    ],
-    "pn_cmp_tendon": [
-      "patellar_tendinopathy_hoffa"
     ],
     "pn_pdis_acl": [
       "acl_tear",
@@ -120,17 +100,6 @@
     "pn_pdis_loose": [
       "synovial_chondromatosis",
       "patellar_fracture"
-    ],
-    "pn_pdis_tendon": [
-      "patellar_tendinopathy_hoffa"
-    ],
-    "pn_tpf_ligament": [
-      "acl_tear",
-      "pcl_tear",
-      "meniscal_tear"
-    ],
-    "pn_tpf_tumor": [
-      "knee_bone_tumor_lesion"
     ],
     "pn_pf_other_fx": [
       "tibial_plateau_fracture"
@@ -141,13 +110,6 @@
     "pn_baker_meniscus": [
       "meniscal_tear"
     ],
-    "pn_baker_synovitis": [
-      "synovitis_effusion",
-      "synovial_chondromatosis"
-    ],
-    "pn_syn_chondro": [
-      "synovial_chondromatosis"
-    ],
     "pn_syn_trauma": [
       "tibial_plateau_fracture",
       "patellar_fracture",
@@ -155,18 +117,6 @@
     ],
     "pn_ocd_loose": [
       "synovial_chondromatosis"
-    ],
-    "pn_ocd_oa": [
-      "knee_osteoarthritis"
-    ],
-    "pn_ocd_tumor": [
-      "knee_bone_tumor_lesion"
-    ],
-    "pn_ocd_meniscus": [
-      "meniscal_tear"
-    ],
-    "pn_sc_oa": [
-      "knee_osteoarthritis"
     ],
     "pn_sc_tumor": [
       "knee_bone_tumor_lesion"
@@ -180,37 +130,26 @@
     ]
   },
   "dedupe_topics": {
-    "pn_men_loose": "loose_body",
     "pn_oa_loose": "loose_body",
     "pn_pdis_loose": "loose_body",
     "pn_pf_loose": "loose_body",
     "pn_ocd_loose": "loose_body",
-    "pn_acl_hemarthrosis": "lipohaemarthrosis",
-    "pn_col_hemarthrosis": "lipohaemarthrosis",
-    "pn_pdis_lipo": "lipohaemarthrosis",
     "pn_syn_trauma": "lipohaemarthrosis",
-    "pn_oa_septic": "septic_arthritis",
     "pn_syn_septic": "septic_arthritis",
-    "pn_oa_tumor": "malignant_bone_destruction",
-    "pn_tpf_tumor": "malignant_bone_destruction",
-    "pn_ocd_tumor": "malignant_bone_destruction",
     "pn_sc_tumor": "malignant_bone_destruction",
-    "pn_pcl_vessel": "popliteal_vessel",
     "pn_tpf_vessel": "popliteal_vessel",
     "pn_syn_pvns": "pvns_synovium",
-    "pn_sc_pvns": "pvns_synovium",
     "pn_men_acl": "acl_intact",
     "pn_col_cruciate": "cruciate_intact",
     "pn_pdis_acl": "acl_intact",
-    "pn_pcl_meniscus": "meniscus_intact",
     "pn_baker_meniscus": "meniscus_intact",
     "pn_hoffa_meniscus": "meniscus_intact"
   },
   "diseases": [
     {
       "id": "meniscal_tear",
-      "name": "半月板撕裂（III 级损伤）",
-      "short_name": "半月板撕裂",
+      "name": "半月板损伤 / 撕裂 / 盘状半月板",
+      "short_name": "半月板损伤（可多选部位）",
       "category": "运动损伤",
       "modality_hint": "MRI",
       "keywords": [
@@ -224,46 +163,78 @@
         "纵裂",
         "放射状撕裂",
         "iii级",
-        "3级"
+        "3级",
+        "内侧半月板",
+        "外侧半月板",
+        "盘状半月板",
+        "III级信号",
+        "II级信号",
+        "I级信号"
       ],
-      "demo_input": "右膝内侧半月板后角见线状高信号影达下关节面，形态呈水平撕裂，初步考虑内侧半月板后角 III 级损伤（撕裂）",
+      "demo_input": "左膝内侧半月板体部及后角小条片状PD信号增高影抵达下关节面，考虑III 级信号",
       "primary_module": "menisci",
       "positive_slots": [
         {
           "key": "location",
-          "label": "受累半月板及部位",
-          "placeholder": "如：内侧半月板后角及体部",
+          "label": "受累部位（支持多选：内侧+外侧/前角/体部/后角）",
+          "required": true,
+          "multi_select": true,
+          "default_empty": "[待填半月板部位]",
+          "placeholder": "可多选，如：内侧半月板体部及后角、外侧半月板前角",
           "options": [
+            "内侧半月板前角",
+            "内侧半月板体部",
             "内侧半月板后角",
             "外侧半月板前角",
-            "外侧半月板体部及后角",
-            "内侧半月板体部"
-          ],
-          "required": true,
-          "default_empty": "[__侧半月板__角]"
+            "外侧半月板体部",
+            "外侧半月板后角",
+            "外侧盘状半月板",
+            "内侧盘状半月板"
+          ]
         },
         {
           "key": "tear_pattern",
-          "label": "撕裂形态与分级",
-          "placeholder": "如：线状高信号达下关节面（水平撕裂，Stoller III 级）",
-          "options": [
-            "线状高信号达关节面（水平撕裂）",
-            "斜行高信号达关节面（斜行撕裂）",
-            "垂直高信号达关节面（纵行撕裂）",
-            "复合撕裂伴形态不规整"
-          ],
+          "label": "信号分级与形态（主治模板）",
           "required": true,
-          "default_empty": "异常线状高信号影延伸至关节面（III 级）"
+          "default_empty": "[待填信号特征]",
+          "placeholder": "如：小条片状PD信号增高影抵达下关节面",
+          "options": [
+            "小条片状PD信号增高影抵达下关节面",
+            "线状PD信号增高影抵达上关节面",
+            "线状高信号影贯穿上、下关节面",
+            "内部点条状PD高信号影，未及关节面",
+            "形态不规整，见多方向高信号撕裂影",
+            "增宽增厚呈盘状改变，内见条片状高信号影"
+          ]
+        },
+        {
+          "key": "associated",
+          "label": "伴随征象（选填）",
+          "required": false,
+          "default_empty": "",
+          "placeholder": "如：伴半月板轻度外突",
+          "options": [
+            "伴半月板轻度外突",
+            "伴半月板旁小囊肿形成",
+            "伴邻近软骨下骨髓水肿"
+          ]
         },
         {
           "key": "prelim_dx",
-          "label": "初步诊断倾向",
-          "placeholder": "如：内侧半月板后角撕裂（III 级损伤）",
+          "label": "诊断印象表述",
           "required": true,
-          "default_empty": "半月板撕裂（III 级损伤）"
+          "default_empty": "损伤",
+          "placeholder": "如：III 级信号 / II 级信号 / 撕裂",
+          "options": [
+            "III 级信号",
+            "II 级信号",
+            "I 级信号",
+            "撕裂",
+            "盘状半月板伴损伤"
+          ]
         }
       ],
-      "findings_template": "{side}{location}内见{tear_pattern}，余半月板形态及信号未见明显异常。",
+      "findings_template": "{location}见{tear_pattern}{associated_clause}。",
       "pertinent_negatives": [
         {
           "id": "pn_men_bucket",
@@ -300,43 +271,30 @@
           "negative_text_concise": "前后交叉韧带连续性完整。",
           "positive_override_template": "前交叉韧带走行区信号增高、连续性中断，提示合并前交叉韧带撕裂。",
           "positive_impression_addition": "合并前交叉韧带撕裂"
-        },
-        {
-          "id": "pn_men_cartilage",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "articular_cartilage_space",
-          "clinical_intent": "评估对应负重区软骨损伤与软骨下骨髓水肿",
-          "label": "对应胫股关节面软骨无全层缺损及软骨下骨水肿",
-          "negative_text_standard": "相应间室股骨髁及胫骨平台关节面软骨连续尚完整，未见全层剥脱及显著软骨下骨髓水肿。",
-          "negative_text_concise": "对应负重区软骨未见全层缺损及明显软骨下骨水肿。",
-          "positive_override_template": "相应间室负重区关节软骨变薄、局灶性全层缺损，伴软骨下骨髓水肿。",
-          "positive_impression_addition": "伴对应负重区关节软骨损伤"
-        },
-        {
-          "id": "pn_men_loose",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "排除游离软骨/半月板碎块致关节交锁",
-          "label": "关节腔内未见明确游离体",
-          "negative_text_standard": "关节腔及髌上囊内未见明确游离体影，未见明显滑膜异常增生。",
-          "negative_text_concise": "关节腔内未见明确游离体。",
-          "positive_override_template": "关节腔内可见 [__]mm 游离碎块影，提示关节内游离体。",
-          "positive_impression_addition": "伴关节内游离体"
         }
       ],
       "impression_rules": {
         "guideline_ref": "Stoller 半月板 MRI 分级标准 / ISAKOS 半月板撕裂分类共识",
         "exclude_negative_in_impression": true,
-        "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议骨科/运动医学科就诊，结合关节交锁、麦氏征等体格检查评估保守治疗或关节镜下修整/缝合指征。"
+        "primary_template": "{side}{location}{prelim_dx}",
+        "recommendation": "请结合临床实际及专科查体，必要时随访复查。"
+      },
+      "demo_multi_slots": {
+        "location": [
+          "内侧半月板体部",
+          "内侧半月板后角"
+        ]
+      },
+      "demo_slots": {
+        "tear_pattern": "小条片状PD信号增高影抵达下关节面",
+        "associated": "",
+        "prelim_dx": "III 级信号"
       }
     },
     {
       "id": "acl_tear",
       "name": "前交叉韧带（ACL）撕裂",
-      "short_name": "ACL 撕裂",
+      "short_name": "前交叉韧带损伤 / 撕裂",
       "category": "运动损伤",
       "modality_hint": "MRI",
       "keywords": [
@@ -349,44 +307,49 @@
         "骨挫伤",
         "segond"
       ],
-      "demo_input": "右膝前交叉韧带中段连续性中断、局部纤维松弛增粗伴高信号，外侧胫骨平台后缘及股骨外髁见对吻骨挫伤，考虑前交叉韧带完全撕裂",
+      "demo_input": "左膝前交叉韧带肿胀增粗，考虑I–II 度损伤",
       "primary_module": "cruciate_ligaments",
       "positive_slots": [
         {
           "key": "tear_grade",
-          "label": "撕裂程度",
-          "placeholder": "完全撕裂 / 部分撕裂",
+          "label": "损伤形态与程度",
+          "required": true,
+          "default_empty": "[待填损伤形态]",
+          "placeholder": "如：肿胀增粗 / 实质部连续性中断",
           "options": [
-            "完全撕裂",
-            "部分撕裂",
-            "急性完全断裂"
-          ],
-          "required": true,
-          "default_empty": "[__撕裂程度]"
-        },
-        {
-          "key": "site_signs",
-          "label": "部位与直接征象",
-          "placeholder": "如：股骨止点/中段连续性中断、纤维松弛扭曲、T2WI/PDWI 高信号",
-          "required": true,
-          "default_empty": "连续性中断、走行松弛伴弥漫高信号"
+            "肿胀增粗",
+            "肿胀增粗，信号增高",
+            "部分纤维连续性中断，周围信号增高",
+            "实质部连续性中断，走行欠自然",
+            "胫骨止点撕脱改变"
+          ]
         },
         {
           "key": "bone_bruise",
-          "label": "伴随骨挫伤/胫骨前移",
-          "placeholder": "如：股骨外侧髁及胫骨平台外侧后缘见典型对吻骨髓水肿（骨挫伤）",
+          "label": "伴随骨挫伤（选填）",
           "required": false,
-          "default_empty": ""
+          "default_empty": "",
+          "placeholder": "如：伴外侧股骨髁及胫骨外侧平台后缘骨挫伤",
+          "options": [
+            "伴外侧股骨髁及胫骨外侧平台后缘骨挫伤",
+            "伴胫骨平台轻度前移"
+          ]
         },
         {
           "key": "prelim_dx",
-          "label": "初步诊断倾向",
-          "placeholder": "如：前交叉韧带完全撕裂",
+          "label": "诊断印象表述",
           "required": true,
-          "default_empty": "前交叉韧带撕裂"
+          "default_empty": "损伤",
+          "placeholder": "如：I–II 度损伤 / 部分撕裂 / 完全撕裂",
+          "options": [
+            "I–II 度损伤",
+            "部分撕裂",
+            "完全撕裂",
+            "止点撕脱损伤"
+          ]
         }
       ],
-      "findings_template": "{side}前交叉韧带{site_signs}{bone_bruise_clause}。",
+      "findings_template": "前交叉韧带{tear_grade}{bone_bruise_clause}。",
       "pertinent_negatives": [
         {
           "id": "pn_acl_avulsion",
@@ -406,8 +369,8 @@
           "group_label": "合并伤与并发症排除",
           "target_module": "menisci",
           "clinical_intent": "必排 O'Donoghue 不幸三联征（内侧半月板 + MCL）",
-          "label": "内侧半月板及内侧副韧带未见明确撕裂（无不幸三联征）",
-          "negative_text_standard": "内、外侧半月板前后角及体部形态信号正常，未见明确撕裂；内侧副韧带连续性完整（未见典型“不幸三联征”合并伤）。",
+          "label": "内侧半月板及内侧副韧带未见明确撕裂",
+          "negative_text_standard": "半月板及内侧副韧带未见明确撕裂。",
           "negative_text_concise": "半月板及内侧副韧带未见明确撕裂。",
           "positive_override_template": "伴内侧半月板后角 III 级撕裂及内侧副韧带损伤（提示膝关节“不幸三联征”）。",
           "positive_impression_addition": "合并内侧半月板及内侧副韧带损伤"
@@ -419,41 +382,22 @@
           "target_module": "collateral_ligaments",
           "clinical_intent": "排除后交叉韧带及后外侧角（PLC）多韧带损伤",
           "label": "后交叉韧带及外侧副韧带/后外侧角结构完整",
-          "negative_text_standard": "后交叉韧带连续性完整（可因胫骨轻度前移略显迂曲，未见撕裂信号）；外侧副韧带、腘肌腱及后外侧角结构完整。",
+          "negative_text_standard": "后交叉韧带及后外侧角结构连续完整。",
           "negative_text_concise": "后交叉韧带及后外侧角结构连续完整。",
           "positive_override_template": "伴后外侧角（外侧副韧带/腘肌腱）信号增高、连续性欠佳，提示多韧带损伤。",
           "positive_impression_addition": "合并后外侧角（PLC）损伤"
-        },
-        {
-          "id": "pn_acl_cartilage",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "articular_cartilage_space",
-          "clinical_intent": "排除急性撞击所致骨软骨塌陷骨折",
-          "label": "股骨外侧髁无明显软骨下皮质塌陷（深沟征）",
-          "negative_text_standard": "股骨外侧髁负重区及外侧沟未见明显骨皮质塌陷骨折（深沟征 < 1.5mm）及大块软骨剥脱。",
-          "negative_text_concise": "股骨外侧髁未见明显皮质塌陷及大块软骨剥脱。",
-          "positive_override_template": "股骨外侧髁外侧沟明显凹陷（深 > 2mm）伴表面软骨塌陷骨折。",
-          "positive_impression_addition": "伴股骨外侧髁骨软骨塌陷骨折"
-        },
-        {
-          "id": "pn_acl_hemarthrosis",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "排除关节内隐匿骨折所致脂液平面",
-          "label": "关节腔积液内未见明确“脂液平面”",
-          "negative_text_standard": "关节腔积液信号均匀，未见明确“脂液平面”（Lipohaemarthrosis，不支持隐匿性关节内皮质骨折）。",
-          "negative_text_concise": "关节腔未见脂液平面。",
-          "positive_override_template": "髌上囊积液内见明确分层状“脂液平面”，高度提示合并关节内隐匿性骨折。",
-          "positive_impression_addition": "关节腔见脂液平面，提示合并隐匿性关节内骨折"
         }
       ],
       "impression_rules": {
         "guideline_ref": "AAOS 前交叉韧带损伤临床实践指南 / 骨肌 MRI 诊断规范",
         "exclude_negative_in_impression": true,
-        "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议运动医学科就诊，结合 Lachman 试验及膝关节稳定性评估个体化康复或关节镜下 ACL 重建方案。"
+        "primary_template": "{side}前交叉韧带{prelim_dx}",
+        "recommendation": "请结合临床实际及专科查体，必要时进一步评估或随访复查。"
+      },
+      "demo_slots": {
+        "tear_grade": "肿胀增粗",
+        "bone_bruise": "",
+        "prelim_dx": "I–II 度损伤"
       }
     },
     {
@@ -536,37 +480,13 @@
           "negative_text_concise": "前交叉韧带连续完整。",
           "positive_override_template": "同时见前交叉韧带连续性中断，提示双交叉韧带断裂（高度警惕膝关节脱位后复位）。",
           "positive_impression_addition": "合并前交叉韧带断裂（多韧带损伤，警惕膝关节脱位）"
-        },
-        {
-          "id": "pn_pcl_vessel",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "popliteal_soft_tissue",
-          "clinical_intent": "高能量后撞击必排：腘窝血管周围血肿",
-          "label": "腘窝血管神经束清晰，未见明显血肿及假性动脉瘤",
-          "negative_text_standard": "腘窝结构清晰，腘动静脉流空信号/走行正常，周围未见明显大血肿压迫。",
-          "negative_text_concise": "腘窝神经血管束未见明显受压及血肿。",
-          "positive_override_template": "腘窝深部见片状出血血肿影紧邻腘动静脉，建议急诊行下肢血管 CTA 排除腘动脉损伤。",
-          "positive_impression_addition": "腘窝深部血肿，警惕腘血管损伤，建议急查 CTA"
-        },
-        {
-          "id": "pn_pcl_meniscus",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "menisci",
-          "clinical_intent": "排除合并内外侧半月板撕裂",
-          "label": "内外侧半月板未见明确 III 级撕裂",
-          "negative_text_standard": "内、外侧半月板前后角形态规整，未见明确达关节面之撕裂信号。",
-          "negative_text_concise": "内外侧半月板未见明确撕裂。",
-          "positive_override_template": "伴 [__] 侧半月板 [__] 角 III 级撕裂。",
-          "positive_impression_addition": "合并半月板撕裂"
         }
       ],
       "impression_rules": {
         "guideline_ref": "中华医学会运动医疗分会后交叉韧带损伤诊疗共识",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议运动医学科结合后抽屉试验评估稳定度；若拟手术评估骨性止点，可结合薄层 CT 三维重建。"
+        "recommendation": "请结合临床实际及专科查体，必要时进一步评估或随访复查。"
       }
     },
     {
@@ -589,14 +509,17 @@
       "positive_slots": [
         {
           "key": "ligament_side",
-          "label": "受累韧带",
+          "label": "受累副韧带 / 支持带（可多选）",
           "placeholder": "内侧副韧带（MCL） / 外侧副韧带（LCL）",
           "options": [
             "内侧副韧带（MCL）",
-            "外侧副韧带（LCL）"
+            "外侧副韧带（LCL）",
+            "内侧髌骨支持带",
+            "外侧髌骨支持带"
           ],
           "required": true,
-          "default_empty": "[__侧副韧带]"
+          "default_empty": "[__侧副韧带]",
+          "multi_select": true
         },
         {
           "key": "injury_grade",
@@ -618,7 +541,7 @@
           "default_empty": "侧副韧带损伤"
         }
       ],
-      "findings_template": "{side}{ligament_side}呈{injury_grade}，对侧副韧带连续性完整。",
+      "findings_template": "{side}{ligament_side}呈{injury_grade}。",
       "pertinent_negatives": [
         {
           "id": "pn_col_avulsion",
@@ -626,7 +549,7 @@
           "group_label": "鉴别诊断与止点排除",
           "target_module": "bones_marrow",
           "clinical_intent": "排除止点撕脱骨折或陈旧 Pellegrini-Stieda 钙化",
-          "label": "韧带骨止点无撕脱骨折及陈旧钙化（Pellegrini-Stieda 病）",
+          "label": "韧带骨止点无撕脱骨折及陈旧钙化",
           "negative_text_standard": "股骨内外上髁、胫骨内侧干骺端及腓骨小头止点骨皮质连续，未见撕脱骨片及陈旧钙化灶。",
           "negative_text_concise": "侧副韧带止点未见撕脱骨折及陈旧钙化。",
           "positive_override_template": "止点骨皮质见小撕脱骨片（如腓骨小头弓状征撕脱）/陈旧新月形钙化影（Pellegrini-Stieda 征）。",
@@ -655,37 +578,13 @@
           "negative_text_concise": "未见半月板撕裂及半月板囊分离。",
           "positive_override_template": "内侧半月板后角见撕裂信号，或半月板与关节囊间见液性裂隙（半月板囊分离）。",
           "positive_impression_addition": "伴半月板撕裂/半月板囊分离"
-        },
-        {
-          "id": "pn_col_stener",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "collateral_ligaments",
-          "clinical_intent": "III 级 MCL 损伤必排：鹅足肌腱下方卡压（Stener-like 病变）",
-          "label": "无远端韧带断端翻转卡压（Stener-like 征象）",
-          "negative_text_standard": "未见韧带远端断端向上翻转嵌顿于鹅足肌腱浅面（排除 Stener-like 病变），相邻鹅足滑囊无明显脓肿。",
-          "negative_text_concise": "未见韧带断端翻转嵌顿。",
-          "positive_override_template": "MCL 远端断端向上翻转位于鹅足肌腱浅面，符合 Stener-like 病变（提示需手术修复）。",
-          "positive_impression_addition": "提示 MCL Stener-like 断端卡压"
-        },
-        {
-          "id": "pn_col_hemarthrosis",
-          "group": "staging",
-          "group_label": "合并伤与并发症排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "排除大量积血及关节内隐匿骨折",
-          "label": "无大量关节腔积血及脂液平面",
-          "negative_text_standard": "关节腔未见大量积血扩张及脂液平面。",
-          "negative_text_concise": "关节腔无大量积血及脂液平面。",
-          "positive_override_template": "关节腔见明显积血及脂液平面，警惕关节内隐匿骨折。",
-          "positive_impression_addition": "伴关节腔积血/脂液平面"
         }
       ],
       "impression_rules": {
         "guideline_ref": "骨肌影像侧副韧带 I–III 级 MRI 分级标准",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议骨科结合内外翻应力试验评估侧方稳定性，指导铰链支具制动康复或手术治疗。"
+        "recommendation": "请结合临床实际及专科查体，必要时随访复查。"
       }
     },
     {
@@ -710,16 +609,16 @@
       "positive_slots": [
         {
           "key": "compartment",
-          "label": "主要受累间室",
+          "label": "受累间室（可多选）",
           "placeholder": "如：内侧胫股间室及髌股间室",
           "options": [
-            "内侧胫股间室为主",
-            "外侧胫股间室为主",
-            "全膝三间室（以内侧为著）",
-            "髌股间室为主"
+            "内侧胫股间室",
+            "外侧胫股间室",
+            "髌股间室"
           ],
           "required": true,
-          "default_empty": "[__间室]"
+          "default_empty": "[__间室]",
+          "multi_select": true
         },
         {
           "key": "oa_signs",
@@ -751,30 +650,6 @@
           "positive_impression_addition": "合并软骨下不全骨折（SIFK）"
         },
         {
-          "id": "pn_oa_cppd",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "menisci",
-          "clinical_intent": "鉴别焦磷酸钙沉积病（CPPD / 假性痛风）及痛风",
-          "label": "半月板及关节软骨无典型钙化（CPPD）及痛风石侵蚀",
-          "negative_text_standard": "半月板及透明软骨内未见典型线状焦磷酸钙沉积钙化影（不支持 CPPD），关节旁未见穿凿样骨侵蚀及高密度痛风石。",
-          "negative_text_concise": "未见软骨钙化（CPPD）及痛风石骨侵蚀。",
-          "positive_override_template": "半月板及关节软骨见线状钙化影（提示合并 CPPD 软骨钙质沉着症）/关节旁见痛风石伴穿凿样骨侵蚀。",
-          "positive_impression_addition": "伴软骨钙质沉着（CPPD）/痛风性关节炎征象"
-        },
-        {
-          "id": "pn_oa_septic",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "鉴别急性化脓性关节炎",
-          "label": "无化脓性关节炎征象（无厚壁滑膜脓肿及广泛软组织蜂窝织炎）",
-          "negative_text_standard": "滑膜未见显著不规则厚壁增生及脓肿形成，关节周围软组织未见广泛蜂窝织炎改变（不支持化脓性感染）。",
-          "negative_text_concise": "未见化脓性关节炎及脓肿征象。",
-          "positive_override_template": "滑膜显著厚壁增生伴周围软组织广泛水肿及脓肿形成，高度警惕合并化脓性关节炎。",
-          "positive_impression_addition": "滑膜显著增厚伴周围渗出，警惕合并化脓性关节炎"
-        },
-        {
           "id": "pn_oa_loose",
           "group": "staging",
           "group_label": "并发症与交锁排除",
@@ -785,25 +660,13 @@
           "negative_text_concise": "关节腔内未见明确游离体。",
           "positive_override_template": "关节腔/髌上囊内可见游离骨性高密度/低信号影（较大者约 [__]mm），提示合并关节内游离体。",
           "positive_impression_addition": "合并关节内游离体"
-        },
-        {
-          "id": "pn_oa_tumor",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "bones_marrow",
-          "clinical_intent": "排除老年溶骨性转移或恶性骨质破坏",
-          "label": "扫描野骨质无侵袭性溶骨破坏及软组织肿块",
-          "negative_text_standard": "膝关节组成骨未见侵袭性溶骨性骨质破坏、骨膜反应及周围软组织肿块影。",
-          "negative_text_concise": "未见恶性骨质破坏及软组织肿块。",
-          "positive_override_template": "局部骨质见虫蚀样溶骨破坏伴软组织肿块，恶性骨肿瘤或转移待排。",
-          "positive_impression_addition": "局部见侵袭性骨质破坏，肿瘤性病变待排"
         }
       ],
       "impression_rules": {
         "guideline_ref": "中国骨关节炎诊疗指南 / Kellgren-Lawrence 与 WORMS 评估标准",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议结合站立负重位 X 线及临床疼痛功能评分，由骨科制定阶梯化保守或关节置换评估方案。"
+        "recommendation": "请结合临床实际，必要时随访复查。"
       }
     },
     {
@@ -865,23 +728,11 @@
           "group_label": "鉴别诊断排除",
           "target_module": "collateral_ligaments",
           "clinical_intent": "鉴别急性/复发性髌骨外侧脱位",
-          "label": "无急性髌骨脱位征象（MPFL 完整、无典型对吻骨挫伤）",
+          "label": "无急性髌骨脱位征象",
           "negative_text_standard": "内侧髌股韧带（MPFL）连续性完整，髌骨内侧缘及股骨外侧髁外缘未见急性外侧脱位典型对吻骨髓水肿。",
           "negative_text_concise": "MPFL 完整，未见髌骨脱位征象。",
           "positive_override_template": "内侧髌股韧带撕裂伴髌骨内侧缘及股骨外侧髁外缘对吻骨挫伤，提示急性髌骨外侧脱位。",
           "positive_impression_addition": "合并急性髌骨外侧脱位及 MPFL 损伤"
-        },
-        {
-          "id": "pn_cmp_dysplasia",
-          "group": "staging",
-          "group_label": "解剖危险因素评估",
-          "target_module": "articular_cartilage_space",
-          "clinical_intent": "评估是否存在明显滑车发育不良或高位髌骨",
-          "label": "股骨滑车形态尚可，无显著滑车发育不良及高位髌骨",
-          "negative_text_standard": "股骨滑车沟形态尚深，髌骨在位、未见明显外倾半脱位及显著高位髌骨。",
-          "negative_text_concise": "髌股轨迹尚正，未见显著滑车发育不良。",
-          "positive_override_template": "股骨滑车沟浅平（滑车发育不良）伴髌骨轻度外倾/高位髌骨（Insall-Salvati 指数增高）。",
-          "positive_impression_addition": "伴股骨滑车发育不良/髌股轨迹异常"
         },
         {
           "id": "pn_cmp_fracture",
@@ -894,37 +745,13 @@
           "negative_text_concise": "髌骨未见骨折线及骨坏死。",
           "positive_override_template": "髌骨内见低信号骨折线伴广泛骨髓水肿，提示髌骨隐匿/应力性骨折。",
           "positive_impression_addition": "合并髌骨隐匿骨折"
-        },
-        {
-          "id": "pn_cmp_tendon",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "extensor_tendons",
-          "clinical_intent": "鉴别前膝痛另一主因：髌腱炎 / Hoffa 脂肪垫撞击",
-          "label": "股四头肌腱、髌韧带及髌下脂肪垫未见明显异常",
-          "negative_text_standard": "股四头肌腱及髌韧带连续完整、未见增粗撕裂；髌下脂肪垫（Hoffa 脂肪垫）上外侧未见明显撞击水肿。",
-          "negative_text_concise": "伸膝肌腱及 Hoffa 脂肪垫未见明显水肿撞击。",
-          "positive_override_template": "伴髌下脂肪垫上外侧区高信号水肿/髌韧带近端增粗高信号，提示合并髌股外侧撞击或髌腱炎。",
-          "positive_impression_addition": "伴 Hoffa 脂肪垫撞击/髌腱炎"
-        },
-        {
-          "id": "pn_cmp_bursa",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "popliteal_soft_tissue",
-          "clinical_intent": "排除髌前滑囊炎（女仆膝）",
-          "label": "髌骨前方皮下无滑囊积液增厚",
-          "negative_text_standard": "髌骨前方皮下软组织清晰，未见髌前滑囊积液及炎性肿胀。",
-          "negative_text_concise": "未见髌前滑囊炎。",
-          "positive_override_template": "髌骨前方皮下见新月形液性信号伴软组织水肿，提示合并髌前滑囊炎。",
-          "positive_impression_addition": "合并髌前滑囊炎"
         }
       ],
       "impression_rules": {
         "guideline_ref": "改良 Outerbridge 软骨损伤 MRI 分级标准",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议避免剧烈屈膝负重（如深蹲、频繁爬楼），加强股四头肌内侧头肌力锻炼并骨科随诊。"
+        "recommendation": "请结合临床实际，必要时随访复查。"
       }
     },
     {
@@ -982,18 +809,6 @@
           "positive_impression_addition": "伴骨软骨骨折及关节内游离体（请及时骨科评估复位固定）"
         },
         {
-          "id": "pn_pdis_dysplasia",
-          "group": "staging",
-          "group_label": "解剖危险因素评估",
-          "target_module": "articular_cartilage_space",
-          "clinical_intent": "评估复发风险：滑车发育不良、高位髌骨、TT-TG 增宽",
-          "label": "无重度股骨滑车发育不良及显著 TT-TG 增宽",
-          "negative_text_standard": "股骨滑车沟形态尚可（未见重度凸面滑车发育不良），髌骨高度大致正常，TT-TG 距离未见显著增宽（< 20mm）。",
-          "negative_text_concise": "未见重度滑车发育不良及显著高位髌骨。",
-          "positive_override_template": "伴股骨滑车发育不良（滑车浅平）、高位髌骨及/或 TT-TG 间距增宽（约 [__]mm），提示复发脱位解剖危险因素。",
-          "positive_impression_addition": "伴滑车发育不良/解剖危险因素（易复发）"
-        },
-        {
           "id": "pn_pdis_acl",
           "group": "staging",
           "group_label": "合并伤排除",
@@ -1004,43 +819,19 @@
           "negative_text_concise": "交叉韧带及侧副韧带完整。",
           "positive_override_template": "合并前交叉韧带/内侧副韧带损伤。",
           "positive_impression_addition": "合并交叉韧带/内侧副韧带损伤"
-        },
-        {
-          "id": "pn_pdis_tendon",
-          "group": "staging",
-          "group_label": "合并伤排除",
-          "target_module": "extensor_tendons",
-          "clinical_intent": "排除股四头肌腱或髌韧带断裂",
-          "label": "股四头肌腱及髌韧带连续完整",
-          "negative_text_standard": "股四头肌腱及髌韧带连续性完整，未见撕裂回缩。",
-          "negative_text_concise": "股四头肌腱及髌韧带完整。",
-          "positive_override_template": "伴股四头肌腱/髌韧带部分撕裂。",
-          "positive_impression_addition": "合并伸膝肌腱损伤"
-        },
-        {
-          "id": "pn_pdis_lipo",
-          "group": "staging",
-          "group_label": "合并伤排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "排除关节腔脂液平面（提示关节内皮质骨折）",
-          "label": "关节腔积液内未见脂液平面",
-          "negative_text_standard": "关节腔积液内未见明显脂液平面。",
-          "negative_text_concise": "未见脂液平面。",
-          "positive_override_template": "髌上囊积液内见明确脂液平面，提示合并关节内骨软骨骨折。",
-          "positive_impression_addition": "伴关节腔脂液平面"
         }
       ],
       "impression_rules": {
         "guideline_ref": "急性髌骨脱位 MRI / CT 解剖危险因素评估规范（Dejour / TT-TG）",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议运动医学科就诊评估初次保守制动或 MPFL 重建指征；如需精确术前测量 TT-TG 及滑车分型可加行膝关节伸直位 CT。"
+        "recommendation": "请结合临床实际及专科查体，必要时进一步检查或复查。"
       }
     },
     {
       "id": "tibial_plateau_fracture",
-      "name": "胫骨平台骨折（Schatzker 分型）",
-      "short_name": "胫骨平台骨折",
+      "name": "胫骨平台 / 胫骨髁间嵴骨折",
+      "short_name": "胫骨平台 / 髁间嵴骨折",
       "category": "骨折创伤",
       "modality_hint": "CT & MRI",
       "keywords": [
@@ -1050,9 +841,12 @@
         "劈裂",
         "塌陷",
         "干骺端骨折",
-        "胫骨上端骨折"
+        "胫骨上端骨折",
+        "胫骨髁间嵴",
+        "髁间嵴骨折",
+        "胫骨平台骨折"
       ],
-      "demo_input": "右胫骨外侧平台见劈裂伴关节面塌陷骨折，最大塌陷深度约 6mm，骨折线累及外侧关节面，考虑右胫骨外侧平台骨折（Schatzker II 型）",
+      "demo_input": "左膝胫骨髁间嵴骨折线，断端对位尚可，考虑骨折",
       "primary_module": "bones_marrow",
       "positive_slots": [
         {
@@ -1060,9 +854,10 @@
           "label": "受累平台部位",
           "placeholder": "如：胫骨外侧平台 / 内侧平台 / 双侧平台",
           "options": [
+            "胫骨髁间嵴",
             "胫骨外侧平台",
             "胫骨内侧平台",
-            "胫骨双侧平台（干骺端分离）"
+            "胫骨双侧平台"
           ],
           "required": true,
           "default_empty": "胫骨[__]侧平台"
@@ -1078,25 +873,36 @@
             "内侧平台骨折（Schatzker IV 型）",
             "双髁骨折（Schatzker V/VI 型）"
           ],
-          "required": true,
-          "default_empty": "骨皮质中断，见骨折线累及关节面"
+          "required": false,
+          "default_empty": ""
         },
         {
           "key": "displacement",
           "label": "塌陷深度与移位量化 (mm)",
           "placeholder": "如：关节面最大塌陷约 6mm，分离移位约 3mm",
           "required": true,
-          "default_empty": "关节面塌陷约[__]mm、移位约[__]mm"
+          "default_empty": "关节面塌陷约[__]mm、移位约[__]mm",
+          "options": [
+            "断端对位尚可",
+            "关节面轻度塌陷",
+            "断端轻度移位",
+            "关节面塌陷并移位"
+          ]
         },
         {
           "key": "prelim_dx",
           "label": "初步诊断倾向",
           "placeholder": "如：胫骨外侧平台骨折（Schatzker II 型）",
           "required": true,
-          "default_empty": "胫骨平台骨折"
+          "default_empty": "胫骨平台骨折",
+          "options": [
+            "骨折",
+            "撕脱骨折",
+            "塌陷骨折"
+          ]
         }
       ],
-      "findings_template": "{side}{location}骨皮质中断、骨小梁紊乱，呈{fracture_pattern}，{displacement}。",
+      "findings_template": "{location}见骨折线{fracture_pattern_clause}，{displacement}。",
       "pertinent_negatives": [
         {
           "id": "pn_tpf_intraarticular_frag",
@@ -1129,41 +935,23 @@
           "target_module": "popliteal_soft_tissue",
           "clinical_intent": "高能量骨折（尤其 IV/V/VI 型）必排腘窝血肿及血管受压",
           "label": "腘窝软组织未见巨大血肿及明显血管神经受压",
-          "negative_text_standard": "关节周围软组织轻中度肿胀，腘窝内未见巨大血肿压迫血管神经束，皮下未见游离积气（不支持开放性骨折征象）。",
+          "negative_text_standard": "腘窝未见巨大血肿，未见皮下积气。",
           "negative_text_concise": "腘窝未见巨大血肿，未见皮下积气。",
           "positive_override_template": "腘窝后方见大片高密度血肿影压迫血管区，或皮下见游离积气（提示开放性损伤），警惕血管损伤/骨筋膜室综合征。",
           "positive_impression_addition": "伴腘窝显著血肿/皮下积气，请急诊评估血管及筋膜室压力"
-        },
-        {
-          "id": "pn_tpf_ligament",
-          "group": "staging",
-          "group_label": "软组织合并伤说明",
-          "target_module": "cruciate_ligaments",
-          "clinical_intent": "提醒排查合并半月板嵌压及交叉韧带损伤",
-          "label": "髁间窝未见撕脱骨片（若为 CT，提示必要时 MRI 评估韧带半月板）",
-          "negative_text_standard": "髁间窝及韧带附着区未见明确撕脱骨片（注：若为 CT 评估，对半月板嵌压及韧带撕裂显示有限，必要时建议 MRI 进一步明确）。",
-          "negative_text_concise": "韧带止点未见撕脱骨片（软组织损伤建议结合 MRI）。",
-          "positive_override_template": "MRI 示合并外侧半月板撕裂/嵌压或前交叉韧带撕裂。",
-          "positive_impression_addition": "合并半月板/交叉韧带损伤"
-        },
-        {
-          "id": "pn_tpf_tumor",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "bones_marrow",
-          "clinical_intent": "排除骨肿瘤/骨囊肿基础上的病理性骨折",
-          "label": "骨折区无溶骨性骨肿瘤背景（排除病理性骨折）",
-          "negative_text_standard": "骨折端及周围骨髓腔未见明确溶骨性骨质破坏或膨胀性软组织肿块（不支持病理性骨折）。",
-          "negative_text_concise": "未见病理性骨折基础病变。",
-          "positive_override_template": "骨折区见边界不清之溶骨性破坏及软组织肿块，高度警惕病理性骨折。",
-          "positive_impression_addition": "骨折区见溶骨破坏，警惕病理性骨折"
         }
       ],
       "impression_rules": {
         "guideline_ref": "Schatzker 胫骨平台骨折分型及三柱分型 CT 评估规范",
         "exclude_negative_in_impression": true,
-        "primary_template": "{side}{prelim_dx}（{displacement}）。",
-        "recommendation": "建议创伤骨科结合三维重建制定复位内固定方案；术前可酌情行 MRI 评估半月板及韧带合并伤。"
+        "primary_template": "{side}{location}{prelim_dx}",
+        "recommendation": "请结合临床实际，必要时结合 CT/MRI 进一步评估或复查。"
+      },
+      "demo_slots": {
+        "location": "胫骨髁间嵴",
+        "fracture_pattern": "",
+        "displacement": "断端对位尚可",
+        "prelim_dx": "骨折"
       }
     },
     {
@@ -1214,30 +1002,6 @@
       "findings_template": "{side}髌骨见{pattern}，骨折线锐利累及髌骨关节面，{displacement}。",
       "pertinent_negatives": [
         {
-          "id": "pn_pf_bipartite",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "bones_marrow",
-          "clinical_intent": "鉴别先天性二分髌骨（最常见误诊坑）",
-          "label": "骨折线锐利无硬化边，不支持先天性二分髌骨",
-          "negative_text_standard": "骨折端边缘锐利、无骨皮质包绕硬化缘，不符合外上极典型先天性二分髌骨变异表现。",
-          "negative_text_concise": "骨折缘锐利无硬化，不支持二分髌骨。",
-          "positive_override_template": "外上极骨块边缘光滑伴完整皮质硬化边，考虑先天性二分髌骨（非急性骨折），请结合压痛点。",
-          "positive_impression_addition": "注意鉴别先天性二分髌骨"
-        },
-        {
-          "id": "pn_pf_stepoff",
-          "group": "staging",
-          "group_label": "手术指征关键评估",
-          "target_module": "articular_cartilage_space",
-          "clinical_intent": "非手术指征核查：无显著关节面台阶（>2mm）及断端分离（>3mm）",
-          "label": "无重度关节面粉碎塌陷（适合保守评估时确认）",
-          "negative_text_standard": "髌骨后方关节面尚平整，未见多发碎骨片严重塌陷错位。",
-          "negative_text_concise": "髌骨关节面未见严重粉碎塌陷。",
-          "positive_override_template": "髌骨关节面显著粉碎塌陷、台阶 > 2mm 且断端明显分离 > 3mm（提示伸膝支持带撕裂，具手术复位指征）。",
-          "positive_impression_addition": "伴关节面明显台阶及断端分离"
-        },
-        {
           "id": "pn_pf_other_fx",
           "group": "staging",
           "group_label": "合并骨伤排除",
@@ -1278,7 +1042,7 @@
         "guideline_ref": "髌骨骨折 AO/OTA 分型及手术指征影像评估规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}（{displacement}）。",
-        "recommendation": "建议创伤骨科结合直腿抬高功能（伸膝装置完整性）评估石膏支具保守或切开复位内固定指征。"
+        "recommendation": "请结合临床实际，必要时随访复查。"
       }
     },
     {
@@ -1329,34 +1093,10 @@
           "target_module": "popliteal_soft_tissue",
           "clinical_intent": "鉴别深静脉血栓（DVT）：排除腘窝囊肿破裂渗漏（假性血栓性静脉炎）",
           "label": "囊壁完整，无囊肿破裂及小腿后方筋膜间大片渗液",
-          "negative_text_standard": "囊肿壁光整连续，下极边缘锐利，小腿后方腓肠肌内侧头筋膜间及皮下未见羽状液性渗出（不支持囊肿破裂）。",
+          "negative_text_standard": "囊壁完整，未见破裂渗出征象。",
           "negative_text_concise": "囊壁完整，未见破裂渗出征象。",
           "positive_override_template": "囊肿下极边界模糊欠清，见液性渗出沿腓肠肌内侧头筋膜间隙向下蔓延，提示腘窝囊肿破裂（临床需注意与下肢深静脉血栓鉴别）。",
           "positive_impression_addition": "伴囊肿破裂渗出（请临床鉴别下肢深静脉血栓）"
-        },
-        {
-          "id": "pn_baker_aneurysm",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "popliteal_soft_tissue",
-          "clinical_intent": "鉴别腘动脉瘤或动静脉畸形",
-          "label": "与腘动脉界限清晰，无流空效应及搏动伪影（排除腘动脉瘤）",
-          "negative_text_standard": "囊肿位于内侧经典解剖间隙，与腘动静脉分界清晰，病灶内未见血管流空效应及相位编码搏动伪影（排除腘动脉瘤）。",
-          "negative_text_concise": "与腘动脉分界清晰，不支持腘动脉瘤。",
-          "positive_override_template": "病灶与腘动脉管腔延续或伴流空/血栓分层信号，高度警惕腘动脉瘤，建议急查 CTA。",
-          "positive_impression_addition": "与腘动脉关系密切，警惕腘动脉瘤，建议 CTA"
-        },
-        {
-          "id": "pn_baker_tumor",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "popliteal_soft_tissue",
-          "clinical_intent": "鉴别滑膜肉瘤、神经鞘瘤或粘液样脂肪肉瘤",
-          "label": "囊壁薄而光滑，囊内无实性壁结节及异常增厚分隔",
-          "negative_text_standard": "囊壁薄而均匀，内部未见实性软组织壁结节、粗大不规则分隔及明显实性占位成分（不支持囊实性软组织肿瘤）。",
-          "negative_text_concise": "囊壁光整，未见实性壁结节及肿瘤征象。",
-          "positive_override_template": "囊内见异常实性软组织结节/不规则厚壁分隔，软组织肿瘤性病变不除外，建议增强 MRI。",
-          "positive_impression_addition": "囊内见实性成分，肿瘤性病变待排，建议增强 MRI"
         },
         {
           "id": "pn_baker_meniscus",
@@ -1364,30 +1104,18 @@
           "group_label": "原发关节内病因排查",
           "target_module": "menisci",
           "clinical_intent": "成人 Baker 囊肿多继发于关节内病变：排查内侧半月板后角撕裂",
-          "label": "内外侧半月板未见明确撕裂（无明确半月板源性诱因）",
+          "label": "内外侧半月板未见明确撕裂",
           "negative_text_standard": "内、外侧半月板前后角形态规整，未见明确 III 级撕裂信号。",
           "negative_text_concise": "内外侧半月板未见明确撕裂。",
           "positive_override_template": "伴内侧半月板后角 III 级撕裂（考虑为腘窝囊肿原发诱因）。",
           "positive_impression_addition": "伴内侧半月板后角撕裂"
-        },
-        {
-          "id": "pn_baker_synovitis",
-          "group": "staging",
-          "group_label": "并发症排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "排除囊内游离软骨体及重度增生性滑膜炎",
-          "label": "囊内及关节腔未见游离体及显著滑膜绒毛增生",
-          "negative_text_standard": "囊腔及关节腔内未见明确低信号游离体及显著绒毛结节样滑膜增生。",
-          "negative_text_concise": "囊内未见游离体及明显滑膜增生。",
-          "positive_override_template": "囊腔内见多发类圆形低信号游离体影（提示合并滑膜软骨瘤病/继发游离体）。",
-          "positive_impression_addition": "囊内见多发游离体"
         }
       ],
       "impression_rules": {
         "guideline_ref": "膝关节囊性病变 MRI 鉴别诊断规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}（约{size_mm}）。",
-        "recommendation": "若无明显胀痛或压迫症状可定期随访；如症状明显建议骨科评估关节内基础病变处理或关节镜下内引流术。"
+        "recommendation": "请结合临床实际，必要时随访复查。"
       }
     },
     {
@@ -1443,8 +1171,8 @@
           "group_label": "急诊必排鉴别诊断",
           "target_module": "popliteal_soft_tissue",
           "clinical_intent": "急诊红线：排除化脓性关节炎及骨髓炎",
-          "label": "无骨髓广泛水肿、软骨快速侵蚀及周围脓肿（排除化脓性关节炎）",
-          "negative_text_standard": "关节组成骨未见广泛骨髓水肿及快速软骨破坏，关节囊外周围肌间隙未见环形强化脓肿及明显蜂窝织炎（不支持化脓性关节炎）。",
+          "label": "无骨髓广泛水肿、软骨快速侵蚀及周围脓肿",
+          "negative_text_standard": "未见广泛骨髓水肿及周围脓肿，不支持化脓性关节炎。",
           "negative_text_concise": "未见广泛骨髓水肿及周围脓肿，不支持化脓性关节炎。",
           "positive_override_template": "伴邻近广泛骨髓水肿、软骨侵蚀及关节旁厚壁脓肿形成，高度警惕化脓性关节炎，请急诊穿刺培养。",
           "positive_impression_addition": "伴广泛骨髓水肿及周围渗出，高度警惕化脓性关节炎"
@@ -1455,35 +1183,11 @@
           "group_label": "鉴别诊断排除",
           "target_module": "synovium_effusion",
           "clinical_intent": "鉴别色素沉着绒毛结节性滑膜炎（PVNS / 弥漫型腱鞘巨细胞瘤）",
-          "label": "滑膜内无含铁血黄素低信号结节（排除 PVNS）",
+          "label": "滑膜内无含铁血黄素低信号结节",
           "negative_text_standard": "增厚滑膜内未见典型 T1WI/T2WI 均呈极低信号之含铁血黄素绒毛结节（不支持 PVNS）。",
           "negative_text_concise": "未见含铁血黄素低信号结节，不支持 PVNS。",
           "positive_override_template": "增厚滑膜呈分叶状结节样增生，各序列见特征性含铁血黄素极低信号影，高度提示 PVNS（弥漫型腱鞘巨细胞瘤）。",
           "positive_impression_addition": "滑膜见含铁血黄素低信号结节，高度提示 PVNS"
-        },
-        {
-          "id": "pn_syn_gout",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "bones_marrow",
-          "clinical_intent": "鉴别痛风性关节炎与类风湿性关节炎（RA）",
-          "label": "关节旁无高密度痛风石及穿凿样/边缘性骨侵蚀",
-          "negative_text_standard": "关节旁软组织及肌腱区未见明确痛风石结节，关节面边缘未见典型穿凿样或鼠咬样骨质侵蚀。",
-          "negative_text_concise": "未见痛风石结节及边缘性骨质侵蚀。",
-          "positive_override_template": "关节旁见痛风石沉积伴悬缘穿凿样骨侵蚀（提示痛风性关节炎）/关节缘多发边缘性骨侵蚀（提示炎性/类风湿性关节炎）。",
-          "positive_impression_addition": "伴骨质侵蚀/痛风石，提示痛风或炎性关节炎（如 RA）可能"
-        },
-        {
-          "id": "pn_syn_chondro",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "鉴别滑膜软骨瘤病",
-          "label": "关节腔内无多发大小相仿软骨/钙化游离体",
-          "negative_text_standard": "关节腔内未见多发大小相仿之软骨或骨化游离体（不支持滑膜软骨瘤病）。",
-          "negative_text_concise": "关节腔内未见多发游离体。",
-          "positive_override_template": "关节腔内见多发大小相仿圆形软骨/钙化结节，提示滑膜软骨瘤病。",
-          "positive_impression_addition": "伴多发关节内游离体，提示滑膜软骨瘤病"
         },
         {
           "id": "pn_syn_trauma",
@@ -1502,7 +1206,7 @@
         "guideline_ref": "膝关节滑膜病变 MRI 鉴别诊断规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议结合血沉、CRP、血尿酸、风湿免疫指标及必要时关节穿刺液检查明确滑膜炎病因。"
+        "recommendation": "请结合临床实际及相关实验室检查，必要时进一步明确或复查。"
       }
     },
     {
@@ -1567,8 +1271,8 @@
           "group_label": "稳定性分级关键核查（De Smet 标准）",
           "target_module": "bones_marrow",
           "clinical_intent": "决定保守还是手术的核心指标：排除 OCD 不稳定征象",
-          "label": "病灶与母骨间无高信号液性裂隙、无大囊变及软骨破裂（倾向稳定）",
-          "negative_text_standard": "病灶与母骨交界处未见线状 T2WI/PDWI 高信号液性裂隙，深方未见直径 > 5mm 软骨下囊变，表面关节软骨连续完整（符合稳定型表现）。",
+          "label": "病灶与母骨间无高信号液性裂隙、无大囊变及软骨破裂",
+          "negative_text_standard": "病灶基底无液性高信号裂隙及软骨破裂（倾向稳定）。",
           "negative_text_concise": "病灶基底无液性高信号裂隙及软骨破裂（倾向稳定）。",
           "positive_override_template": "病灶与母骨间见线状高信号液性裂隙/深方多发囊变（>5mm）及表面软骨中断，提示 OCD 不稳定期。",
           "positive_impression_addition": "伴基底液性裂隙/软骨破裂，提示病灶不稳定"
@@ -1584,49 +1288,13 @@
           "negative_text_concise": "病灶在位，未见关节内游离体。",
           "positive_override_template": "原位见空虚骨软骨凹坑，骨软骨片脱落移位至关节腔形成游离体（大小约 [__]mm）。",
           "positive_impression_addition": "伴骨软骨片剥脱形成关节内游离体"
-        },
-        {
-          "id": "pn_ocd_meniscus",
-          "group": "staging",
-          "group_label": "诱因排查（SONK/SIFK 关键）",
-          "target_module": "menisci",
-          "clinical_intent": "中老年 SONK/SIFK 极常伴发内侧半月板后根部撕裂",
-          "label": "内侧半月板后根部连续完整、无明显外突",
-          "negative_text_standard": "内侧半月板后根部附着连续完整（未见鬼影征），半月板无明显外突。",
-          "negative_text_concise": "内侧半月板后根部完整。",
-          "positive_override_template": "内侧半月板后根部连续性中断（见“鬼影征”）伴半月板显著外突，提示半月板根部撕裂继发软骨下不全骨折。",
-          "positive_impression_addition": "合并内侧半月板后根部撕裂"
-        },
-        {
-          "id": "pn_ocd_oa",
-          "group": "staging",
-          "group_label": "并发症排除",
-          "target_module": "articular_cartilage_space",
-          "clinical_intent": "排除继发重度关节面塌陷及骨关节炎",
-          "label": "关节面无显著塌陷变形及重度继发骨关节炎",
-          "negative_text_standard": "相应关节面弧度尚保持，关节间隙未见显著变窄及重度继发骨关节炎改变。",
-          "negative_text_concise": "关节面无明显塌陷，间隙尚可。",
-          "positive_override_template": "伴负重区软骨下骨明显塌陷变平及继发骨关节炎改变。",
-          "positive_impression_addition": "伴关节面塌陷及继发退变"
-        },
-        {
-          "id": "pn_ocd_tumor",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "bones_marrow",
-          "clinical_intent": "鉴别骨骺软骨母细胞瘤等骨肿瘤",
-          "label": "无明显膨胀性骨破坏、骨膜反应及软组织肿块",
-          "negative_text_standard": "病灶局限于软骨下区，未见明显溶骨膨胀破坏、恶性骨膜反应及周围软组织肿块。",
-          "negative_text_concise": "未见肿瘤性骨破坏及软组织肿块。",
-          "positive_override_template": "骨骺区见边界清晰伴周围剧烈水肿及点状钙化之溶骨灶，需鉴别软骨母细胞瘤。",
-          "positive_impression_addition": "需鉴别骨骺肿瘤（如软骨母细胞瘤）"
         }
       ],
       "impression_rules": {
         "guideline_ref": "De Smet OCD 稳定性 MRI 评估标准 / SONK 与 SIFK 诊断共识",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{location}{prelim_dx}（约{size_mm}）。",
-        "recommendation": "建议骨科结合年龄（骨骺是否闭合）与病灶稳定性制定限制负重保守随访或微骨折/骨软骨固定手术方案。"
+        "recommendation": "请结合临床实际，必要时随访复查观察变化。"
       }
     },
     {
@@ -1675,18 +1343,6 @@
       "findings_template": "{side}{distribution}见{nodule_features}，伴滑膜轻度增厚及少许积液。",
       "pertinent_negatives": [
         {
-          "id": "pn_sc_oa",
-          "group": "differential",
-          "group_label": "原发 vs 继发鉴别",
-          "target_module": "articular_cartilage_space",
-          "clinical_intent": "鉴别原发性滑膜软骨瘤病 vs 骨关节炎继发游离体",
-          "label": "关节面无重度退变及骨赘断裂（支持原发性）",
-          "negative_text_standard": "胫股及髌股关节间隙尚可，关节面未见重度骨关节炎表现及明显骨赘断裂来源（倾向原发性滑膜软骨瘤病）。",
-          "negative_text_concise": "无重度 OA 退变背景，倾向原发性。",
-          "positive_override_template": "伴中重度膝关节骨关节炎及多发骨赘增生，游离体数量较少且大小不一，考虑继发性骨软骨游离体。",
-          "positive_impression_addition": "伴骨关节炎背景，考虑继发性游离体可能"
-        },
-        {
           "id": "pn_sc_tumor",
           "group": "differential",
           "group_label": "良恶性鉴别排除",
@@ -1699,18 +1355,6 @@
           "positive_impression_addition": "伴骨质侵袭及囊外肿块，警惕恶性变（滑膜软骨肉瘤/滑膜肉瘤）"
         },
         {
-          "id": "pn_sc_pvns",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "synovium_effusion",
-          "clinical_intent": "鉴别 PVNS（无含铁血黄素沉积）",
-          "label": "滑膜无含铁血黄素低信号结节（排除 PVNS）",
-          "negative_text_standard": "滑膜内未见典型含铁血黄素沉积低信号绒毛结节，不支持 PVNS。",
-          "negative_text_concise": "不支持 PVNS。",
-          "positive_override_template": "滑膜伴明显含铁血黄素低信号结节，注意鉴别 PVNS。",
-          "positive_impression_addition": "注意鉴别 PVNS"
-        },
-        {
           "id": "pn_sc_lock",
           "group": "staging",
           "group_label": "并发症与交锁评估",
@@ -1721,25 +1365,13 @@
           "negative_text_concise": "负重关节间隙内未见游离体嵌顿。",
           "positive_override_template": "见一约 [__]mm 游离体嵌顿于内/外侧胫股关节间隙或髁间窝前部（解释临床关节交锁）。",
           "positive_impression_addition": "伴游离体嵌顿于关节间隙"
-        },
-        {
-          "id": "pn_sc_gout",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "popliteal_soft_tissue",
-          "clinical_intent": "鉴别痛风石钙化结节",
-          "label": "关节外肌腱及皮下无痛风石钙化沉积",
-          "negative_text_standard": "关节外肌腱、韧带及皮下软组织未见明确痛风石样云雾状钙化结节。",
-          "negative_text_concise": "关节外未见痛风石沉积。",
-          "positive_override_template": "关节外肌腱及皮下亦见痛风石沉积伴骨侵蚀，倾向痛风性关节炎。",
-          "positive_impression_addition": "注意鉴别痛风性关节炎"
         }
       ],
       "impression_rules": {
         "guideline_ref": "Milgram 滑膜软骨瘤病分期及 CT/MRI 诊断规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议骨科评估关节镜下游离体摘除及病变滑膜清理术，并送病理明确诊断。"
+        "recommendation": "请结合临床实际，必要时进一步检查或随访复查。"
       }
     },
     {
@@ -1802,42 +1434,6 @@
           "positive_impression_addition": "合并髌韧带部分/完全撕裂"
         },
         {
-          "id": "pn_hoffa_osgood",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "bones_marrow",
-          "clinical_intent": "青少年/运动人群鉴别：胫骨结节骨软骨炎（Osgood-Schlatter）或 Sinding-Larsen-Johansson 病",
-          "label": "胫骨结节及髌骨下极无碎裂及明显骨髓水肿",
-          "negative_text_standard": "胫骨结节及髌骨下极骨皮质光整，未见骨骺碎裂及明显骨髓水肿（不支持典型 Osgood-Schlatter 病）。",
-          "negative_text_concise": "胫骨结节及髌骨下极未见骨碎裂。",
-          "positive_override_template": "胫骨结节见骨块碎裂伴明显骨髓水肿及远端髌腱增粗，符合胫骨结节骨软骨炎（Osgood-Schlatter 病）。",
-          "positive_impression_addition": "伴胫骨结节骨软骨炎（Osgood-Schlatter 病）"
-        },
-        {
-          "id": "pn_hoffa_bursa",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "extensor_tendons",
-          "clinical_intent": "排除髌下深/浅滑囊脓肿或感染性滑囊炎",
-          "label": "髌下深/浅滑囊未见明显积脓及感染征象",
-          "negative_text_standard": "髌下深、浅滑囊未见明显扩张积液及厚壁强化感染征象。",
-          "negative_text_concise": "髌下深浅滑囊未见明显积液感染。",
-          "positive_override_template": "髌下深滑囊显著扩张积液伴囊壁增厚，提示合并髌下深滑囊炎。",
-          "positive_impression_addition": "合并髌下深滑囊炎"
-        },
-        {
-          "id": "pn_hoffa_tumor",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "extensor_tendons",
-          "clinical_intent": "鉴别 Hoffa 脂肪垫局限型腱鞘巨细胞瘤或脂肪垫软骨瘤",
-          "label": "髌下脂肪垫内无明确边界清晰实性肿块或钙化骨化块",
-          "negative_text_standard": "髌下脂肪垫内未见明确边界清晰之实性软组织肿块（排除局限型腱鞘巨细胞瘤）及骨化性软骨瘤。",
-          "negative_text_concise": "脂肪垫内未见实性肿块及骨化结节。",
-          "positive_override_template": "髌下脂肪垫内见境界清晰低信号实性结节（约 [__]mm），需鉴别局限型腱鞘巨细胞瘤或 Hoffa 病骨化期。",
-          "positive_impression_addition": "髌下脂肪垫内见实性结节，腱鞘巨细胞瘤待排"
-        },
-        {
           "id": "pn_hoffa_meniscus",
           "group": "differential",
           "group_label": "鉴别诊断排除",
@@ -1854,7 +1450,7 @@
         "guideline_ref": "前膝痛伸膝装置及 Hoffa 脂肪垫 MRI 诊断规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{prelim_dx}。",
-        "recommendation": "建议减少跳跃及剧烈伸膝负荷，运动医学/康复科指导离心肌力训练及物理治疗。"
+        "recommendation": "请结合临床实际及查体，必要时随访复查。"
       }
     },
     {
@@ -1920,8 +1516,8 @@
           "group_label": "良恶性核心鉴别排除",
           "target_module": "bones_marrow",
           "clinical_intent": "必排恶性骨肉瘤/软骨肉瘤核心侵袭征象",
-          "label": "无虫蚀样骨皮质破坏及恶性骨膜反应（Codman 三角/日光放射）",
-          "negative_text_standard": "病变周围骨皮质未见明显虫蚀样、渗透样侵袭破坏，未见 Codman 三角、葱皮样或日光放射状恶性骨膜反应。",
+          "label": "无虫蚀样骨皮质破坏及恶性骨膜反应",
+          "negative_text_standard": "未见侵袭性骨皮质破坏及恶性骨膜反应。",
           "negative_text_concise": "未见侵袭性骨皮质破坏及恶性骨膜反应。",
           "positive_override_template": "见明显虫蚀样骨皮质破坏及 Codman 三角/日光放射状恶性骨膜反应，高度警惕恶性骨肿瘤（如骨肉瘤）。",
           "positive_impression_addition": "伴侵袭性骨破坏及恶性骨膜反应，高度警惕恶性骨肿瘤"
@@ -1939,18 +1535,6 @@
           "positive_impression_addition": "伴周围软组织肿块形成及神经血管受累风险"
         },
         {
-          "id": "pn_tumor_cap",
-          "group": "differential",
-          "group_label": "良恶性鉴别排除",
-          "target_module": "bones_marrow",
-          "clinical_intent": "骨软骨瘤必排恶变指标：成人软骨帽厚度 < 15mm",
-          "label": "无异常增厚软骨帽（< 15mm）及继发滑囊炎恶变征象",
-          "negative_text_standard": "表面未见明显不规则分叶状增厚软骨帽（厚度 < 15mm），周围未见明显继发滑囊积液及恶性软骨钙化扩散。",
-          "negative_text_concise": "未见异常增厚软骨帽及恶变征象。",
-          "positive_override_template": "表面软骨帽明显不规则增厚（最大厚约 [__]mm，> 15–20mm）伴周围水肿，高度警惕继发软骨肉瘤恶变。",
-          "positive_impression_addition": "软骨帽明显增厚（>15mm），高度警惕软骨肉瘤恶变"
-        },
-        {
           "id": "pn_tumor_fx",
           "group": "staging",
           "group_label": "并发症排除",
@@ -1961,61 +1545,108 @@
           "negative_text_concise": "未见合并病理性骨折。",
           "positive_override_template": "病灶区/蒂部见低信号骨折线伴周围出血水肿，提示合并病理性骨折。",
           "positive_impression_addition": "合并病理性骨折"
-        },
-        {
-          "id": "pn_tumor_skip",
-          "group": "staging",
-          "group_label": "分期排查",
-          "target_module": "bones_marrow",
-          "clinical_intent": "排除同一长骨内跳跃转移灶（Skip Metastasis）及关节腔侵犯",
-          "label": "扫描野其余髓腔未见跳跃病灶，未累及关节腔",
-          "negative_text_standard": "扫描野内骨干其余髓腔信号/密度均匀，未见明确跳跃病灶，病灶未突破关节面累及关节腔。",
-          "negative_text_concise": "未见跳跃病灶及关节腔侵犯。",
-          "positive_override_template": "同侧骨干髓腔内另见异常结节灶（跳跃病灶待排）/病灶突破关节面累及关节腔。",
-          "positive_impression_addition": "伴疑似跳跃病灶/关节腔侵犯"
         }
       ],
       "impression_rules": {
         "guideline_ref": "Bone-RADS 骨肿瘤影像评估规范 / WHO 骨与软组织肿瘤分类",
         "exclude_negative_in_impression": true,
         "primary_template": "{side}{location}{prelim_dx}（约{size_mm}）。",
-        "recommendation": "建议骨肿瘤专科结合 X 线、CT 及/或增强 MRI 综合评估，必要时定期随访或穿刺活检明确病理。"
+        "recommendation": "请结合临床实际，必要时行增强检查或进一步明确。"
       }
     }
   ],
   "preset_combos": [
     {
-      "label": "不幸三联征（ACL+半月板+MCL）",
-      "protocol": "mri_plain",
+      "label": "主治模板：左膝髁间嵴骨折 + ACL损伤 + 内侧半月板III级 + 积液",
       "context": {
-        "side": "右膝"
+        "side": "左膝"
       },
+      "protocol": "mri_plain",
+      "include_normal_base": false,
       "disease_ids": [
+        "tibial_plateau_fracture",
         "acl_tear",
-        "meniscal_tear",
-        "collateral_ligament_injury"
-      ]
+        "meniscal_tear"
+      ],
+      "incidentals": [
+        "inc_large_effusion"
+      ],
+      "slot_overrides": {
+        "tibial_plateau_fracture": {
+          "location": "胫骨髁间嵴",
+          "displacement": "断端对位尚可",
+          "prelim_dx": "骨折"
+        },
+        "acl_tear": {
+          "tear_grade": "肿胀增粗",
+          "bone_bruise": "",
+          "prelim_dx": "I–II 度损伤"
+        },
+        "meniscal_tear": {
+          "location": [
+            "内侧半月板体部",
+            "内侧半月板后角"
+          ],
+          "tear_pattern": "小条片状PD信号增高影抵达下关节面",
+          "associated": "",
+          "prelim_dx": "III 级信号"
+        }
+      }
     },
     {
-      "label": "骨关节炎 + 腘窝囊肿",
-      "protocol": "mri_plain",
+      "label": "内侧 + 外侧半月板联合损伤（多选演示）",
       "context": {
         "side": "右膝"
       },
+      "protocol": "mri_plain",
+      "include_normal_base": false,
+      "disease_ids": [
+        "meniscal_tear"
+      ],
+      "incidentals": [
+        "inc_small_effusion"
+      ],
+      "slot_overrides": {
+        "meniscal_tear": {
+          "location": [
+            "内侧半月板后角",
+            "外侧半月板前角",
+            "外侧半月板体部"
+          ],
+          "tear_pattern": "线状高信号影贯穿上、下关节面",
+          "associated": "伴半月板轻度外突",
+          "prelim_dx": "III 级信号"
+        }
+      }
+    },
+    {
+      "label": "骨关节炎 + 半月板退变 + 腘窝囊肿",
+      "context": {
+        "side": "右膝"
+      },
+      "protocol": "mri_plain",
+      "include_normal_base": false,
       "disease_ids": [
         "knee_osteoarthritis",
+        "meniscal_tear",
         "baker_cyst"
-      ]
-    },
-    {
-      "label": "CT 胫骨平台骨折",
-      "protocol": "ct_plain_3d",
-      "context": {
-        "side": "右膝"
-      },
-      "disease_ids": [
-        "tibial_plateau_fracture"
-      ]
+      ],
+      "slot_overrides": {
+        "knee_osteoarthritis": {
+          "compartment": [
+            "内侧胫股间室",
+            "髌股间室"
+          ]
+        },
+        "meniscal_tear": {
+          "location": [
+            "内侧半月板后角"
+          ],
+          "tear_pattern": "内部点条状PD高信号影，未及关节面",
+          "associated": "",
+          "prelim_dx": "II 级信号"
+        }
+      }
     }
   ]
 }

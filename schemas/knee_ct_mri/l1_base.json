@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "CT_MRI",
   "anatomy": "Knee",
   "display_name": "膝关节 CT / MRI 标准结构化底板 (L1)",
@@ -9,7 +9,7 @@
       "label": "膝关节 MRI 平扫",
       "modality_mode": "mri",
       "technique_text": "行{side}关节 MRI 矢状位、冠状位及轴位多序列平扫（含 T1WI、T2WI 及脂肪抑制 PDWI-FS 序列）。",
-      "normal_impression": "{side}关节 MRI 平扫未见明显异常。"
+      "normal_impression": "{side}关节MRI未见明显异常。"
     },
     "mri_enhanced": {
       "label": "膝关节 MRI 平扫 + 增强",
@@ -21,7 +21,7 @@
       "label": "膝关节 CT 平扫 + 三维重建",
       "modality_mode": "ct",
       "technique_text": "行{side}关节多层螺旋 CT 薄层容积平扫，并行骨窗/软组织窗多平面重组（MPR）及三维容积再现（VR）。",
-      "normal_impression": "{side}关节 CT 平扫及三维重建未见明显异常。"
+      "normal_impression": "{side}关节CT未见明显异常。"
     },
     "ct_mri_combined": {
       "label": "膝关节 CT + MRI 联合评估",
@@ -141,5 +141,7 @@
         }
       ]
     }
-  ]
+  ],
+  "default_include_normal_base": false,
+  "abnormal_opening_prefix": "{side}关节对位关系正常。"
 }

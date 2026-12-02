@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-RadDraft v2.0 统一校验与多形态发布构建脚本：
-1. 全面校验全部 5 大部位 × Top 15 = 75 个病种、375 条鉴别阴性及全部冲突/去重规则；
+RadDraft v2.1 统一校验与多形态发布构建脚本：
+1. 全面校验全部 5 大部位 × Top 15 = 75 个病种、精简核心鉴别阴性（每病种 2–3 条）、跨病种防冲突/去重规则，
+   以及「临床建议非处方化（不含治疗/手术/用药方案）」合规扫描；
 2. 生成 1 份全科 5 合 1 离线单文件（RadDraft_AllInOne_Demo.html）；
 3. 生成 5 份分部位独立离线单文件（方便微信定向发给不同亚专业医生）：
    - ChestCT_RadDraft_Demo.html
@@ -32,6 +33,16 @@ PREFERRED_ORDER = [
     "brain_ct_mri",
     "lumbar_mri",
     "upper_abdomen_ct_mri",
+]
+
+
+FORBIDDEN_TREATMENT_TERMS = [
+    "手术", "切除", "内固定", "抗感染", "祛痰", "抗凝", "溶栓", "放疗", "化疗",
+    "消融", "TACE", "引流", "活检", "支具", "戒烟", "锻炼", "补液", "禁食",
+    "卧床", "减压", "制动", "理疗", "止痛", "抗结核", "降颅压", "微骨折",
+    "缝合", "重建", "置换", "石膏", "取石", "ERCP", "TEVAR", "PVP", "PKP",
+    "用药", "治疗", "诊治", "干预", "抗生素", "糖皮质激素", "抗癫痫", "甘露醇",
+    "护肝", "抗病毒", "保胆", "穿刺",
 ]
 
 
@@ -71,8 +82,15 @@ def load_and_validate_all() -> tuple[dict, dict, list[str]]:
 
         for d in l2["diseases"]:
             assert d["primary_module"] in mod_ids, f"{uid}/{d['id']}: bad primary_module"
-            assert len(d["pertinent_negatives"]) == 5, f"{uid}/{d['id']}: expected 5 PNs"
+            assert 2 <= len(d["pertinent_negatives"]) <= 3, (
+                f"{uid}/{d['id']}: expected 2-3 concise core PNs, got {len(d['pertinent_negatives'])}"
+            )
             assert d["impression_rules"].get("exclude_negative_in_impression") is True, f"{uid}/{d['id']}: missing exclude_negative_in_impression"
+            rec_text = d["impression_rules"].get("recommendation", "")
+            for bad_term in FORBIDDEN_TREATMENT_TERMS:
+                assert bad_term not in rec_text, (
+                    f"{uid}/{d['id']}: recommendation contains prescriptive treatment term '{bad_term}': {rec_text}"
+                )
 
             allowed_keys = set(ctx_keys) | {"margin_summary"}
             for s in d["positive_slots"]:

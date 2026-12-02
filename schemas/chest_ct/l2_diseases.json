@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "CT",
   "anatomy": "Chest",
   "description": "胸部 CT Top 15 高频常见病与急诊病种结构化知识库（75 条鉴别阴性 + 跨病种防冲突/去重规则 + 纯阳性诊断印象）。",
@@ -12,63 +12,80 @@
   ],
   "incidental_library": [
     {
-      "id": "coronary_calc",
-      "label": "冠脉钙化",
-      "target_module": "heart_great_vessels",
-      "finding": "冠状动脉走行区见点条状高密度钙化影。",
-      "impression": "冠状动脉钙化，请结合临床心电图评估。"
-    },
-    {
-      "id": "aortic_athero",
-      "label": "主动脉硬化",
-      "target_module": "heart_great_vessels",
-      "finding": "主动脉壁见散在点片状钙化影。",
-      "impression": "主动脉粥样硬化改变。"
-    },
-    {
-      "id": "old_fibrosis",
-      "label": "少许慢性纤维灶",
+      "id": "inc_fibrosis",
+      "label": "双肺纤维灶",
       "target_module": "lung_parenchyma",
-      "finding": "另见双肺少许陈旧性纤维条索影。",
-      "impression": "双肺少许慢性纤维条索灶。"
+      "finding": "右肺中叶及左肺上叶下舌段/两肺下叶分别见纤维条索影。",
+      "impression": "双肺纤维灶"
     },
     {
-      "id": "fatty_liver",
-      "label": "扫描野脂肪肝提示",
+      "id": "inc_coronary_calc",
+      "label": "主动脉及冠脉粥样硬化",
+      "target_module": "heart_great_vessels",
+      "finding": "主动脉及冠状动脉管壁见点片状钙化样高密度影。",
+      "impression": "主动脉及冠状动脉粥样硬化"
+    },
+    {
+      "id": "inc_calcified_nodule",
+      "label": "陈旧钙化灶",
+      "target_module": "lung_parenchyma",
+      "finding": "肺内另见散在点状高密度钙化灶。",
+      "impression": "肺内陈旧钙化灶"
+    },
+    {
+      "id": "inc_fatty_liver",
+      "label": "脂肪肝",
       "target_module": "upper_abdomen",
-      "finding": "扫描野内所见肝脏实质密度减低，提示脂肪肝可能。",
-      "impression": "脂肪肝可能，建议腹部超声进一步评估。"
+      "finding": "扫描野内肝脏实质密度弥漫性减低。",
+      "impression": "脂肪肝可能"
     },
     {
-      "id": "spine_degen",
-      "label": "胸椎退行性变",
-      "target_module": "thoracic_cage",
-      "finding": "胸椎椎体边缘见轻度骨质增生，呈退行性改变。",
-      "impression": "胸椎退行性变。"
+      "id": "inc_liver_cyst",
+      "label": "肝囊肿",
+      "target_module": "upper_abdomen",
+      "finding": "扫描野内肝实质见小类圆形低密度灶，边界清晰。",
+      "impression": "肝囊肿可能"
     }
   ],
   "preset_combos": [
     {
-      "label": "高危肺结节 + COPD 肺气肿",
+      "label": "主治模板：双肺多发小结节 + 纤维灶 + 动脉粥样硬化",
       "protocol": "plain",
+      "include_normal_base": true,
+      "disease_ids": [
+        "lung_nodule_suspicious_ca"
+      ],
+      "incidentals": [
+        "inc_fibrosis",
+        "inc_coronary_calc"
+      ],
+      "slot_overrides": {
+        "lung_nodule_suspicious_ca": {
+          "location": "双肺多发",
+          "size_mm": "4mm",
+          "density_type": "小结节",
+          "margin_signs": "边界尚清",
+          "internal_signs": "",
+          "prelim_dx": "建议年度复查"
+        }
+      }
+    },
+    {
+      "label": "高危肺结节 + 肺气肿（自动屏蔽冲突阴性）",
+      "protocol": "plain",
+      "include_normal_base": false,
       "disease_ids": [
         "lung_nodule_suspicious_ca",
         "copd_emphysema_bullae"
       ]
     },
     {
-      "label": "肺炎 + 胸腔积液",
+      "label": "肺炎 + 胸腔积液（急诊合并）",
       "protocol": "plain",
+      "include_normal_base": false,
       "disease_ids": [
         "pulmonary_infection_pneumonia",
         "pleural_effusion"
-      ]
-    },
-    {
-      "label": "急诊 CTPA：肺动脉栓塞",
-      "protocol": "ctpa",
-      "disease_ids": [
-        "pulmonary_embolism"
       ]
     }
   ],
@@ -85,9 +102,6 @@
     "pn_copd_pneumothorax": [
       "pneumothorax"
     ],
-    "pn_copd_cpfe_diff": [
-      "ild_uip"
-    ],
     "pn_ca_tb_diff": [
       "pulmonary_tuberculosis",
       "pulmonary_infection_pneumonia"
@@ -102,9 +116,6 @@
     "pn_met_pleura_bone": [
       "pleural_effusion"
     ],
-    "pn_pneu_tb_diff": [
-      "pulmonary_tuberculosis"
-    ],
     "pn_pneu_obstructive_ca": [
       "central_lung_cancer"
     ],
@@ -118,15 +129,6 @@
       "lung_nodule_suspicious_ca",
       "central_lung_cancer"
     ],
-    "pn_tb_fungus_diff": [
-      "pulmonary_fungal"
-    ],
-    "pn_tb_ntm_diff": [
-      "bronchiectasis_infection"
-    ],
-    "pn_bronch_ild_diff": [
-      "ild_uip"
-    ],
     "pn_bronch_obstruction": [
       "central_lung_cancer"
     ],
@@ -137,16 +139,10 @@
       "lung_nodule_suspicious_ca",
       "central_lung_cancer"
     ],
-    "pn_abs_tb": [
-      "pulmonary_tuberculosis"
-    ],
     "pn_fun_ca": [
       "lung_nodule_suspicious_ca",
       "central_lung_cancer",
       "pulmonary_metastases"
-    ],
-    "pn_fun_tb": [
-      "pulmonary_tuberculosis"
     ],
     "pn_fun_pleura": [
       "pleural_effusion",
@@ -171,14 +167,8 @@
     "pn_pe_dissection": [
       "aortic_dissection"
     ],
-    "pn_pe_pleura": [
-      "pleural_effusion"
-    ],
     "pn_med_pleura_drop": [
       "pleural_effusion"
-    ],
-    "pn_ad_pe": [
-      "pulmonary_embolism"
     ],
     "pn_ad_hemothorax": [
       "pleural_effusion"
@@ -190,29 +180,24 @@
     "pn_met_pleura_bone": "pleura_effusion",
     "pn_pneu_effusion": "pleura_effusion",
     "pn_fun_pleura": "pleura_effusion",
-    "pn_pe_pleura": "pleura_effusion",
     "pn_med_pleura_drop": "pleura_effusion",
     "pn_ca_lymph_nodes": "mediastinal_nodes",
     "pn_clc_nodes": "mediastinal_nodes",
     "pn_met_nodes": "mediastinal_nodes",
     "pn_tb_node_pleura": "mediastinal_nodes",
     "pn_fun_nodes": "mediastinal_nodes",
-    "pn_copd_pah": "pah_heart",
-    "pn_bronch_pah": "pah_heart",
-    "pn_ild_pah": "pah_heart",
     "pn_pneu_obstructive_ca": "trachea_airway",
     "pn_tb_endobronchial": "trachea_airway",
     "pn_bronch_obstruction": "trachea_airway",
     "pn_abs_bronchus": "trachea_airway",
     "pn_med_airway": "trachea_airway",
-    "pn_tb_fungus_diff": "aspergilloma",
     "pn_bronch_aspergilloma": "aspergilloma"
   },
   "diseases": [
     {
       "id": "lung_nodule_suspicious_ca",
       "name": "孤立性肺结节 / 拟诊早期肺癌",
-      "short_name": "高危肺结节 / 肺癌",
+      "short_name": "肺结节 / 肺癌",
       "category": "肿瘤与结节",
       "keywords": [
         "结节",
@@ -229,7 +214,10 @@
         "分叶",
         "毛刺",
         "占位",
-        "肿块"
+        "肿块",
+        "多发小结节",
+        "双肺多发结节",
+        "小结节"
       ],
       "demo_input": "右肺上叶尖段 16mm 混杂磨玻璃结节，分叶、短毛刺、胸膜牵拉，内见小空泡征，初步考虑浸润性腺癌可能",
       "primary_module": "lung_parenchyma",
@@ -239,7 +227,14 @@
           "label": "解剖部位（肺叶/肺段）",
           "placeholder": "如：右肺上叶尖段",
           "required": true,
-          "default_empty": "[__肺叶/肺段]"
+          "default_empty": "[__肺叶/肺段]",
+          "options": [
+            "双肺多发",
+            "右肺上叶尖段",
+            "右肺下叶背段",
+            "左肺上叶前段",
+            "左肺下叶外基底段"
+          ]
         },
         {
           "key": "size_mm",
@@ -253,9 +248,10 @@
           "label": "密度类型",
           "placeholder": "纯磨玻璃 / 混杂磨玻璃 / 实性",
           "options": [
-            "混杂磨玻璃密度",
-            "纯磨玻璃密度",
-            "实性密度"
+            "小结节",
+            "混合磨玻璃（mGGN）",
+            "纯磨玻璃（pGGN）",
+            "实性"
           ],
           "required": true,
           "default_empty": "[__密度]"
@@ -265,7 +261,13 @@
           "label": "边缘与邻近征象",
           "placeholder": "如：浅分叶、短毛刺、邻近胸膜牵拉凹陷",
           "required": false,
-          "default_empty": "边界尚清，边缘欠光整"
+          "default_empty": "",
+          "options": [
+            "边界尚清",
+            "边缘分叶并毛刺",
+            "伴胸膜凹陷征",
+            "边界欠清"
+          ]
         },
         {
           "key": "internal_signs",
@@ -282,7 +284,7 @@
           "default_empty": "恶性肿瘤性病变（早期肺癌）可能"
         }
       ],
-      "findings_template": "{location}见一{density_type}结节影，最大径约{size_mm}，{margin_signs}{internal_signs_clause}。",
+      "findings_template": "{location}见{density_type}影，较大者最大径约{size_mm}{margin_signs_clause}{internal_signs_clause}。",
       "pertinent_negatives": [
         {
           "id": "pn_ca_tb_diff",
@@ -295,30 +297,6 @@
           "negative_text_concise": "周围未见卫星灶及炎性渗出。",
           "positive_override_template": "病灶周围可见多发细小卫星灶/树芽征及少许渗出影（提示炎性肉芽肿或结核需纳入重点鉴别）。",
           "positive_impression_addition": "周围伴卫星灶/渗出，炎性肉芽肿或结核不能完全除外"
-        },
-        {
-          "id": "pn_ca_hamartoma_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别肺错构瘤 / 陈旧良性钙化结节",
-          "label": "病灶内无良性钙化及脂肪密度",
-          "negative_text_standard": "病灶内部未见明确爆米花样、层状或弥漫性良性钙化，亦未见明确脂肪密度影。",
-          "negative_text_concise": "病灶内未见良性钙化及脂肪密度影。",
-          "positive_override_template": "病灶内可见爆米花样钙化及/或负 CT 值脂肪密度影（倾向良性错构瘤表现）。",
-          "positive_impression_addition": "病灶内含良性钙化/脂肪成分，优先考虑良性病变（错构瘤可能）"
-        },
-        {
-          "id": "pn_ca_cavity_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "排除阻塞性肺不张及坏死空洞",
-          "label": "无明显远端阻塞性肺炎及空洞液平",
-          "negative_text_standard": "病灶内未见明显坏死空洞及气液平面，远端未见明确阻塞性肺炎或肺不张。",
-          "negative_text_concise": "未见明显坏死空洞及远端阻塞性改变。",
-          "positive_override_template": "病灶内可见偏心性不规则空洞形成，或伴远端阻塞性肺炎/肺不张。",
-          "positive_impression_addition": "伴病灶内空洞/远端阻塞性改变"
         },
         {
           "id": "pn_ca_lymph_nodes",
@@ -339,7 +317,7 @@
           "target_module": "pleura",
           "clinical_intent": "M 分期初筛（排除胸膜转移、胸水及骨/肾上腺转移）",
           "label": "无胸膜结节状增厚、胸腔积液及骨质破坏",
-          "negative_text_standard": "双侧胸膜未见明显结节状增厚，双侧胸膜腔未见明显积液；扫描野内胸廓骨质及双侧肾上腺区未见明确转移征象。",
+          "negative_text_standard": "未见胸膜结节、胸腔积液及扫描野内明确骨/肾上腺转移征象。",
           "negative_text_concise": "未见胸膜结节、胸腔积液及扫描野内明确骨/肾上腺转移征象。",
           "positive_override_template": "同侧胸膜可见多发结节状增厚伴 [__] 量胸腔积液，胸膜转移待排。",
           "positive_impression_addition": "伴胸膜结节增厚及胸腔积液，警惕胸膜转移"
@@ -347,8 +325,8 @@
       ],
       "impression_rules": {
         "guideline_ref": "中华医学会《肺结节诊治中国专家共识》 / Lung-RADS / Fleischner 指南",
-        "primary_template": "{location}{density_type}结节（大小约{size_mm}），伴{margin_summary}，考虑{prelim_dx}。",
-        "recommendation": "建议结合临床及既往影像对比，必要时行胸部薄层增强 CT、PET-CT 或胸外科/呼吸科多学科（MDT）评估。",
+        "primary_template": "{location}{density_type}（较大者约{size_mm}），{prelim_dx}",
+        "recommendation": "请结合临床实际及既往影像资料对比，必要时年度或短期随访复查、进一步检查。",
         "exclude_negative_in_impression": true
       },
       "modality_hint": "CT",
@@ -425,30 +403,6 @@
           "positive_impression_addition": "相应支气管狭窄/截断，阻塞性肺炎待排，建议抗炎后复查并行支气管镜检查"
         },
         {
-          "id": "pn_pneu_tb_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别继发性肺结核",
-          "label": "好发部位无空洞、钙化及典型树芽征播散",
-          "negative_text_standard": "双肺上叶尖后段及下叶背段未见明确厚壁空洞、陈旧钙化灶及典型沿气道分布之“树芽征”播散。",
-          "negative_text_concise": "未见明确空洞、钙化及典型树芽征播散。",
-          "positive_override_template": "双肺上叶/背段伴多发“树芽征”及空洞影，需重点鉴别肺结核。",
-          "positive_impression_addition": "伴树芽征/空洞，肺结核待排"
-        },
-        {
-          "id": "pn_pneu_edema_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "鉴别心源性肺水肿",
-          "label": "无心影增大、肺门蝶翼征及小叶间隔弥漫增厚",
-          "negative_text_standard": "心影大小正常，双肺门血管无明显增粗模糊，未见对称性“蝶翼征”及小叶间隔弥漫性光滑增厚。",
-          "negative_text_concise": "心影不大，未见心源性肺水肿典型征象。",
-          "positive_override_template": "心影增大，双肺对称性肺门旁渗出伴小叶间隔光滑增厚，需鉴别或合并心源性肺水肿。",
-          "positive_impression_addition": "伴心影增大及间质肺水肿征象，请结合心功能评估"
-        },
-        {
           "id": "pn_pneu_abscess",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -476,7 +430,7 @@
       "impression_rules": {
         "guideline_ref": "中国成人社区获得性肺炎（CAP）诊断和治疗指南",
         "primary_template": "{location}感染性病变，考虑{prelim_dx}。",
-        "recommendation": "建议结合临床症状、实验室病原学检查抗感染治疗，并于治疗后 4–6 周复查胸部 CT 观察病灶吸收情况（以彻底排除隐匿性基础病变）。",
+        "recommendation": "请结合临床症状及相关实验室检查，必要时随访复查。",
         "exclude_negative_in_impression": true
       },
       "modality_hint": "CT",
@@ -550,30 +504,6 @@
           "positive_impression_addition": "局部形态欠典型，需鉴别肺部恶性肿瘤"
         },
         {
-          "id": "pn_tb_fungus_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别合并曲霉菌球（真菌定植）",
-          "label": "病灶/空洞内无软组织球影及空气半月征",
-          "negative_text_standard": "病变内未见明确类圆形可移动软组织球影及典型“空气半月征”。",
-          "negative_text_concise": "未见曲霉菌球及空气半月征。",
-          "positive_override_template": "空洞内可见类圆形软组织球影及“空气半月征”，提示合并曲霉菌球定植可能。",
-          "positive_impression_addition": "空洞内见空气半月征，提示合并曲霉菌球可能"
-        },
-        {
-          "id": "pn_tb_ntm_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别非结核分枝杆菌肺病 (NTM)",
-          "label": "右肺中叶及左肺舌段无明显支扩伴多发结节",
-          "negative_text_standard": "右肺中叶及左肺舌段支气管未见明显柱状/囊状扩张伴多发微结节（不支持典型 NTM 结节-支扩型表现）。",
-          "negative_text_concise": "中叶及舌段未见明显支扩伴多发结节。",
-          "positive_override_template": "右肺中叶及左肺舌段见明显支气管扩张伴多发结节及树芽征，需重点鉴别非结核分枝杆菌（NTM）肺病。",
-          "positive_impression_addition": "中叶/舌段支扩结节明显，注意鉴别 NTM 肺病"
-        },
-        {
           "id": "pn_tb_endobronchial",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -601,7 +531,7 @@
       "impression_rules": {
         "guideline_ref": "WS 288-2017《肺结核诊断》及胸部影像活动性评估规范",
         "primary_template": "{location}多形性病变，考虑{prelim_dx}。",
-        "recommendation": "建议结合临床症状、痰抗酸染色/GeneXpert、T-SPOT 等病原学检查明确诊断及活动性评估，必要时专科诊治并动态复查。",
+        "recommendation": "请结合临床实际及相关病原学检查，必要时动态复查。",
         "exclude_negative_in_impression": true
       },
       "modality_hint": "CT",
@@ -662,30 +592,6 @@
       "findings_template": "{location}多发支气管呈{dilation_type}，{infection_signs}。",
       "pertinent_negatives": [
         {
-          "id": "pn_bronch_ild_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别间质性肺纤维化（蜂窝肺）/ 肺囊肿",
-          "label": "病变沿支气管走行，无典型胸膜下蜂窝肺",
-          "negative_text_standard": "异常囊管状影沿支气管血管束分布并与近端支气管相延续，双肺胸膜下未见典型多层蜂窝状改变及弥漫网格纤维化。",
-          "negative_text_concise": "未见胸膜下典型蜂窝肺及弥漫间质纤维化。",
-          "positive_override_template": "双肺胸膜下见广泛网格影及多层蜂窝肺改变，提示牵拉性支气管扩张继发于间质性肺纤维化。",
-          "positive_impression_addition": "伴间质性肺纤维化/蜂窝肺改变，考虑牵拉性支扩"
-        },
-        {
-          "id": "pn_bronch_abpa_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别变应性支气管肺曲霉病 (ABPA)",
-          "label": "双肺上叶中央无高密度黏液栓（指套征）",
-          "negative_text_standard": "双肺上叶中央型支气管未见明显囊状扩张伴高密度黏液栓充填（未见典型“指套征”）。",
-          "negative_text_concise": "未见上叶中央高密度黏液栓（指套征）。",
-          "positive_override_template": "双肺上叶中央支气管显著扩张并见高密度黏液栓呈“指套征”，高度提示 ABPA 可能。",
-          "positive_impression_addition": "伴中央型支扩及高密度黏液栓（指套征），警惕 ABPA"
-        },
-        {
           "id": "pn_bronch_obstruction",
           "group": "differential",
           "group_label": "鉴别诊断排除",
@@ -708,24 +614,12 @@
           "negative_text_concise": "囊腔内未见曲霉菌球，未见肺脓肿形成。",
           "positive_override_template": "局部囊状扩张腔内见软组织结节及空气半月征，警惕继发曲霉菌球定植。",
           "positive_impression_addition": "扩张囊腔内警惕合并曲霉菌球"
-        },
-        {
-          "id": "pn_bronch_pah",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "排除慢性缺氧继发肺动脉高压",
-          "label": "主肺动脉未见明显增宽及右心增大",
-          "negative_text_standard": "主肺动脉及左右肺动脉管径正常（主肺动脉/升主动脉径比 < 1），右心未见明显增大。",
-          "negative_text_concise": "肺动脉未见增宽，心影不大。",
-          "positive_override_template": "主肺动脉明显增宽（约 [__]mm），主肺动脉/升主动脉径比 > 1，提示肺动脉高压可能。",
-          "positive_impression_addition": "伴肺动脉增宽，提示肺动脉高压可能"
         }
       ],
       "impression_rules": {
         "guideline_ref": "中国成人支气管扩张症诊断与治疗专家共识",
         "primary_template": "{location}{prelim_dx}。",
-        "recommendation": "建议结合临床咳嗽、咳痰及咯血史抗感染、祛痰治疗；若反复咯血必要时行支气管动脉 CTA 评估。",
+        "recommendation": "请结合临床病史及相关检查，必要时随访复查。",
         "exclude_negative_in_impression": true
       },
       "modality_hint": "CT",
@@ -799,18 +693,6 @@
           "positive_impression_addition": "合并 [__] 侧自发性气胸（肺压缩约 [__]%），请临床急诊处理"
         },
         {
-          "id": "pn_copd_pah",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "评估肺动脉高压与慢性肺源性心脏病",
-          "label": "主肺动脉未见明显增宽，右心室未见增大",
-          "negative_text_standard": "主肺动脉未见明显增宽（主肺动脉径/升主动脉径 < 1），右心室、右心房形态大小尚在正常范围，未见明确肺心病征象。",
-          "negative_text_concise": "主肺动脉未见增宽，无明确肺心病征象。",
-          "positive_override_template": "主肺动脉增宽（径约 [__]mm，大于同层面升主动脉径），伴右心房室增大，提示肺动脉高压及肺源性心脏病可能。",
-          "positive_impression_addition": "伴主肺动脉增宽及右心增大，提示肺动脉高压/肺心病可能"
-        },
-        {
           "id": "pn_copd_occult_ca",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -821,36 +703,12 @@
           "negative_text_concise": "肺气肿背景内未见明确结节占位及急性渗出。",
           "positive_override_template": "肺气肿背景内另见 [__] 肺 [__] mm 异常结节/实变影，警惕合并肺部肿瘤或急性感染。",
           "positive_impression_addition": "另见肺内异常结节/渗出影，需警惕合并肿瘤或急性加重期感染"
-        },
-        {
-          "id": "pn_copd_cystic_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别弥漫囊性肺疾病 (LAM / LCH)",
-          "label": "低密度影无明确囊壁，不支持 LAM/LCH 等囊性肺病",
-          "negative_text_standard": "肺内低密度区呈无壁肺气肿改变，未见双肺弥漫均匀分布、边界清晰的薄壁圆形真性囊腔（不支持 LAM/LCH 等囊性肺疾病）。",
-          "negative_text_concise": "低密度区无明确囊壁，不支持弥漫薄壁囊性肺疾病。",
-          "positive_override_template": "双肺见弥漫均匀分布的薄壁圆形真性囊腔，需重点鉴别淋巴管肌瘤病（LAM）或朗格汉斯细胞组织细胞增生症（LCH）。",
-          "positive_impression_addition": "双肺见弥漫薄壁囊腔，注意鉴别 LAM/LCH 等囊性肺疾病"
-        },
-        {
-          "id": "pn_copd_cpfe_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别肺气肿合并肺纤维化综合征 (CPFE)",
-          "label": "双肺下叶胸膜下无明显网格影及蜂窝肺",
-          "negative_text_standard": "双肺下叶胸膜下未见明显网格状影、牵拉性支气管扩张及蜂窝状肺改变（未见典型 CPFE 征象）。",
-          "negative_text_concise": "双肺下叶未见明显网格及蜂窝纤维化改变。",
-          "positive_override_template": "双肺下叶胸膜下伴明显网格影及蜂窝肺纤维化改变，符合肺气肿合并肺纤维化综合征（CPFE）表现。",
-          "positive_impression_addition": "双肺下叶伴间质纤维化，提示 CPFE 可能"
         }
       ],
       "impression_rules": {
         "guideline_ref": "GOLD 慢阻肺指南 / Fleischner 肺气肿影像分类共识",
         "primary_template": "{prelim_dx}。",
-        "recommendation": "建议结合肺功能检查（支气管舒张试验）明确气流受限程度及临床分级，戒烟并定期随访。",
+        "recommendation": "请结合临床实际及肺功能等相关检查，必要时定期复查。",
         "exclude_negative_in_impression": true
       },
       "modality_hint": "CT",
@@ -917,18 +775,6 @@
       "findings_template": "{location}见一不规则软组织肿块影，大小约{size_mm}，{bronchus_signs}。",
       "pertinent_negatives": [
         {
-          "id": "pn_clc_benign_obs",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "trachea_bronchi",
-          "clinical_intent": "鉴别气道异物/黏液栓/支气管结核",
-          "label": "腔内无高密度异物或游离黏液栓",
-          "negative_text_standard": "病变呈浸润性软组织密度伴管壁不规则增厚，腔内未见明确高密度异物影及典型游离黏液栓。",
-          "negative_text_concise": "未见高密度异物及单纯黏液栓。",
-          "positive_override_template": "腔内见高密度异物影或塑形黏液栓，阻塞性改变待排。",
-          "positive_impression_addition": "注意鉴别气道异物或黏液栓阻塞"
-        },
-        {
           "id": "pn_clc_vessel",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -963,25 +809,13 @@
           "negative_text_concise": "未见胸膜结节及胸腔积液。",
           "positive_override_template": "同侧胸膜见多发结节增厚伴 [__] 量胸腔积液，恶性胸膜转移待排。",
           "positive_impression_addition": "伴胸膜转移及胸腔积液待排"
-        },
-        {
-          "id": "pn_clc_distant",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "upper_abdomen",
-          "clinical_intent": "M1 远隔转移初筛（肝、肾上腺、骨）",
-          "label": "扫描野内胸廓骨质、肝脏及肾上腺未见明确转移",
-          "negative_text_standard": "扫描野内胸廓骨质未见溶骨/成骨性破坏，所见肝脏及双侧肾上腺未见明确转移结节。",
-          "negative_text_concise": "扫描野骨质及肾上腺/肝脏未见明确转移。",
-          "positive_override_template": "扫描野内见 [__] 骨质破坏或肾上腺/肝内转移结节。",
-          "positive_impression_addition": "伴扫描野骨/肾上腺/肝内疑似转移灶"
         }
       ],
       "impression_rules": {
         "guideline_ref": "IASLC 第 9 版肺癌 TNM 分期 CT 评估规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}占位性病变（约{size_mm}），伴远端阻塞性改变，考虑{prelim_dx}。",
-        "recommendation": "建议行胸部增强 CT、纤维支气管镜活检明确病理，并完善全身分期（脑 MRI / 骨扫描 / PET-CT）。"
+        "recommendation": "请结合临床实际，必要时进一步检查明确。"
       }
     },
     {
@@ -1041,42 +875,6 @@
       "findings_template": "{distribution}见{morphology}，较大者最大径约{size_mm}。",
       "pertinent_negatives": [
         {
-          "id": "pn_met_septic",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别血源性肺脓肿/感染性多发结节（Septic Emboli）",
-          "label": "结节内无明显厚壁空洞、气液平及周围大片磨玻璃晕征",
-          "negative_text_standard": "多发结节密度尚均匀，未见明确厚壁空洞、液平及广泛周围出血性磨玻璃晕征（不支持典型血源性感染栓塞）。",
-          "negative_text_concise": "结节未见明显空洞液平及广泛晕征。",
-          "positive_override_template": "部分结节伴空洞液平及明显晕征，需鉴别血源性感染栓塞或肉芽肿性血管炎。",
-          "positive_impression_addition": "部分结节伴空洞晕征，注意鉴别感染或血管炎"
-        },
-        {
-          "id": "pn_met_miliary_tb",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别血行播散型肺结核（粟粒大小均匀）",
-          "label": "结节大小不等，不支持均匀粟粒样血播结核",
-          "negative_text_standard": "病灶大小不一、边界锐利，非均匀一致 1–3mm 粟粒结节分布，未见树芽征。",
-          "negative_text_concise": "结节大小不一，不支持典型粟粒型肺结核。",
-          "positive_override_template": "双肺呈均匀一致粟粒状微结节，需重点鉴别急性血行播散型肺结核。",
-          "positive_impression_addition": "注意鉴别血行播散型肺结核"
-        },
-        {
-          "id": "pn_met_lymphangitis",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "排查合并癌性淋巴管炎（小叶间隔结节样增厚）",
-          "label": "双肺小叶间隔无明显结节状不规则增厚",
-          "negative_text_standard": "双肺支气管血管束及小叶间隔未见明显串珠样/结节状增厚（未见典型癌性淋巴管炎征象）。",
-          "negative_text_concise": "未见明显癌性淋巴管炎征象。",
-          "positive_override_template": "伴双肺小叶间隔串珠样不规则增厚，提示合并癌性淋巴管炎。",
-          "positive_impression_addition": "伴癌性淋巴管炎可能"
-        },
-        {
           "id": "pn_met_nodes",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -1105,7 +903,7 @@
         "guideline_ref": "实体瘤疗效评价标准（RECIST 1.1）靶病灶基线评估规范",
         "exclude_negative_in_impression": true,
         "primary_template": "双肺多发实性结节（较大者约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议结合原发肿瘤病史及既往胸部 CT 对比；若原发灶不明，建议行全身增强 CT 或 PET-CT 排查原发灶。"
+        "recommendation": "请结合临床病史及既往影像资料对比，必要时进一步检查。"
       }
     },
     {
@@ -1175,18 +973,6 @@
           "positive_impression_addition": "洞壁不规则见壁结节，警惕空洞型肺癌"
         },
         {
-          "id": "pn_abs_empyema",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "pleura",
-          "clinical_intent": "核心鉴别：包裹性脓胸（胸膜分裂征、与胸壁呈钝角）",
-          "label": "病变与胸壁呈锐角且无典型“胸膜分裂征”",
-          "negative_text_standard": "病灶主体位于肺实质内，与胸壁交角呈锐角，未见明显“胸膜分裂征”及大范围包裹性脓胸。",
-          "negative_text_concise": "未见明显胸膜分裂征及包裹性脓胸。",
-          "positive_override_template": "见典型“胸膜分裂征”及局部包裹性胸腔积液，考虑合并脓胸或以脓胸为主。",
-          "positive_impression_addition": "合并包裹性脓胸可能"
-        },
-        {
           "id": "pn_abs_bpf",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -1209,25 +995,13 @@
           "negative_text_concise": "近端支气管通畅，未见异物及占位阻塞。",
           "positive_override_template": "近端支气管见腔内占位/异物阻塞，考虑阻塞后继发肺脓肿。",
           "positive_impression_addition": "近端气道阻塞，阻塞性肺脓肿待排"
-        },
-        {
-          "id": "pn_abs_tb",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别干酪性肺结核空洞",
-          "label": "其余肺野未见典型多形性结核播散树芽征及钙化",
-          "negative_text_standard": "双肺其余区域未见典型多发树芽征、卫星灶及陈旧钙化灶。",
-          "negative_text_concise": "余肺未见明显结核播散征象。",
-          "positive_override_template": "双肺上叶伴多发树芽征及卫星灶，需鉴别干酪空洞型肺结核。",
-          "positive_impression_addition": "注意鉴别空洞型肺结核"
         }
       ],
       "impression_rules": {
         "guideline_ref": "中国成人肺脓肿及坏死性肺炎影像鉴别诊疗规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}空洞性病变伴气液平（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议结合发热、脓臭痰及病原学培养强效抗感染治疗并体位引流，治疗后复查胸部 CT 排除隐匿性肿瘤基础。"
+        "recommendation": "请结合临床实际及相关实验室检查，必要时短期复查对比。"
       }
     },
     {
@@ -1304,30 +1078,6 @@
           "positive_impression_addition": "形态欠典型，需鉴别肺部恶性肿瘤"
         },
         {
-          "id": "pn_fun_vessel",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "侵袭性曲霉/毛霉大咯血红线：排除大血管侵犯及假性动脉瘤",
-          "label": "邻近肺动脉分支未见明显包绕侵蚀（平扫初评）",
-          "negative_text_standard": "病灶未见紧贴并侵蚀肺门大血管及主动脉壁征象。",
-          "negative_text_concise": "未见邻近肺门大血管明显受侵。",
-          "positive_override_template": "病灶紧贴肺动脉分支，警惕血管侵袭致致命性大咯血，建议 CTA 评估。",
-          "positive_impression_addition": "病灶紧邻肺动脉，警惕大咯血风险"
-        },
-        {
-          "id": "pn_fun_tb",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别继发性肺结核",
-          "label": "未见典型上叶尖后段多形性纤维钙化及树芽播散",
-          "negative_text_standard": "双肺未见典型纤维条索、钙化灶及沿气道分布树芽征。",
-          "negative_text_concise": "未见典型肺结核多形性征象。",
-          "positive_override_template": "伴多发纤维钙化及树芽征，需鉴别或合并肺结核。",
-          "positive_impression_addition": "注意鉴别或合并肺结核"
-        },
-        {
           "id": "pn_fun_nodes",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -1356,7 +1106,7 @@
         "guideline_ref": "EORTC/MSGERC 侵袭性真菌病影像诊断标准",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}病变（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议结合免疫状态、血清 GM/G 试验、隐球菌荚膜抗原及支气管肺泡灌洗液（BALF）mNGS 明确病原学。"
+        "recommendation": "请结合临床免疫状态及相关病原学检查，必要时动态复查。"
       }
     },
     {
@@ -1421,7 +1171,7 @@
           "target_module": "lung_parenchyma",
           "clinical_intent": "急诊必排：IPF 急性加重（AE-IPF）或合并机会性感染",
           "label": "背景纤维化外未见新发大片弥漫性磨玻璃渗出及实变",
-          "negative_text_standard": "双肺纤维化区之外未见新发广泛大片磨玻璃影及实变渗出（不支持急性加重 AE-IPF 或合并重症肺炎）。",
+          "negative_text_standard": "未见明显急性加重（AE-IPF）大片磨玻璃渗出。",
           "negative_text_concise": "未见明显急性加重（AE-IPF）大片磨玻璃渗出。",
           "positive_override_template": "在慢性纤维化背景上新发双肺广泛磨玻璃影及实变，警惕 ILD 急性加重或合并感染。",
           "positive_impression_addition": "伴新发大片磨玻璃影，警惕 ILD 急性加重或合并感染"
@@ -1437,49 +1187,13 @@
           "negative_text_concise": "未见合并肺内明确占位结节。",
           "positive_override_template": "在纤维化背景内见 [__] 叶 [__] mm 异常实性结节/肿块，高度警惕合并肺癌。",
           "positive_impression_addition": "纤维化背景内见异常结节/肿块，肺癌待排"
-        },
-        {
-          "id": "pn_ild_hp_diff",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "鉴别慢性过敏性肺炎（HP）及结节病",
-          "label": "无明显空气潴留马赛克灌注及弥漫微结节",
-          "negative_text_standard": "双肺未见显著马赛克衰减/三密度征及沿淋巴管分布之多发微结节。",
-          "negative_text_concise": "未见显著马赛克灌注及淋巴管微结节。",
-          "positive_override_template": "伴明显马赛克衰减及小叶中心磨玻璃结节，需鉴别纤维化型过敏性肺炎（HP）。",
-          "positive_impression_addition": "注意鉴别纤维化型过敏性肺炎（HP）"
-        },
-        {
-          "id": "pn_ild_pah",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "评估肺纤维化继发肺动脉高压",
-          "label": "主肺动脉未见明显增宽及右心增大",
-          "negative_text_standard": "主肺动脉管径尚正常（主肺动脉/升主动脉径比 < 1），右心未见明显增大。",
-          "negative_text_concise": "主肺动脉未见明显增宽。",
-          "positive_override_template": "主肺动脉增宽伴右心增大，提示继发肺动脉高压。",
-          "positive_impression_addition": "伴肺动脉高压可能"
-        },
-        {
-          "id": "pn_ild_ctd",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "hilum_mediastinum",
-          "clinical_intent": "排查结缔组织病相关 ILD（如系统性硬化食管扩张）",
-          "label": "食管未见显著扩张积液，无心包积液及胸腔积液",
-          "negative_text_standard": "胸段食管未见明显扩张及液气平，心包及双侧胸膜腔未见明显积液。",
-          "negative_text_concise": "食管无明显扩张，心包及胸腔无积液。",
-          "positive_override_template": "伴胸段食管显著扩张积液/胸膜或心包积液，提示结缔组织病相关 ILD（CTD-ILD）可能。",
-          "positive_impression_addition": "伴食管扩张/浆膜腔积液，提示 CTD-ILD 可能"
         }
       ],
       "impression_rules": {
         "guideline_ref": "ATS/ERS/JRS/ALAT 特发性肺纤维化（IPF/UIP）HRCT 诊断指南",
         "exclude_negative_in_impression": true,
         "primary_template": "双肺{prelim_dx}。",
-        "recommendation": "建议呼吸科结合肺功能（DLCO）、风湿免疫自身抗体谱及职业暴露史进行多学科（MDD）病因诊断。"
+        "recommendation": "请结合临床病史、肺功能及相关实验室检查，必要时随访复查。"
       }
     },
     {
@@ -1547,7 +1261,7 @@
           "group_label": "分期与并发症排除",
           "target_module": "hilum_mediastinum",
           "clinical_intent": "急诊致命红线：排除张力性气胸（纵隔向健侧显著移位、膈肌低平）",
-          "label": "纵隔居中，未见向健侧显著移位（排除张力性气胸）",
+          "label": "纵隔居中，未见向健侧显著移位",
           "negative_text_standard": "纵隔居中，未见向健侧显著移位，同侧膈肌未见明显下移压平（不支持典型张力性气胸）。",
           "negative_text_concise": "纵隔居中，不支持张力性气胸。",
           "positive_override_template": "纵隔明显向健侧移位，同侧膈肌压平下移，高度提示张力性气胸，请临床立即紧急减压！",
@@ -1566,18 +1280,6 @@
           "positive_impression_addition": "合并血气胸/液气胸"
         },
         {
-          "id": "pn_ptx_mediastinum",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "hilum_mediastinum",
-          "clinical_intent": "排除合并纵隔气肿及胸壁皮下气肿",
-          "label": "未见纵隔气肿及胸壁皮下气肿",
-          "negative_text_standard": "纵隔内未见游离积气影，胸壁软组织未见明显皮下气肿。",
-          "negative_text_concise": "未见纵隔气肿及皮下气肿。",
-          "positive_override_template": "伴纵隔积气及/或胸壁广泛皮下气肿。",
-          "positive_impression_addition": "合并纵隔气肿/皮下气肿"
-        },
-        {
           "id": "pn_ptx_rib",
           "group": "differential",
           "group_label": "鉴别诊断排除",
@@ -1588,25 +1290,13 @@
           "negative_text_concise": "未见明确肋骨骨折。",
           "positive_override_template": "伴 [__] 侧第 [__] 肋骨骨折，考虑创伤性气胸。",
           "positive_impression_addition": "伴肋骨骨折（创伤性气胸）"
-        },
-        {
-          "id": "pn_ptx_cystic",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "lung_parenchyma",
-          "clinical_intent": "排除 LAM/LCH 弥漫囊性肺病或恶性肺病变继发气胸",
-          "label": "对侧及余肺实质未见弥漫薄壁囊腔及占位肿块",
-          "negative_text_standard": "双肺实质未见弥漫均匀分布薄壁真性囊腔（不支持 LAM/LCH），未见明确实性占位肿块。",
-          "negative_text_concise": "余肺未见弥漫囊性肺病及占位。",
-          "positive_override_template": "双肺见弥漫薄壁囊腔（警惕 LAM/LCH 继发气胸）。",
-          "positive_impression_addition": "双肺弥漫薄壁囊腔，注意鉴别 LAM/LCH"
         }
       ],
       "impression_rules": {
         "guideline_ref": "BTS / 中国自发性气胸诊治专家共识",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}（同侧肺压缩{compression}）。",
-        "recommendation": "建议胸外科/急诊科结合血氧及呼吸困难程度评估吸氧保守观察或胸腔闭式引流治疗。"
+        "recommendation": "请结合临床症状及体征，必要时动态复查观察变化。"
       }
     },
     {
@@ -1680,34 +1370,10 @@
           "target_module": "pleura",
           "clinical_intent": "核心鉴别：恶性胸膜转移/胸膜间皮瘤（胸膜结节状/环状增厚）",
           "label": "胸膜无不规则结节状增厚及纵隔胸膜受累",
-          "negative_text_standard": "壁层及脏层胸膜光滑无明显结节状增厚（<10mm），纵隔胸膜未见明显增厚受累（不支持典型恶性胸膜病变）。",
+          "negative_text_standard": "胸膜光滑，未见明显结节状恶性增厚。",
           "negative_text_concise": "胸膜光滑，未见明显结节状恶性增厚。",
           "positive_override_template": "胸膜呈不规则结节状或环状增厚并累及纵隔胸膜，高度警惕恶性胸膜转移或胸膜间皮瘤。",
           "positive_impression_addition": "伴胸膜结节状增厚，恶性胸膜病变待排"
-        },
-        {
-          "id": "pn_eff_empyema",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "pleura",
-          "clinical_intent": "鉴别包裹性脓胸（胸膜分裂征、腔内气体、胸膜外脂肪增厚）",
-          "label": "积液呈游离分布，无明显分隔包裹及胸膜外脂肪渗出",
-          "negative_text_standard": "积液呈游离重力分布，内部密度尚均匀，未见包裹分隔、胸膜分裂征及积气（不支持脓胸）。",
-          "negative_text_concise": "积液游离均匀，未见包裹脓胸征象。",
-          "positive_override_template": "呈包裹性积液伴“胸膜分裂征”及胸膜外脂肪增厚，考虑脓胸可能。",
-          "positive_impression_addition": "提示包裹性脓胸可能"
-        },
-        {
-          "id": "pn_eff_heart",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "鉴别心衰漏出液（心影增大、心包积液、小叶间隔增厚）",
-          "label": "心影大小正常，无心包积液及肺水肿征象",
-          "negative_text_standard": "心影形态大小未见明显增大，心包无积液，肺野未见心源性肺水肿表现。",
-          "negative_text_concise": "心影不大，未见心源性肺水肿及心包积液。",
-          "positive_override_template": "伴心影增大、心包积液及小叶间隔光滑增厚，考虑心功能不全漏出性积液可能。",
-          "positive_impression_addition": "伴心影增大/肺水肿，考虑心源性积液可能"
         },
         {
           "id": "pn_eff_lung_ca",
@@ -1720,25 +1386,13 @@
           "negative_text_concise": "双肺实质未见明确占位及大片炎症。",
           "positive_override_template": "肺实质内见异常占位肿块/实变影，考虑恶性或肺炎旁胸腔积液。",
           "positive_impression_addition": "肺内见异常占位/实变，注意排查病因"
-        },
-        {
-          "id": "pn_eff_abdomen",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "upper_abdomen",
-          "clinical_intent": "排查肝硬化腹水/膈下病变所致肝性胸水",
-          "label": "扫描野内肝脏及上腹部未见明确肝硬化腹水及脓肿",
-          "negative_text_standard": "扫描野内肝脏形态密度未见明显异常，未见明显腹水及膈下脓肿。",
-          "negative_text_concise": "扫描野上腹部未见明显腹水及膈下病变。",
-          "positive_override_template": "伴肝硬化及腹水征象（肝性胸水待排）。",
-          "positive_impression_addition": "伴肝硬化/腹水征象"
         }
       ],
       "impression_rules": {
         "guideline_ref": "胸腔积液 CT 良恶性及渗出/漏出液鉴别规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}。",
-        "recommendation": "建议结合临床病史、超声定位胸腔穿刺胸水生化/细胞学检查明确积液性质与病因。"
+        "recommendation": "请结合临床实际及相关检查进一步明确原因，必要时随访复查。"
       }
     },
     {
@@ -1794,8 +1448,8 @@
           "group_label": "分期与并发症排除",
           "target_module": "heart_great_vessels",
           "clinical_intent": "危险分层核心指标：排除右心室负荷过重（RV/LV > 1.0、室间隔变平/左移、对比剂反流下腔静脉）",
-          "label": "右心室未见明显增大（RV/LV < 1.0），室间隔无平直左移",
-          "negative_text_standard": "右心室形态大小尚在正常范围（轴位 RV/LV 径比 < 1.0），室间隔弧度正常无平直或向左心室膨隆，未见明显对比剂反流至下腔静脉及肝静脉。",
+          "label": "右心室未见明显增大",
+          "negative_text_standard": "RV/LV < 1.0，未见明显右心负荷增大征象。",
           "negative_text_concise": "RV/LV < 1.0，未见明显右心负荷增大征象。",
           "positive_override_template": "右心室明显增大（RV/LV > 1.0），室间隔平直/向左膨隆伴对比剂反流肝静脉，提示显著右心功能不全（中高危肺栓塞！）。",
           "positive_impression_addition": "伴右心室负荷增大征象（RV/LV>1.0，提示中高危 PE！）"
@@ -1823,37 +1477,13 @@
           "negative_text_concise": "胸主动脉未见夹层征象。",
           "positive_override_template": "胸主动脉见内膜片撕裂，合并主动脉夹层（危急值！）。",
           "positive_impression_addition": "合并主动脉夹层（危急值！）"
-        },
-        {
-          "id": "pn_pe_tumor_embolus",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "hilum_mediastinum",
-          "clinical_intent": "鉴别肺动脉肉瘤或纵隔占位外压",
-          "label": "充盈缺损无明显血管膨胀及异常强化（排除肺动脉肉瘤）",
-          "negative_text_standard": "肺动脉管腔未见局部膨胀性扩张及充盈缺损内异常强化，纵隔肺门未见软组织肿块压迫肺动脉。",
-          "negative_text_concise": "未见肺动脉肉瘤及纵隔占位压迫。",
-          "positive_override_template": "主肺动脉充盈缺损伴管腔膨胀及轻度强化，需鉴别肺动脉肉瘤。",
-          "positive_impression_addition": "注意鉴别肺动脉肉瘤或纵隔占位"
-        },
-        {
-          "id": "pn_pe_pleura",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "pleura",
-          "clinical_intent": "排除合并反应性胸腔积液及心包积液",
-          "label": "无明显胸腔积液及心包积液",
-          "negative_text_standard": "双侧胸膜腔及心包腔未见明显积液。",
-          "negative_text_concise": "无胸腔及心包积液。",
-          "positive_override_template": "伴少量/中量胸腔积液或心包积液。",
-          "positive_impression_addition": "伴胸腔/心包积液"
         }
       ],
       "impression_rules": {
         "guideline_ref": "ESC / 中国急性肺血栓栓塞症诊治指南 CTPA 危险分层规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{location}{prelim_dx}。",
-        "recommendation": "请急诊/呼吸科立即结合血流动力学、肌钙蛋白及 BNP 行危险分层抗凝/溶栓治疗，并完善双下肢深静脉超声排查 DVT 来源。"
+        "recommendation": "请结合临床实际及相关实验室检查，必要时动态复查。"
       }
     },
     {
@@ -1917,18 +1547,6 @@
       "findings_template": "{compartment}见一占位性病变，大小约{size_mm}，表现为{mass_features}。",
       "pertinent_negatives": [
         {
-          "id": "pn_med_teratoma",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "hilum_mediastinum",
-          "clinical_intent": "鉴别成熟畸胎瘤（脂肪/牙齿钙化）及胸骨后甲状腺肿",
-          "label": "瘤内未见脂肪/牙齿样钙化，与颈部甲状腺无延续",
-          "negative_text_standard": "肿块内部未见明确负 CT 值脂肪密度影及牙齿样钙化（不支持典型成熟畸胎瘤），上缘与颈部甲状腺分界清（排除胸骨后甲状腺肿）。",
-          "negative_text_concise": "未见脂肪钙化及与甲状腺延续。",
-          "positive_override_template": "肿块内见明确脂肪、液性及钙化混合成分（符合成熟畸胎瘤）/与甲状腺相连（胸骨后甲状腺肿）。",
-          "positive_impression_addition": "提示成熟畸胎瘤/胸骨后甲状腺肿可能"
-        },
-        {
           "id": "pn_med_vessel",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -1953,18 +1571,6 @@
           "positive_impression_addition": "伴胸膜种植转移待排"
         },
         {
-          "id": "pn_med_lymphoma",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "hilum_mediastinum",
-          "clinical_intent": "鉴别纵隔淋巴瘤（多区融合淋巴结）",
-          "label": "纵隔其余分区及腋窝未见多发融合肿大淋巴结",
-          "negative_text_standard": "纵隔其余分区、双肺门及扫描野腋窝未见多发融合肿大淋巴结（不支持典型多区淋巴瘤）。",
-          "negative_text_concise": "余纵隔及腋窝未见多发肿大淋巴结。",
-          "positive_override_template": "伴纵隔多区及双侧腋窝广泛融合肿大淋巴结，淋巴瘤待排。",
-          "positive_impression_addition": "伴多区淋巴结肿大，淋巴瘤待排"
-        },
-        {
           "id": "pn_med_airway",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -1981,7 +1587,7 @@
         "guideline_ref": "ITMIG 纵隔分区及胸腺肿瘤 Masaoka-Koga / TNM 分期规范",
         "exclude_negative_in_impression": true,
         "primary_template": "{compartment}占位性病变（约{size_mm}），考虑{prelim_dx}。",
-        "recommendation": "建议胸外科就诊，结合增强 CT/纵隔 MRI 及肿瘤标志物（AFP、β-HCG）、重症肌无力抗体评估手术或穿刺活检方案。"
+        "recommendation": "请结合临床实际，必要时行增强检查或进一步评估。"
       }
     },
     {
@@ -2050,8 +1656,8 @@
           "group_label": "分期与并发症排除",
           "target_module": "heart_great_vessels",
           "clinical_intent": "决定外科急诊开胸的最高红线：明确是否逆行累及升主动脉及冠脉开口",
-          "label": "升主动脉及主动脉根部未见撕裂内膜片（确认非 A 型）",
-          "negative_text_standard": "升主动脉管径正常，管腔强化均匀，未见逆行撕裂内膜片，主动脉瓣环及左右冠状动脉开口未见受累（明确排除 Stanford A 型）。",
+          "label": "升主动脉及主动脉根部未见撕裂内膜片",
+          "negative_text_standard": "升主动脉及冠脉开口未见受累。",
           "negative_text_concise": "升主动脉及冠脉开口未见受累。",
           "positive_override_template": "撕裂累及升主动脉及/或主动脉根部/冠脉开口，属 Stanford A 型夹层（极高危急诊手术指征！）。",
           "positive_impression_addition": "累及升主动脉（Stanford A 型，极高危危急值！）"
@@ -2069,18 +1675,6 @@
           "positive_impression_addition": "伴心包积血/夹层破裂征象（危急值！）"
         },
         {
-          "id": "pn_ad_arch_branches",
-          "group": "staging",
-          "group_label": "分期与并发症排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "评估弓上三大分支（无名、左颈总、左锁骨下动脉）灌注",
-          "label": "主动脉弓上三大分支开口起自真腔，血流通畅",
-          "negative_text_standard": "头臂干、左颈总动脉及左锁骨下动脉均起自真腔，管腔显影良好，未见内膜片延伸累及及闭塞。",
-          "negative_text_concise": "弓上三大分支显影通畅，未见受累。",
-          "positive_override_template": "弓上 [__] 动脉受内膜片累及或起自假腔致管腔狭窄，警惕脑/上肢缺血。",
-          "positive_impression_addition": "伴弓上分支受累（警惕灌注不良）"
-        },
-        {
           "id": "pn_ad_hemothorax",
           "group": "staging",
           "group_label": "分期与并发症排除",
@@ -2091,25 +1685,13 @@
           "negative_text_concise": "双侧胸膜腔未见积血。",
           "positive_override_template": "左侧/双侧胸膜腔见较高密度积液（血胸），高度警惕夹层外渗破裂！",
           "positive_impression_addition": "伴高密度胸腔积液（警惕血胸/破裂）"
-        },
-        {
-          "id": "pn_ad_pe",
-          "group": "differential",
-          "group_label": "鉴别诊断排除",
-          "target_module": "heart_great_vessels",
-          "clinical_intent": "胸痛三联排除：肺动脉主干及分支未见充盈缺损",
-          "label": "肺动脉主干及左右分支未见肺栓塞充盈缺损",
-          "negative_text_standard": "肺动脉主干及左右主分支对比剂充盈均匀，未见明确充盈缺损影。",
-          "negative_text_concise": "肺动脉未见明显栓塞。",
-          "positive_override_template": "同时见肺动脉分支充盈缺损。",
-          "positive_impression_addition": "合并肺动脉栓塞"
         }
       ],
       "impression_rules": {
         "guideline_ref": "ACC/AHA & 中国主动脉夹层诊断与治疗规范（危急值报告标准）",
         "exclude_negative_in_impression": true,
         "primary_template": "{prelim_dx}（累及{extent}）。",
-        "recommendation": "【危急值提示】请立即通知急诊科/心脏大血管外科绝对卧床、控制血压心率，并尽快完善全胸腹主动脉 CTA 评估腹腔内脏动脉灌注及手术/支架（TEVAR）方案。"
+        "recommendation": "请结合临床实际，必要时进一步检查或动态复查。"
       }
     }
   ]

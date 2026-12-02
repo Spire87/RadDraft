@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "CT_MRI",
   "anatomy": "Brain",
   "display_name": "头颅 CT / MRI 标准结构化底板 (L1)",
@@ -141,5 +141,6 @@
       "default_normal_ct_concise": "所见眼眶及颅底未见异常。"
     }
   ],
-  "normal_impression_default": "头颅检查未见明显异常。"
+  "normal_impression_default": "头颅检查未见明显异常。",
+  "default_include_normal_base": false
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "modality": "CT_MRI",
   "anatomy": "Upper_Abdomen",
   "display_name": "上腹部 CT / MRI 标准结构化底板 (L1)",
@@ -112,5 +112,6 @@
       "default_normal_mri_concise": "所见胃肠、肺底及骨质未见异常。"
     }
   ],
-  "normal_impression_default": "上腹部检查未见明显异常。"
+  "normal_impression_default": "上腹部检查未见明显异常。",
+  "default_include_normal_base": false
 }
